@@ -45,7 +45,7 @@
 <div id="setup-screen" class="container">
   <div class="card">
     <h2>⚽ 香港足球人生模擬器</h2>
-    <p style="font-size:13px;color:var(--muted);margin-top:0;">由 12 歲中一學界與區隊起步，經歷 U14 / U16 青超選拔、港超三大盃賽、亞冠二級聯賽（ACL2）、大港腳徵召、突發人生與更衣室戲碼、轉會租借及分級傷患考驗，踢到 40 歲＋掛靴或轉型做主教練！</p>
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">由 12 歲中一學界與區隊起步，經歷 U14 / U16 青超選拔、港超三大盃賽、亞冠二級聯賽（ACL2）、大港腳徵召、分齡突發事件、轉會租借及分級傷患考驗，踢到 40 歲＋高齡掛靴！</p>
     <label>球員姓名</label>
     <input id="in-name" value="陳浩然" placeholder="輸入你的球員名字">
     <div class="grid2">
@@ -330,7 +330,7 @@ function getGradeLabel() {
   if (P.age === 15) return "中四 (S4)｜學界乙組";
   if (P.age === 16) return "中五 (S5)｜學界甲組";
   if (P.age === 17) return "中六 (S6)｜學界甲組 (DSE年)";
-  if (P.level === "COACH") return "主教練模式";
+  if (P.age >= 40) return "高齡掛靴階段";
   return "職業球員";
 }
 
@@ -539,7 +539,6 @@ function doLife(type) {
 
 function getMatchContext() {
   const ovr = getOvr();
-  // 大港腳徵召事件（本地球員、18歲以上、OVR >= 65）
   if (isHKLocal() && P.age >= 18 && ovr >= 65 && P.q === 2 && Math.random() < 0.35) {
     const oppObj = rand(HKNT_OPP);
     return {
@@ -549,7 +548,6 @@ function getMatchContext() {
       venue: oppObj.venue
     };
   }
-  // 亞冠二級聯賽（ACL2）（港超或外流、OVR >= 66）
   if ((P.level === "HKPL" || P.level === "OVERSEAS") && ovr >= 66 && P.q === 3 && Math.random() < 0.4) {
     const oppObj = rand(ACL2_OPP);
     return {
@@ -598,10 +596,6 @@ function getMatchContext() {
     const opp = rand(P.overseasObj.opp);
     return { type: "CLUB", title: `${P.overseasObj.league} 焦點大戰`, opp: opp, venue: P.overseasObj.venue };
   }
-  if (P.level === "COACH") {
-    const oppObj = rand(HKPL_CLUBS);
-    return { type: "CLUB", title: "港超聯／港隊督師大戰", opp: oppObj.name, venue: oppObj.venue };
-  }
   if (P.q === 2 && P.fame >= 45 && Math.random() < 0.45) {
     return { type: "CLUB", title: "省港盃／賀歲盃焦點大戰", opp: rand(["廣東省代表隊","日職全明星邀請隊"]), venue: "啟德主場館" };
   }
@@ -613,15 +607,9 @@ function getMatchContext() {
 
 function buildRandomDrama() {
   const pool = [];
-  // 球場與更衣室戲碼
-  pool.push({
-    title: "🎙️ 更衣室火花：老將／外援嫌你跑少咗！",
-    desc: "半場落後一球，更衣室氣氛凝重。隊內資深主力當眾指責你回防唔夠快，你會點回應？",
-    choices: [
-      { label: "硬碰硬頂嘴：話佢年紀大跟唔上節奏", effect: () => { P.stress += 10; P.fame += 3; return "你同老將喺更衣室頂嘴，全隊氣氛緊繃，但外界覺得你好有性格！"; } },
-      { label: "低頭認錯：下半場跑盡啲幫隊友補位", effect: () => { P.stamina = Math.max(25, P.stamina - 8); P.def = Math.min(99, P.def + 1); return "你下半場飛身補位救險，更衣室風波平息，防守意識提升！"; } }
-    ]
-  });
+  const isYouth = P.age <= 17 || !isProLevel();
+
+  // 全年齡通用：球場關鍵時刻
   pool.push({
     title: "⏱️ 補時關鍵時刻：十二碼／最後一擊！",
     desc: "球證吹罰補時關鍵一擊，全場屏息以待，你決定親自操刀定交畀隊友？",
@@ -634,30 +622,56 @@ function buildRandomDrama() {
     ]
   });
 
-  // 場外突發狀況
-  if (P.age <= 17) {
+  pool.push({
+    title: "🌧️ 天氣與場地突變：落大雨兼濕滑草／硬地！",
+    desc: "開波前突然落傾盆大雨，控球同轉向難度大增，你會點調整？",
+    choices: [
+      { label: "踢得簡潔啲，一腳出球唔扭波", effect: () => { P.pass = Math.min(99, P.pass + 1); P.discipline = Math.min(99, P.discipline + 2); return "你喺濕滑場地踢得極穩陣，少咗好多無謂失誤！"; } },
+      { label: "照樣大步推順衝擊對手防線", effect: () => { P.pace = Math.min(99, P.pace + 1); P.stamina = Math.max(25, P.stamina - 8); return "你頂住大雨狂衝，雖然消耗唔少體能，但成功撕開對手！"; } }
+    ]
+  });
+
+  if (isYouth) {
+    // 17 歲或以下／梯隊專屬事件（全部係同年紀／學生／青訓情境）
     pool.push({
-      title: "📚 場外兩難：學校測驗／DSE 撞正重要賽事！",
-      desc: "下星期有重要測驗，但球隊同時要踢關鍵比賽，屋企人喺度睇實你。",
+      title: "⚽ 梯隊爭位：同屆隊友嫌你傳波太慢！",
+      desc: "練波分隊賽時，同你差唔多年紀嘅隊友喺場上大聲催你快啲交波，你會點做？",
       choices: [
-        { label: "先溫書再踢波（學業+6、家長支持+8，體能-5）", effect: () => { P.study = Math.min(100, P.study + 6); P.parentTrust = Math.min(100, P.parentTrust + 8); P.stamina = Math.max(25, P.stamina - 5); return "你兼顧到溫書同比賽，阿媽終於唔再日日鬧你掛住踢波！"; } },
-        { label: "全力搏盡踢波（全能+1、家長支持-8）", effect: () => { P.drib = Math.min(99, P.drib + 1); P.parentTrust = Math.max(0, P.parentTrust - 8); P.stress += 6; return "你揀咗落場拼搏，雖然踢得唔錯，但返到屋企要面對家長長篇大論。"; } }
+        { label: "即刻大聲還擊，話佢走位唔啱", effect: () => { P.stress += 7; P.drib = Math.min(99, P.drib + 1); return "兩個後生仔喺場上頂咗幾句，火藥味濃，但你盤帶更進取。"; } },
+        { label: "冷靜溝通，夾返啱節奏一齊踢", effect: () => { P.pass = Math.min(99, P.pass + 2); P.stress = Math.max(0, P.stress - 4); return "你同隊友傾好走位，之後幾次配合都順暢好多！"; } }
       ]
     });
-  }
 
-  if (P.age >= 16) {
     pool.push({
-      title: "📱 Threads 突發輿論：夜蒲／拍拖相被網民瘋傳！",
-      desc: "有人喺 Threads 貼出你放假同朋友／另一半出街嘅相，留言區開始有人質疑你夠唔夠職業。",
+      title: "👀 場邊有球探／選拔教練睇波！",
+      desc: "有人話今日場邊坐咗青訓／梯隊球探留意緊你哋呢批後生仔，你嘅心態係？",
       choices: [
-        { label: "出 Post 霸氣回應：放假放鬆好正常，球場見真章", effect: () => { P.fame += 5; P.stress += 4; return "你喺 Threads 回應引來大量留言，名氣上升，但壓力亦隨之增加。"; } },
-        { label: "收口低調：專心練波，用表現說話", effect: () => { P.discipline = Math.min(99, P.discipline + 4); P.stress = Math.max(0, P.stress - 5); return "你選擇唔再理會網上口水，專心操練令質疑聲慢慢減退。"; } }
+        { label: "更加落力表現自己（能力+1，壓力+6）", effect: () => { P.shoot = Math.min(99, P.shoot + 1); P.def = Math.min(99, P.def + 1); P.stress += 6; return "你想喺球探面前交出最好表現，全場跑足唔錫身！"; } },
+        { label: "當普通波踢，保持平常心", effect: () => { P.discipline = Math.min(99, P.discipline + 3); P.stress = Math.max(0, P.stress - 5); return "你冇畀無形壓力搞亂節奏，發揮出平時水準。"; } }
       ]
     });
-  }
 
-  if (isProLevel()) {
+    if (P.age <= 17) {
+      pool.push({
+        title: "📚 學生兩難：學校測驗／DSE 撞正重要賽事！",
+        desc: "下星期有重要測驗，但球隊同時要踢關鍵比賽，屋企人喺度睇實你。",
+        choices: [
+          { label: "先溫書再踢波（學業+6、家長支持+8，體能-5）", effect: () => { P.study = Math.min(100, P.study + 6); P.parentTrust = Math.min(100, P.parentTrust + 8); P.stamina = Math.max(25, P.stamina - 5); return "你兼顧到溫書同比賽，屋企人終於唔再日日鬧你掛住踢波！"; } },
+          { label: "全力搏盡踢波（盤帶+1、家長支持-8）", effect: () => { P.drib = Math.min(99, P.drib + 1); P.parentTrust = Math.max(0, P.parentTrust - 8); P.stress += 6; return "你揀咗落場拼搏，雖然踢得唔錯，但返到屋企要面對家長長篇大論。"; } }
+        ]
+      });
+    }
+  } else {
+    // 18 歲或以上成人／職業隊事件（先會出現老將、外援、球會高層）
+    pool.push({
+      title: "🎙️ 更衣室火花：隊內老將／外援嫌你回防唔夠快！",
+      desc: "半場落後一球，更衣室氣氛凝重。隊內資深主力同外援指責你防守走位慢，你會點回應？",
+      choices: [
+        { label: "硬碰硬頂嘴：話佢年紀大跟唔上節奏", effect: () => { P.stress += 10; P.fame += 3; return "你同老將喺更衣室頂嘴，全隊氣氛緊繃，但外界覺得你好有性格！"; } },
+        { label: "低頭認錯：下半場跑盡啲幫隊友補位", effect: () => { P.stamina = Math.max(25, P.stamina - 8); P.def = Math.min(99, P.def + 1); return "你下半場飛身補位救險，更衣室風波平息，防守意識提升！"; } }
+      ]
+    });
+
     pool.push({
       title: "💼 球會突發：班主縮皮／贊助商斟拍廣告！",
       desc: "球會最近資金緊絀，同時有本地運動品牌斟你拍宣傳片。",
@@ -668,12 +682,33 @@ function buildRandomDrama() {
     });
   }
 
+  if (P.age >= 16) {
+    pool.push({
+      title: "📱 Threads 突發輿論：放假行街／拍拖相被網民瘋傳！",
+      desc: "有人喺 Threads 貼出你放假同朋友／另一半出街嘅相，留言區開始有人討論你嘅場外生活。",
+      choices: [
+        { label: "出 Post 霸氣回應：放假放鬆好正常，球場見真章", effect: () => { P.fame += 5; P.stress += 4; return "你喺 Threads 回應引來大量留言，名氣上升，但壓力亦隨之增加。"; } },
+        { label: "收口低調：專心練波，用表現說話", effect: () => { P.discipline = Math.min(99, P.discipline + 4); P.stress = Math.max(0, P.stress - 5); return "你選擇唔再理會網上口水，專心操練令質疑聲慢慢減退。"; } }
+      ]
+    });
+  }
+
   return rand(pool);
 }
 
 function prepareQuarter() {
   P.lifeUsed = false;
   document.getElementById("life-hint").innerText = "選擇課餘或放假安排，影響體脂、受傷率與心理壓力：";
+
+  if (P.age >= 40) {
+    document.getElementById("event-title").innerText = "🎖️ 40歲＋高齡掛靴階段";
+    document.getElementById("event-desc").innerHTML =
+      `你已經踢到 <b>${P.age} 歲</b>，喺香港足球壇已經算係高齡常青樹。你可以隨時選擇光榮掛靴，總結你嘅傳奇一生。`;
+    document.getElementById("action-area").innerHTML =
+      `<button class="warn" onclick="finishCareer()">🎖️ 正式光榮掛靴（查看生涯大結局）</button>`;
+    return;
+  }
+
   if (P.injQuarters > 0) {
     document.getElementById("event-title").innerText = `🏥 養傷休戰期（尚餘 ${P.injQuarters} 個賽期）`;
     document.getElementById("event-desc").innerHTML =
@@ -700,7 +735,6 @@ function prepareQuarter() {
   }
 
   curMatch = getMatchContext();
-  // 約 65% 機率觸發突發人生／球場／更衣室事件
   pendingDrama = Math.random() < 0.65 ? buildRandomDrama() : null;
 
   document.getElementById("event-title").innerText = `🏟️ 第 ${P.q}/4 期焦點戰：${curMatch.title}`;
@@ -708,17 +742,10 @@ function prepareQuarter() {
     `<b>對手：</b>${curMatch.opp}<br><b>比賽場地：</b>${curMatch.venue}<br><b>賽前狀態：</b>體能 ${P.stamina}% ｜ 綜合能力 ${getOvr()}` +
     (pendingDrama ? `<br><span style="color:var(--gold);">⚡ 本期有突發事件待處理（按落場後先作抉擇）</span>` : "");
 
-  if (P.level === "COACH") {
-    document.getElementById("action-area").innerHTML =
-      `<button onclick="triggerMatchOrDrama('attack')">📋 高位壓迫搶攻（爭取大勝，體能消耗高）</button>
-       <button class="sec" onclick="triggerMatchOrDrama('balanced')">⚖️ 穩守反擊部署（平衡攻守與體能）</button>
-       <button class="outline" onclick="triggerMatchOrDrama('save')">🔄 輪換陣容練兵（保護主力體能）</button>`;
-  } else {
-    document.getElementById("action-area").innerHTML =
-      `<button onclick="triggerMatchOrDrama('attack')">🔥 搏盡全力進攻（高表現機會，體能消耗與受傷風險較高）</button>
-       <button class="sec" onclick="triggerMatchOrDrama('balanced')">⚖️ 穩紮穩打執行戰術（平衡發揮與體能）</button>
-       <button class="outline" onclick="triggerMatchOrDrama('save')">🛡️ 留力保護體能（大幅減低受傷風險）</button>`;
-  }
+  document.getElementById("action-area").innerHTML =
+    `<button onclick="triggerMatchOrDrama('attack')">🔥 搏盡全力進攻（高表現機會，體能消耗與受傷風險較高）</button>
+     <button class="sec" onclick="triggerMatchOrDrama('balanced')">⚖️ 穩紮穩打執行戰術（平衡發揮與體能）</button>
+     <button class="outline" onclick="triggerMatchOrDrama('save')">🛡️ 留力保護體能（大幅減低受傷風險）</button>`;
 }
 
 function triggerMatchOrDrama(style) {
@@ -775,7 +802,7 @@ function playMatch(style, dramaNote = "") {
   if (P.discipline > 75) baseInj -= 0.02;
 
   let minorInjNote = "";
-  if (Math.random() < baseInj && P.level !== "COACH") {
+  if (Math.random() < baseInj) {
     const roll = Math.random();
     if (roll < 0.55) {
       const missed = rInt(1, 2);
@@ -805,17 +832,15 @@ function playMatch(style, dramaNote = "") {
   let myGoals = 0, myAssists = 0, myCS = 0;
   const isAtt = ["ST","CF","LW","RW","CAM"].includes(P.pos);
   const isMid = ["CM","CDM","LM","RM"].includes(P.pos);
-  if (P.level !== "COACH") {
-    if (isAtt) {
-      if (Math.random() < (ovr + perfBonus) / 110) myGoals = rInt(1, 2);
-      if (Math.random() < 0.35) myAssists = 1;
-    } else if (isMid) {
-      if (Math.random() < (ovr + perfBonus) / 135) myGoals = 1;
-      if (Math.random() < (ovr + perfBonus) / 100) myAssists = rInt(1, 2);
-    } else {
-      if (Math.random() < 0.15) myGoals = 1;
-      if (Math.random() < (ovr + perfBonus) / 105) myCS = 1;
-    }
+  if (isAtt) {
+    if (Math.random() < (ovr + perfBonus) / 110) myGoals = rInt(1, 2);
+    if (Math.random() < 0.35) myAssists = 1;
+  } else if (isMid) {
+    if (Math.random() < (ovr + perfBonus) / 135) myGoals = 1;
+    if (Math.random() < (ovr + perfBonus) / 100) myAssists = rInt(1, 2);
+  } else {
+    if (Math.random() < 0.15) myGoals = 1;
+    if (Math.random() < (ovr + perfBonus) / 105) myCS = 1;
   }
 
   const teamGoals = Math.max(myGoals + myAssists, rInt(0, 3));
@@ -823,9 +848,9 @@ function playMatch(style, dramaNote = "") {
   const win = teamGoals > oppGoals;
   const draw = teamGoals === oppGoals;
 
-  const extraG = (P.level !== "COACH" && isAtt) ? rInt(0, 2) : (P.level !== "COACH" && Math.random() < 0.25 ? 1 : 0);
-  const extraA = (P.level !== "COACH" && isMid) ? rInt(0, 2) : (P.level !== "COACH" && Math.random() < 0.25 ? 1 : 0);
-  const extraCS = (P.level !== "COACH" && !isAtt && !isMid) ? rInt(1, 2) : 0;
+  const extraG = isAtt ? rInt(0, 2) : (Math.random() < 0.25 ? 1 : 0);
+  const extraA = isMid ? rInt(0, 2) : (Math.random() < 0.25 ? 1 : 0);
+  const extraCS = (!isAtt && !isMid) ? rInt(1, 2) : 0;
 
   P.sGames += (1 + regGames);
   P.sGoals += (myGoals + extraG);
@@ -842,12 +867,10 @@ function playMatch(style, dramaNote = "") {
   }
 
   const grow = style === "attack" ? 2 : 1;
-  if (P.level !== "COACH") {
-    if (isAtt) P.shoot = Math.min(99, P.shoot + grow);
-    else if (isMid) P.pass = Math.min(99, P.pass + grow);
-    else P.def = Math.min(99, P.def + grow);
-    P.drib = Math.min(99, P.drib + 1);
-  }
+  if (isAtt) P.shoot = Math.min(99, P.shoot + grow);
+  else if (isMid) P.pass = Math.min(99, P.pass + grow);
+  else P.def = Math.min(99, P.def + grow);
+  P.drib = Math.min(99, P.drib + 1);
 
   const commuteCost = P.hasCar ? 0 : 3;
   P.stamina = Math.max(25, P.stamina - (style === "attack" ? 17 : 10) - commuteCost);
@@ -860,14 +883,12 @@ function playMatch(style, dramaNote = "") {
 
   const sideLabel = curMatch.type === "HKNT"
     ? "香港代表隊"
-    : (P.level === "COACH" ? `${P.club} 球隊` : (curMatch.type === "SCHOOL" ? P.school : P.club));
+    : (curMatch.type === "SCHOOL" ? P.school : P.club);
 
   let summary = `<b>【全場完場】${sideLabel} ${teamGoals} – ${oppGoals} ${curMatch.opp}</b><br>` +
     `📍 場地：${curMatch.venue}<br>` +
-    (P.level === "COACH"
-      ? `📋 執教表現：${win ? "成功帶隊全取三分" : (draw ? "作客／主場各得一分" : "需檢討戰術應變")}`
-      : `⭐ 焦點戰個人表現：入球 <b>${myGoals}</b> 球｜助攻 <b>${myAssists}</b> 次` +
-        (["GK","CB"].includes(P.pos) ? `｜零封 ${myCS ? "是" : "否"}` : "")) +
+    `⭐ 焦點戰個人表現：入球 <b>${myGoals}</b> 球｜助攻 <b>${myAssists}</b> 次` +
+    (["GK","CB"].includes(P.pos) ? `｜零封 ${myCS ? "是" : "否"}` : "") +
     (curMatch.type === "HKNT" ? `<br>🇭🇰 <b style="color:var(--gold);">披上港隊戰衣出戰國際賽（累計大港腳 ${P.hkCaps} 場 ${P.hkGoals} 球）！</b>` : "") +
     (curMatch.type === "ACL2" ? `<br>🌏 <b style="color:var(--accent);">${win ? "亞冠二級聯賽奏凱，獲得亞洲賽獎金 $15,000 同名氣提升！" : "出戰亞冠二級聯賽累積亞洲賽經驗！"}</b>` : "") +
     dramaNote +
@@ -891,7 +912,7 @@ function playMatch(style, dramaNote = "") {
   }
 
   if (P.age >= 16) {
-    const comment = (P.level === "COACH" ? win : (myGoals > 0 || myAssists > 0))
+    const comment = (myGoals > 0 || myAssists > 0)
       ? `@hkfooty_fan：${P.name} 今日喺${curMatch.venue}表現好對辦，有波入又有突破，港隊未來有希望！🔥`
       : `@keyboard_pro：${P.name} 今場隱形咗少少，要再操fit啲體能先得。`;
     document.getElementById("threads-feed").innerHTML = comment;
@@ -936,16 +957,19 @@ function showEndOfSeasonSummary() {
 
   let extraHtml = "";
   const ovr = getOvr();
-  extraHtml += `
-    <div style="margin-top:10px;padding:10px;background:#0f172a;border-radius:10px;border:1px solid #475569;">
-      <b style="color:#38bdf8;">☀️ 賽季結束休賽期（暑假）自主規劃（必選 1 項）：</b>
-      <select id="summer-choice" style="margin-top:6px;">
-        <option value="GAME">🎮 成個暑假留喺屋企打機放空（壓力歸零、體能回滿，自律-4）</option>
-        <option value="STREET">⚽ 晚晚落街場／麥花臣踢跟隊（免費保持球感，盤帶+2，有微傷風險）</option>
-        <option value="CAMP">✈️ 自費去海外集訓營特訓（射門/傳球/速度各+1，需花費 $${P.age < 16 ? 200 : 5000}）</option>
-        <option value="TRAINER">🏋️ 聘請私人體能教練閉關（對抗+2、自律+5，需花費 $${P.age < 16 ? 150 : 3500}）</option>
-      </select>
-    </div>`;
+
+  if (P.age < 40) {
+    extraHtml += `
+      <div style="margin-top:10px;padding:10px;background:#0f172a;border-radius:10px;border:1px solid #475569;">
+        <b style="color:#38bdf8;">☀️ 賽季結束休賽期（暑假）自主規劃（必選 1 項）：</b>
+        <select id="summer-choice" style="margin-top:6px;">
+          <option value="GAME">🎮 成個暑假留喺屋企打機放空（壓力歸零、體能回滿，自律-4）</option>
+          <option value="STREET">⚽ 晚晚落街場／麥花臣踢跟隊（免費保持球感，盤帶+2，有微傷風險）</option>
+          <option value="CAMP">✈️ 自費去海外集訓營特訓（射門/傳球/速度各+1，需花費 $${P.age < 16 ? 200 : 5000}）</option>
+          <option value="TRAINER">🏋️ 聘請私人體能教練閉關（對抗+2、自律+5，需花費 $${P.age < 16 ? 150 : 3500}）</option>
+        </select>
+      </div>`;
+  }
 
   if (P.age === 13) {
     extraHtml += `
@@ -993,7 +1017,7 @@ function showEndOfSeasonSummary() {
           ${P.study >= 75 && ovr >= 58 ? '<option value="NCAA">考獲美國 NCAA 大學體育獎學金留洋</option>' : ''}
         </select>
       </div>`;
-  } else if (P.age >= 18 && P.age < 40 && P.level !== "COACH") {
+  } else if (P.age >= 18 && P.age < 40) {
     const c1 = rand(HKPL_CLUB_NAMES);
     const c2 = rand(LOWER_CLUBS);
     const ov = rand(OVERSEAS_CLUBS);
@@ -1014,10 +1038,11 @@ function showEndOfSeasonSummary() {
     P.nat = "中國香港 (入籍)";
   }
 
-  let retireBtn = "";
-  if (P.age >= 40 && P.level !== "COACH") {
-    retireBtn = `<button class="warn" onclick="finishCareer()">🎖️ 40歲光榮掛靴（查看傳奇生涯大結局）</button>
-                 <button class="sec" onclick="becomeCoach()">📋 考獲教練牌照，轉型做主教練繼續玩！</button>`;
+  let nextOrRetireBtn = "";
+  if (P.age >= 40) {
+    nextOrRetireBtn = `<button class="warn" onclick="finishCareer()">🎖️ 40歲高齡光榮掛靴（查看傳奇生涯大結局）</button>`;
+  } else {
+    nextOrRetireBtn = `<button onclick="nextSeason()">確認並進入 ${P.age + 1} 歲新賽季 ➔</button>`;
   }
 
   showModal(`
@@ -1029,8 +1054,7 @@ function showEndOfSeasonSummary() {
       <b>綜合能力 (OVR)：</b>${ovr} ｜ <b>體脂自律：</b>${P.discipline}
     </div>
     ${extraHtml}
-    <button onclick="nextSeason()">確認並進入 ${P.age + 1} 歲新賽季 ➔</button>
-    ${retireBtn}
+    ${nextOrRetireBtn}
   `);
 }
 
@@ -1185,22 +1209,12 @@ function nextSeason() {
   }
 }
 
-function becomeCoach() {
-  P.level = "COACH";
-  P.club = "港超／香港代表隊主教練";
-  P.age++;
-  P.q = 1;
-  closeModal();
-  renderAll();
-  prepareQuarter();
-}
-
 function finishCareer() {
   const title = P.cGoals >= 150 || P.trophies.length >= 6 ? "香港足球名人堂傳奇巨星" : "備受尊敬的港足常青樹";
   showModal(`
-    <h2 style="color:var(--gold);">🏆 傳奇掛靴：${title}</h2>
+    <h2 style="color:var(--gold);">🏆 高齡掛靴：${title}</h2>
     <div class="log-box">
-      <b>球員姓名：</b>${P.name}（${P.age}歲退役）<br>
+      <b>球員姓名：</b>${P.name}（${P.age}歲高齡退役）<br>
       <b>生涯總上陣：</b>${P.cGames} 場<br>
       <b>生涯總入球：</b>${P.cGoals} 球 ｜ <b>總助攻：</b>${P.cAssists} 次<br>
       <b>大港腳紀錄：</b>${P.hkCaps} 場 ｜ <b>入球：</b>${P.hkGoals} 球<br>
