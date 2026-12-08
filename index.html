@@ -13,6 +13,7 @@
   .sub-row { font-size:12px; color:var(--muted); margin-top:6px; display:flex; flex-wrap:wrap; gap:6px; }
   .badge { background:#334155; padding:3px 9px; border-radius:12px; color:#e2e8f0; font-size:12px; }
   .badge.gold { background:rgba(245,158,11,0.2); color:var(--gold); border:1px solid var(--gold); }
+  .badge.danger { background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid var(--danger); }
   .container { max-width:760px; margin:0 auto; padding:14px; }
   .card { background:var(--card); border-radius:14px; padding:16px; margin-bottom:14px; border:1px solid #334155; }
   h2,h3 { margin:0 0 10px 0; font-size:17px; }
@@ -22,8 +23,10 @@
   button:active { opacity:0.85; transform:scale(0.99); }
   button.sec { background:#334155; color:#fff; }
   button.warn { background:var(--gold); color:#000; }
+  button.danger { background:var(--danger); color:#fff; }
   button.outline { background:transparent; border:1px solid #475569; color:#e2e8f0; }
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
   .stat-row { display:flex; justify-content:space-between; font-size:13px; margin:7px 0 3px; }
   .bar { height:8px; background:#0f172a; border-radius:6px; overflow:hidden; }
   .bar-fill { height:100%; background:var(--accent); transition:width 0.3s; }
@@ -42,7 +45,7 @@
 <div id="setup-screen" class="container">
   <div class="card">
     <h2>⚽ 香港足球人生模擬器</h2>
-    <p style="font-size:13px;color:var(--muted);margin-top:0;">由 12 歲中一學界與區隊起步，經歷青超、港超三大盃賽、外流及日常健身生活，踢到 40 歲＋掛靴或轉型做主教練！</p>
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">由 12 歲中一學界與區隊起步，經歷 U14 / U16 青超選拔、港超三大盃賽、亞冠二級聯賽（ACL2）、大港腳徵召、突發人生與更衣室戲碼、轉會租借及分級傷患考驗，踢到 40 歲＋掛靴或轉型做主教練！</p>
     <label>球員姓名</label>
     <input id="in-name" value="陳浩然" placeholder="輸入你的球員名字">
     <div class="grid2">
@@ -76,23 +79,27 @@
       <option value="RB">RB - 右閘</option><option value="CB">CB - 中堅</option>
       <option value="GK">GK - 門將</option>
     </select>
-    <label>中一入讀中學（嚴格配對同區同組別學界對手）</label>
+    <label>中一入讀中學（已按香港學界體育聯會真實分區及組別分類）</label>
     <select id="in-school">
-      <option value="萬鈞匯知中學|沙西區|D3">萬鈞匯知中學（沙西區 D3）</option>
-      <option value="港澳信義會慕德中學|沙西區|D3">港澳信義會慕德中學（沙西區 D3）</option>
-      <option value="仁濟醫院董之英紀念中學|沙西區|D1">仁濟醫院董之英紀念中學（沙西區體育名校）</option>
-      <option value="賽馬會體藝中學|沙西區|D1">賽馬會體藝中學（沙西區體育名校）</option>
-      <option value="拔萃男書院|港九區|D1">拔萃男書院（港九 D1 傳統勁旅）</option>
-      <option value="喇沙書院|港九區|D1">喇沙書院（港九 D1 傳統勁旅）</option>
-      <option value="聖若瑟書院|港九區|D1">聖若瑟書院（港九 D1 傳統勁旅）</option>
-      <option value="英華書院|港九區|D1">英華書院（港九 D1 傳統勁旅）</option>
-      <option value="皇仁書院|港九區|D2">皇仁書院（港九 D2 傳統名校）</option>
-      <option value="香港華仁書院|港九區|D2">香港華仁書院（港九 D2 傳統名校）</option>
-      <option value="長沙灣天主教英文中學|港九區|D3">長沙灣天主教英文中學（港九 D3）</option>
-      <option value="大埔三育中學|大埔北區|D2">大埔三育中學（大埔及北區）</option>
-      <option value="可風中學|葵青荃灣區|D2">可風中學（葵青及荃灣區）</option>
-      <option value="元朗商會中學|元朗區|D2">元朗商會中學（元朗區）</option>
-      <option value="保良局百周年李兆忠紀念中學|屯門區|D2">保良局百周年李兆忠紀念中學（屯門區）</option>
+      <option value="萬鈞匯知中學|港九區|D3">萬鈞匯知中學（港九區 D3K3）</option>
+      <option value="港澳信義會慕德中學|港九區|D3">港澳信義會慕德中學（港九區 D3K3）</option>
+      <option value="保良局羅氏基金中學|港九區|D3">保良局羅氏基金中學（港九區 D3）</option>
+      <option value="香海正覺蓮社佛教正覺中學|港九區|D3">香海正覺蓮社佛教正覺中學（港九區 D3）</option>
+      <option value="長沙灣天主教英文中學|港九區|D3">長沙灣天主教英文中學（港九區 D3）</option>
+      <option value="慈幼英文學校|港九區|D3">慈幼英文學校（港九區 D3）</option>
+      <option value="拔萃男書院|港九區|D1">拔萃男書院（港九區 D1 傳統勁旅）</option>
+      <option value="喇沙書院|港九區|D1">喇沙書院（港九區 D1 傳統勁旅）</option>
+      <option value="聖若瑟書院|港九區|D1">聖若瑟書院（港九區 D1 傳統勁旅）</option>
+      <option value="英華書院|港九區|D1">英華書院（港九區 D1 傳統勁旅）</option>
+      <option value="皇仁書院|港九區|D2">皇仁書院（港九區 D2 傳統名校）</option>
+      <option value="香港華仁書院|港九區|D2">香港華仁書院（港九區 D2 傳統名校）</option>
+      <option value="仁濟醫院董之英紀念中學|沙西區|D1">仁濟醫院董之英紀念中學（新界沙西區體育名校）</option>
+      <option value="賽馬會體藝中學|沙西區|D1">賽馬會體藝中學（新界沙西區體育名校）</option>
+      <option value="沙田培英中學|沙西區|D1">沙田培英中學（新界沙西區）</option>
+      <option value="大埔三育中學|大埔北區|D2">大埔三育中學（新界大埔及北區）</option>
+      <option value="可風中學|葵青荃灣區|D2">可風中學（新界葵青及荃灣區）</option>
+      <option value="元朗商會中學|元朗區|D2">元朗商會中學（新界元朗區）</option>
+      <option value="保良局百周年李兆忠紀念中學|屯門區|D2">保良局百周年李兆忠紀念中學（新界屯門區）</option>
     </select>
     <label>U12 加入地區青年軍（十八區區隊）</label>
     <select id="in-district">
@@ -120,6 +127,7 @@
       <span class="badge" id="hdr-club">沙田區隊</span>
       <span class="badge" id="hdr-stage">第 1 / 4 焦點賽期</span>
       <span class="badge gold" id="hdr-money">零用錢 $300</span>
+      <span class="badge danger hidden" id="hdr-inj">傷患休戰中</span>
     </div>
   </header>
 
@@ -128,6 +136,16 @@
       <h3 id="event-title">📅 本季第 1 焦點賽期</h3>
       <div class="log-box" id="event-desc">準備迎接新賽季！先安排你嘅日常訓練、健身同生活重心。</div>
       <div id="action-area"></div>
+    </div>
+
+    <div class="card hidden" id="pro-contract-card">
+      <h3>💼 職業球員合約與轉會操作</h3>
+      <p style="font-size:12px;color:var(--muted);margin-top:0;" id="contract-status">目前合約狀態正常。</p>
+      <div class="grid3">
+        <button class="sec" onclick="proAction('transfer')">🔄 申請轉會</button>
+        <button class="sec" onclick="proAction('loan')">🤝 申請租借</button>
+        <button class="danger" onclick="proAction('terminate')">✂️ 協商解約</button>
+      </div>
     </div>
 
     <div class="card" id="life-card">
@@ -156,7 +174,7 @@
   <div id="tab-stats" class="container hidden">
     <div class="card">
       <h3>📊 球員屬性與個人檔案</h3>
-      <div style="font-size:13px;color:var(--muted);margin-bottom:8px;line-height:1.6;" id="profile-meta"></div>
+      <div id="profile-meta" style="font-size:13px;line-height:1.6;color:#cbd5e1;margin-bottom:10px;"></div>
       <div id="stats-bars"></div>
     </div>
     <div class="card">
@@ -168,15 +186,15 @@
   <div id="tab-career" class="container hidden">
     <div class="card">
       <h3>🏆 即時聯賽排名與生涯數據</h3>
-      <div id="standings-box" style="font-size:13px;line-height:1.65;"></div>
+      <div id="standings-box" style="font-size:13px;line-height:1.7;color:#e2e8f0;"></div>
     </div>
     <div class="card">
       <h3>🎖️ 生涯獎盃櫃</h3>
-      <div id="trophies-box" style="font-size:13px;color:var(--gold);line-height:1.6;">暫未獲得獎盃，繼續努力！</div>
+      <div id="trophies-box" style="font-size:13px;color:var(--gold);line-height:1.7;">暫未獲得獎盃，繼續努力！</div>
     </div>
     <div class="card">
       <h3>📜 歷季年度總結紀錄</h3>
-      <div id="history-box" style="font-size:13px;line-height:1.65;color:#cbd5e1;">完成首季 4 場焦點賽後將顯示年度總結。</div>
+      <div id="history-box" style="font-size:13px;color:#cbd5e1;line-height:1.6;">完成首季 4 場焦點賽後將顯示年度總結。</div>
     </div>
   </div>
 
@@ -195,26 +213,25 @@
 const SCHOOLS_BY_ZONE = {
   "港九區_D1": ["拔萃男書院","喇沙書院","聖若瑟書院","英華書院","余振強紀念中學","香港國際學校"],
   "港九區_D2": ["皇仁書院","香港華仁書院","九龍華仁書院","聖保羅書院","觀塘瑪利諾書院"],
-  "港九區_D3": ["長沙灣天主教英文中學","慈幼英文學校","張振興伉儷書院","聖言中學","桂華山中學"],
-  "沙西區_D1": ["仁濟醫院董之英紀念中學","賽馬會體藝中學","沙田培英中學","聖公會林裘謀中學"],
-  "沙西區_D3": ["萬鈞匯知中學","港澳信義會慕德中學","保良局羅氏基金中學","佛教正覺中學","將軍澳官立中學"],
+  "港九區_D3": ["萬鈞匯知中學","港澳信義會慕德中學","保良局羅氏基金中學","香海正覺蓮社佛教正覺中學","長沙灣天主教英文中學","慈幼英文學校","張振興伉儷書院","聖言中學"],
+  "沙西區_D1": ["仁濟醫院董之英紀念中學","賽馬會體藝中學","沙田培英中學","聖公會林裘謀中學","聖公會曾肇添中學"],
   "大埔北區_D2": ["大埔三育中學","救恩書院","基督教香港信義會心誠中學","粉嶺禮賢會中學"],
   "葵青荃灣區_D2": ["可風中學","中華基督教會燕京書院","佛教善德英文中學","梁省德中學"],
   "元朗區_D2": ["元朗商會中學","天水圍循道衛理中學","賽馬會萬鈞毅智書院","新界鄉議局元朗區中學"],
   "屯門區_D2": ["保良局百周年李兆忠紀念中學","仁愛堂陳黃淑芳紀念中學","順德聯誼總會譚伯羽中學"]
 };
-const DISTRICTS = ["沙田區隊","油尖旺區隊","深水埗區隊","觀塘區隊","西貢區隊","九龍城區隊","黃大仙區隊","灣仔區隊","東區區隊","南區區隊","荃灣區隊","葵青區隊","屯門區隊","元朗區隊","大埔區隊","北區區隊"];
-// 踢港超之前專用球場（嚴禁出現旺角、大埔、小西灣、北區、香港仔）
+const DISTRICTS = ["沙田區隊","油尖旺區隊","深水埗區隊","觀塘區隊","西貢區隊","九龍城區隊","黃大仙區隊","灣仔區隊","東區區隊","南區區隊","中西區區隊","荃灣區隊","葵青區隊","屯門區隊","元朗區隊","大埔區隊","北區區隊","離島區隊"];
 const PRE_HKPL_VENUES = ["蒲崗村道公園（仿真草）","跑馬地遊樂場","九龍仔公園","斧山道運動場","青衣東北公園","廣福公園","馬鞍山遊樂場","湖山遊樂場"];
-const SCHOOL_VENUES = ["樂富遊樂場（人造草）","曾大屋遊樂場","石硤尾公園","摩士公園（人造草）","蒲崗村道公園（仿真草）"];
-// 正式升上港超後解鎖五大球場
+const KOWLOON_SCHOOL_VENUES = ["樂富遊樂場（人造草）","石硤尾公園","摩士公園（人造草）","蒲崗村道公園（仿真草）","跑馬地遊樂場"];
+const NT_SCHOOL_VENUES = ["曾大屋遊樂場","廣福公園","青衣東北公園","湖山遊樂場","馬鞍山遊樂場"];
+const HKPL_CLUB_NAMES = ["傑志","理文","大埔","東方","冠忠南區","北區","標準流浪","九龍城"];
 const HKPL_CLUBS = [
   {name:"傑志", venue:"旺角大球場"}, {name:"理文", venue:"旺角大球場"},
   {name:"大埔", venue:"大埔運動場"}, {name:"東方", venue:"旺角大球場"},
   {name:"冠忠南區", venue:"香港仔運動場"}, {name:"北區", venue:"北區運動場"},
   {name:"標準流浪", venue:"小西灣運動場"}, {name:"九龍城", venue:"小西灣運動場"}
 ];
-const LOWER_CLUBS = ["南華","愉園","公民","中西區","凱景","沙田","深水埗","晉峰"];
+const LOWER_CLUBS = ["南華","愉園","公民","中西區","凱景","沙田","深水埗","晉峰","油尖旺","觀塘"];
 const OVERSEAS_CLUBS = [
   {name:"深圳新鵬城（中超）", league:"中超", opp:["上海申花","浙江隊","成都蓉城","北京國安"], venue:"寶安體育中心", pay:120000},
   {name:"橫濱水手（日職）", league:"日職 J1", opp:["FC東京","川崎前鋒","浦和紅鑽","神戶勝利船"], venue:"日產體育場", pay:85000},
@@ -222,12 +239,25 @@ const OVERSEAS_CLUBS = [
   {name:"士砵亭B隊（葡萄牙）", league:"葡乙", opp:["賓菲加B隊","布拉加B隊","比蘭倫斯","艾馬多拉"], venue:"基斯迪亞奴朗拿度青訓基地", pay:38000},
   {name:"標準列治（比甲）", league:"比甲", opp:["布魯日","安德列治","根特","亨克"], venue:"莫里斯杜法斯尼球場", pay:75000}
 ];
+const ACL2_OPP = [
+  {name:"廣島三箭（日職）", venue:"廣島和平紀念公園球場"},
+  {name:"全北現代（韓職）", venue:"全州世界盃競技場"},
+  {name:"獅城水手（星超）", venue:"惹蘭勿剎體育場"},
+  {name:"曼谷聯（泰超）", venue:"百周年紀念體育場"}
+];
+const HKNT_OPP = [
+  {name:"烏茲別克", venue:"香港大球場"},
+  {name:"塔吉克", venue:"啟德主場館"},
+  {name:"新加坡", venue:"香港大球場"},
+  {name:"中華台北", venue:"啟德主場館"}
+];
 
 let P = {};
 let curMatch = null;
+let pendingDrama = null;
 
-function rand(arr) { return arr[Math.floor(Math.random()*arr.length)]; }
-function rInt(min,max) { return Math.floor(Math.random()*(max-min+1))+min; }
+function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function rInt(min,max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 
 function startGame() {
   const sRaw = document.getElementById("in-school").value.split("|");
@@ -242,23 +272,33 @@ function startGame() {
     school: sRaw[0],
     schoolZone: sRaw[1],
     schoolDiv: sRaw[2],
+    baseClub: document.getElementById("in-district").value,
     club: document.getElementById("in-district").value,
+    isHKPLYouth: false,
     level: "DISTRICT",
     youthGroup: "",
     isOverseas: false,
     overseasObj: null,
+    isLoaned: false,
+    parentClub: "",
+    isFreeAgent: false,
+    contractMoveUsed: false,
     shirtNo: 45,
     money: 300,
     salary: 0,
     hasCar: false,
     hasHouse: false,
-    shoot: 42, pass: 44, drib: 43, def: 40, pace: 46, phy: 38,
+    shoot: 45, pass: 46, drib: 45, def: 43, pace: 48, phy: 41,
     stamina: 95,
     discipline: 65,
     study: 72,
     parentTrust: 75,
     stress: 20,
     fame: 10,
+    hkCaps: 0,
+    hkGoals: 0,
+    injQuarters: 0,
+    injName: "",
     sGames: 0, sGoals: 0, sAssists: 0, sCS: 0,
     schoolWins: 0, schoolLosses: 0,
     clubPts: 0,
@@ -269,6 +309,7 @@ function startGame() {
     firstTeamAlerted: false,
     teammates: ["林子軒 (GK)", "黃俊傑 (CB)", "張家朗 (CM)", "李梓豪 (LW)", "周柏豪 (ST)"]
   };
+  pendingDrama = null;
   document.getElementById("setup-screen").classList.add("hidden");
   document.getElementById("game-ui").classList.remove("hidden");
   renderAll();
@@ -277,9 +318,9 @@ function startGame() {
 
 function getOvr() {
   if (["GK","CB","LB","RB","LWB","RWB"].includes(P.pos)) {
-    return Math.round((P.def*2 + P.phy*1.5 + P.pass + P.pace)/5.5);
+    return Math.round((P.def * 2 + P.phy * 1.5 + P.pass + P.pace) / 5.5);
   }
-  return Math.round((P.shoot*1.8 + P.drib*1.5 + P.pass*1.5 + P.pace*1.2 + P.phy)/7);
+  return Math.round((P.shoot * 1.8 + P.drib * 1.5 + P.pass * 1.5 + P.pace * 1.2 + P.phy) / 7);
 }
 
 function getGradeLabel() {
@@ -293,24 +334,52 @@ function getGradeLabel() {
   return "職業球員";
 }
 
+function isProLevel() {
+  return ["HKPL","LOWER","OVERSEAS"].includes(P.level);
+}
+
+function isHKLocal() {
+  return P.nat.startsWith("中國香港");
+}
+
 function switchTab(t) {
   ["main","stats","career"].forEach(x => {
-    document.getElementById("tab-"+x).classList.add("hidden");
-    document.getElementById("nav-"+x).classList.remove("active");
+    document.getElementById("tab-" + x).classList.add("hidden");
+    document.getElementById("nav-" + x).classList.remove("active");
   });
-  document.getElementById("tab-"+t).classList.remove("hidden");
-  document.getElementById("nav-"+t).classList.add("active");
+  document.getElementById("tab-" + t).classList.remove("hidden");
+  document.getElementById("nav-" + t).classList.add("active");
   renderAll();
 }
 
 function renderAll() {
   document.getElementById("hdr-name").innerText = `${P.name} (#${P.shirtNo} ${P.pos})`;
   document.getElementById("hdr-age").innerText = `${P.age}歲｜${getGradeLabel()}`;
-  document.getElementById("hdr-club").innerText = P.youthGroup ? `${P.club} (${P.youthGroup})` : P.club;
+  let clubTag = P.youthGroup ? `${P.club} (${P.youthGroup})` : P.club;
+  if (P.isLoaned) clubTag += ` [外借自 ${P.parentClub}]`;
+  document.getElementById("hdr-club").innerText = clubTag;
   document.getElementById("hdr-stage").innerText = `第 ${P.q} / 4 焦點賽期`;
   document.getElementById("hdr-money").innerText = P.age < 16 ? `零用錢 $${P.money.toLocaleString()}` : `資產 $${P.money.toLocaleString()}`;
 
-  // 16歲以上先開放 Threads
+  const injBadge = document.getElementById("hdr-inj");
+  if (P.injQuarters > 0) {
+    injBadge.classList.remove("hidden");
+    injBadge.innerText = `🤕 ${P.injName} (尚餘${P.injQuarters}期)`;
+  } else {
+    injBadge.classList.add("hidden");
+  }
+
+  const proCard = document.getElementById("pro-contract-card");
+  if (isProLevel()) {
+    proCard.classList.remove("hidden");
+    const moveNote = P.contractMoveUsed ? "（今季已使用轉會／租借操作）" : "（今季尚餘 1 次轉會／租借機會）";
+    document.getElementById("contract-status").innerText = P.isFreeAgent
+      ? "⚠️ 目前為自由身球員，請盡快尋找新球會簽約！"
+      : (P.isLoaned ? `目前由 ${P.parentClub} 外借至 ${P.club} 爭取上陣機會。${moveNote}` : `現效力 ${P.club}，月薪 $${P.salary.toLocaleString()}。${moveNote}`);
+  } else {
+    proCard.classList.add("hidden");
+  }
+
   document.getElementById("threads-card").classList.toggle("hidden", P.age < 16);
   document.getElementById("btn-study").style.display = P.age <= 17 ? "block" : "none";
   document.getElementById("btn-parttime").style.display = (P.age >= 16 && P.salary < 20000) ? "block" : "none";
@@ -320,7 +389,8 @@ function renderAll() {
   const ovr = getOvr();
   document.getElementById("profile-meta").innerHTML =
     `綜合能力 (OVR): <b style="color:var(--accent);font-size:16px;">${ovr}</b> ｜ 國籍: ${P.nat} ｜ 慣用腳: ${P.foot}<br>` +
-    `月薪: $${P.salary.toLocaleString()} ｜ 資產: ${P.hasHouse?'自置私樓':'租屋'} / ${P.hasCar?'私家車代步':'港鐵巴士通勤'}` +
+    `大港腳紀錄: <b>${P.hkCaps}</b> 場 <b>${P.hkGoals}</b> 球 ｜ 月薪: $${P.salary.toLocaleString()}<br>` +
+    `資產: ${P.hasHouse ? '自置私樓' : '租屋'} / ${P.hasCar ? '私家車代步' : '港鐵巴士通勤'}` +
     (P.age <= 17 ? `<br>就讀學校: ${P.school} (${P.schoolZone} ${P.schoolDiv})` : "");
 
   const bars = [
@@ -331,10 +401,10 @@ function renderAll() {
   if (P.age <= 17) {
     bars.push(["學業成績 (低於50會被禁足)", P.study], ["家長支持度", P.parentTrust]);
   }
-  document.getElementById("stats-bars").innerHTML = bars.map(b => `
-    <div class="stat-row"><span>${b[0]}</span><b>${Math.min(99,Math.max(0,Math.round(b[1])))}</b></div>
-    <div class="bar"><div class="bar-fill" style="width:${Math.min(100,Math.max(0,b[1]))}%;background:${b[0].includes('壓力')?'#f59e0b':'var(--accent)'}"></div></div>
-  `).join("");
+  document.getElementById("stats-bars").innerHTML = bars.map(b =>
+    `<div class="stat-row"><span>${b[0]}</span><b>${Math.min(99, Math.max(0, Math.round(b[1])))}</b></div>
+     <div class="bar"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, b[1]))}%;background:${b[0].includes('壓力') ? '#f59e0b' : 'var(--accent)'}"></div></div>`
+  ).join("");
 
   document.getElementById("teammates-list").innerHTML = P.teammates.map(tm =>
     `<div class="teammate"><span>${tm}</span><span style="color:var(--accent);">默契良好</span></div>`
@@ -342,21 +412,92 @@ function renderAll() {
 
   const estRank = Math.max(1, Math.min(12, 13 - Math.floor(P.clubPts / 4)));
   document.getElementById("standings-box").innerHTML =
-    `<b>目前球會：</b>${P.club} ${P.youthGroup ? '('+P.youthGroup+')' : ''} ｜ 暫列積分榜 <b>第 ${estRank} 名</b><br>` +
+    `<b>目前球會：</b>${P.club} ${P.youthGroup ? '(' + P.youthGroup + ')' : ''} ｜ 暫列積分榜 <b>第 ${estRank} 名</b><br>` +
     (P.age <= 17 ? `<b>目前學界：</b>${P.school} (${P.schoolZone} ${P.schoolDiv}) ｜ 戰績 ${P.schoolWins}勝 ${P.schoolLosses}負<br>` : "") +
     `<b>本季累計數據（含常規賽）：</b>上陣 ${P.sGames} 場｜入球 ${P.sGoals}｜助攻 ${P.sAssists}｜零封 ${P.sCS}<br>` +
-    `<b>生涯總計數據：</b>上陣 ${P.cGames} 場｜入球 ${P.cGoals}｜助攻 ${P.cAssists}｜零封 ${P.cCS}`;
+    `<b>生涯總計數據：</b>上陣 ${P.cGames} 場｜入球 ${P.cGoals}｜助攻 ${P.cAssists}｜零封 ${P.cCS}（大港腳 ${P.hkCaps} 場 ${P.hkGoals} 球）`;
 
   if (P.trophies.length > 0) {
     document.getElementById("trophies-box").innerHTML = P.trophies.map(t => `🏆 ${t}`).join("<br>");
   }
   if (P.history.length > 0) {
-    document.getElementById("history-box").innerHTML = P.history.slice().reverse().map(h => `<div style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #334155;">${h}</div>`).join("");
+    document.getElementById("history-box").innerHTML = P.history.slice().reverse().map(h =>
+      `<div style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #334155;">${h}</div>`
+    ).join("");
   }
 }
 
+function proAction(type) {
+  const ovr = getOvr();
+  if (type === "transfer") {
+    if (P.contractMoveUsed && !P.isFreeAgent) {
+      return alert("你今季已經申請過轉會或租借，請等到下個賽季再作安排！");
+    }
+    if (P.isLoaned) return alert("你目前係外借球員，要先結束租借先可以申請轉會！");
+    const c1 = rand(HKPL_CLUB_NAMES.filter(x => x !== P.club));
+    const c2 = rand(LOWER_CLUBS.filter(x => x !== P.club));
+    const ov = rand(OVERSEAS_CLUBS);
+    showModal(`
+      <h3>🔄 主動申請轉會（掛牌尋求新東家）</h3>
+      <p style="font-size:13px;color:var(--muted);">以下球會願意即時接收你（現時 OVR: ${ovr}）：</p>
+      <select id="instant-transfer-sel">
+        ${ovr >= 62 ? `<option value="HKPL|${c1}">港超 ${c1}（月薪 $36,000｜直接轉會）</option>` : ''}
+        <option value="LOWER|${c2}">港甲 ${c2}（月薪 $12,000｜確保正選）</option>
+        ${ovr >= 70 ? `<option value="OVERSEAS|${ov.name}">外流 ${ov.name}（月薪 $${ov.pay.toLocaleString()}）</option>` : ''}
+      </select>
+      <button onclick="execProTransfer()">確認轉會加盟新球會</button>
+      <button class="sec" onclick="closeModal()">取消</button>
+    `);
+  } else if (type === "loan") {
+    if (P.contractMoveUsed) return alert("你今季已經申請過轉會或租借，下季先可以再申請！");
+    if (P.isFreeAgent) return alert("自由身球員無需租借，直接簽約新球會即可！");
+    if (P.isLoaned) return alert("你已經喺外借狀態之中！");
+    const target = P.level === "HKPL" ? rand(["北區","冠忠南區","標準流浪","九龍城","南華","愉園"]) : rand(LOWER_CLUBS);
+    P.parentClub = P.club;
+    P.club = target;
+    P.isLoaned = true;
+    P.contractMoveUsed = true;
+    P.level = HKPL_CLUB_NAMES.includes(target) ? "HKPL" : "LOWER";
+    renderAll();
+    prepareQuarter();
+    alert(`🤝 租借申請獲批！你已由 ${P.parentClub} 外借至【${target}】爭取更多上陣時間！`);
+  } else if (type === "terminate") {
+    if (P.isFreeAgent) return alert("你已經係自由身球員！");
+    const fee = Math.min(P.money, P.salary * 2);
+    if (!confirm(`確定要同【${P.club}】協商解約變成自由身嗎？（需支付違約金 $${fee.toLocaleString()}）`)) return;
+    P.money -= fee;
+    P.club = "自由身球員（待業）";
+    P.salary = 0;
+    P.isFreeAgent = true;
+    P.isLoaned = false;
+    P.isOverseas = false;
+    P.contractMoveUsed = true;
+    renderAll();
+    prepareQuarter();
+  }
+}
+
+function execProTransfer() {
+  const val = document.getElementById("instant-transfer-sel").value;
+  P.isFreeAgent = false;
+  P.isLoaned = false;
+  P.contractMoveUsed = true;
+  if (val.startsWith("HKPL|")) {
+    P.level = "HKPL"; P.isOverseas = false; P.club = val.split("|")[1]; P.salary = 36000;
+  } else if (val.startsWith("LOWER|")) {
+    P.level = "LOWER"; P.isOverseas = false; P.club = val.split("|")[1]; P.salary = 12000;
+  } else if (val.startsWith("OVERSEAS|")) {
+    const cName = val.split("|")[1];
+    P.overseasObj = OVERSEAS_CLUBS.find(x => x.name === cName);
+    P.level = "OVERSEAS"; P.isOverseas = true; P.club = cName; P.salary = P.overseasObj.pay;
+  }
+  closeModal();
+  renderAll();
+  prepareQuarter();
+}
+
 function doLife(type) {
-  if (P.lifeUsed) return alert("本賽期已經安排咗生活／健身活動，先踢埋今期焦點比賽！");
+  if (P.lifeUsed) return alert("本賽期已經安排咗生活／健身活動，先完成今期日程！");
   let msg = "";
   if (type === "car") {
     if (P.money < 80000) return alert("現金唔夠 $80,000，仲未買到車住！");
@@ -397,13 +538,35 @@ function doLife(type) {
 }
 
 function getMatchContext() {
+  const ovr = getOvr();
+  // 大港腳徵召事件（本地球員、18歲以上、OVR >= 65）
+  if (isHKLocal() && P.age >= 18 && ovr >= 65 && P.q === 2 && Math.random() < 0.35) {
+    const oppObj = rand(HKNT_OPP);
+    return {
+      type: "HKNT",
+      title: "🇭🇰 香港代表隊（大港腳）國際賽徵召！",
+      opp: oppObj.name,
+      venue: oppObj.venue
+    };
+  }
+  // 亞冠二級聯賽（ACL2）（港超或外流、OVR >= 66）
+  if ((P.level === "HKPL" || P.level === "OVERSEAS") && ovr >= 66 && P.q === 3 && Math.random() < 0.4) {
+    const oppObj = rand(ACL2_OPP);
+    return {
+      type: "ACL2",
+      title: "🌏 亞冠二級聯賽（ACL2）亞洲賽焦點戰",
+      opp: oppObj.name,
+      venue: oppObj.venue
+    };
+  }
+
   const isSchoolMatch = (P.age <= 17 && (P.q === 1 || P.q === 3));
   if (isSchoolMatch) {
     const pool = SCHOOLS_BY_ZONE[`${P.schoolZone}_${P.schoolDiv}`] || ["聖公會曾肇添中學","五旬節林漢光中學"];
     const opp = rand(pool.filter(s => s !== P.school));
-    // 唯有甲組（A Grade，16-17歲）奪冠先入啟德同精英賽
     const isAGradeFinal = (P.age >= 16 && P.q === 3 && P.schoolWins >= 1);
-    const venue = isAGradeFinal ? "啟德青年運動場" : rand(SCHOOL_VENUES);
+    const zoneVenues = P.schoolZone === "港九區" ? KOWLOON_SCHOOL_VENUES : NT_SCHOOL_VENUES;
+    const venue = isAGradeFinal ? "啟德青年運動場" : rand(zoneVenues);
     const gradeName = P.age <= 13 ? "丙組 (C Grade)" : (P.age <= 15 ? "乙組 (B Grade)" : "甲組 (A Grade)");
     return {
       type: "SCHOOL",
@@ -413,16 +576,18 @@ function getMatchContext() {
       isAGradeFinal: isAGradeFinal
     };
   }
-
-  // 踢港超之前嚴格使用基層仿真草／地區場地，絕不出現旺角、大埔、小西灣、北區、香港仔
   if (P.level === "DISTRICT") {
     const opp = rand(DISTRICTS.filter(d => d !== P.club));
     return { type: "CLUB", title: "賽馬會青少年聯賽（區隊常規賽）", opp: opp, venue: rand(PRE_HKPL_VENUES) };
   }
   if (P.level === "YOUTH_PREM" || P.level === "YOUTH_ABCD" || P.level === "U22") {
+    if (P.level === "U22") {
+      const opp = rand(HKPL_CLUB_NAMES.filter(c => c !== P.baseClub)) + " U22";
+      return { type: "CLUB", title: "香港U22聯賽焦點戰", opp: opp, venue: rand(PRE_HKPL_VENUES) };
+    }
     const youthClubs = ["傑志","理文","東方","大埔","冠忠南區","標準流浪","南華","港會","浩運","九龍城"];
-    const opp = rand(youthClubs.filter(c => !P.club.includes(c))) + (P.level === "U22" ? " U22" : " 青年軍");
-    return { type: "CLUB", title: P.level === "U22" ? "U22 聯賽焦點戰" : `青少年聯賽 (${P.youthGroup})`, opp: opp, venue: rand(PRE_HKPL_VENUES) };
+    const opp = rand(youthClubs.filter(c => c !== P.baseClub)) + " 青年軍";
+    return { type: "CLUB", title: `青少年聯賽 (${P.youthGroup})`, opp: opp, venue: rand(PRE_HKPL_VENUES) };
   }
   if (P.level === "LOWER") {
     const opp = rand(LOWER_CLUBS.filter(c => c !== P.club));
@@ -437,8 +602,6 @@ function getMatchContext() {
     const oppObj = rand(HKPL_CLUBS);
     return { type: "CLUB", title: "港超聯／港隊督師大戰", opp: oppObj.name, venue: oppObj.venue };
   }
-
-  // 正式港超聯階段：解鎖旺角、大埔、小西灣、北區、香港仔五大球場
   if (P.q === 2 && P.fame >= 45 && Math.random() < 0.45) {
     return { type: "CLUB", title: "省港盃／賀歲盃焦點大戰", opp: rand(["廣東省代表隊","日職全明星邀請隊"]), venue: "啟德主場館" };
   }
@@ -448,27 +611,152 @@ function getMatchContext() {
   return { type: "CLUB", title: comp, opp: oppObj.name, venue: oppObj.venue };
 }
 
+function buildRandomDrama() {
+  const pool = [];
+  // 球場與更衣室戲碼
+  pool.push({
+    title: "🎙️ 更衣室火花：老將／外援嫌你跑少咗！",
+    desc: "半場落後一球，更衣室氣氛凝重。隊內資深主力當眾指責你回防唔夠快，你會點回應？",
+    choices: [
+      { label: "硬碰硬頂嘴：話佢年紀大跟唔上節奏", effect: () => { P.stress += 10; P.fame += 3; return "你同老將喺更衣室頂嘴，全隊氣氛緊繃，但外界覺得你好有性格！"; } },
+      { label: "低頭認錯：下半場跑盡啲幫隊友補位", effect: () => { P.stamina = Math.max(25, P.stamina - 8); P.def = Math.min(99, P.def + 1); return "你下半場飛身補位救險，更衣室風波平息，防守意識提升！"; } }
+    ]
+  });
+  pool.push({
+    title: "⏱️ 補時關鍵時刻：十二碼／最後一擊！",
+    desc: "球證吹罰補時關鍵一擊，全場屏息以待，你決定親自操刀定交畀隊友？",
+    choices: [
+      { label: "企出嚟親自操刀（考驗心態與射門）", effect: () => {
+        if (Math.random() < 0.65) { P.shoot = Math.min(99, P.shoot + 2); P.fame += 4; return "皮球直飛死角入網！全場歡呼，你成為關鍵先生！"; }
+        P.stress += 12; return "射門中柱彈出，錯失絕殺機會，賽後壓力倍增。";
+      } },
+      { label: "冷靜分波畀位置更好嘅隊友", effect: () => { P.pass = Math.min(99, P.pass + 2); P.stress = Math.max(0, P.stress - 5); return "你冷靜橫傳助攻隊友破門，團隊配合獲得教練讚賞！"; } }
+    ]
+  });
+
+  // 場外突發狀況
+  if (P.age <= 17) {
+    pool.push({
+      title: "📚 場外兩難：學校測驗／DSE 撞正重要賽事！",
+      desc: "下星期有重要測驗，但球隊同時要踢關鍵比賽，屋企人喺度睇實你。",
+      choices: [
+        { label: "先溫書再踢波（學業+6、家長支持+8，體能-5）", effect: () => { P.study = Math.min(100, P.study + 6); P.parentTrust = Math.min(100, P.parentTrust + 8); P.stamina = Math.max(25, P.stamina - 5); return "你兼顧到溫書同比賽，阿媽終於唔再日日鬧你掛住踢波！"; } },
+        { label: "全力搏盡踢波（全能+1、家長支持-8）", effect: () => { P.drib = Math.min(99, P.drib + 1); P.parentTrust = Math.max(0, P.parentTrust - 8); P.stress += 6; return "你揀咗落場拼搏，雖然踢得唔錯，但返到屋企要面對家長長篇大論。"; } }
+      ]
+    });
+  }
+
+  if (P.age >= 16) {
+    pool.push({
+      title: "📱 Threads 突發輿論：夜蒲／拍拖相被網民瘋傳！",
+      desc: "有人喺 Threads 貼出你放假同朋友／另一半出街嘅相，留言區開始有人質疑你夠唔夠職業。",
+      choices: [
+        { label: "出 Post 霸氣回應：放假放鬆好正常，球場見真章", effect: () => { P.fame += 5; P.stress += 4; return "你喺 Threads 回應引來大量留言，名氣上升，但壓力亦隨之增加。"; } },
+        { label: "收口低調：專心練波，用表現說話", effect: () => { P.discipline = Math.min(99, P.discipline + 4); P.stress = Math.max(0, P.stress - 5); return "你選擇唔再理會網上口水，專心操練令質疑聲慢慢減退。"; } }
+      ]
+    });
+  }
+
+  if (isProLevel()) {
+    pool.push({
+      title: "💼 球會突發：班主縮皮／贊助商斟拍廣告！",
+      desc: "球會最近資金緊絀，同時有本地運動品牌斟你拍宣傳片。",
+      choices: [
+        { label: "接拍廣告賺外快（+$8,000、名氣+4，體能-5）", effect: () => { P.money += 8000; P.fame += 4; P.stamina = Math.max(25, P.stamina - 5); return "廣告出街後街上多人認得你，戶口亦多咗一筆可觀收入！"; } },
+        { label: "婉拒商業活動，留喺球會加操", effect: () => { P.phy = Math.min(99, P.phy + 1); P.discipline = Math.min(99, P.discipline + 3); return "你推咗拍攝專心練波，教練同隊友都睇得出你嘅職業態度。"; } }
+      ]
+    });
+  }
+
+  return rand(pool);
+}
+
 function prepareQuarter() {
   P.lifeUsed = false;
   document.getElementById("life-hint").innerText = "選擇課餘或放假安排，影響體脂、受傷率與心理壓力：";
-
+  if (P.injQuarters > 0) {
+    document.getElementById("event-title").innerText = `🏥 養傷休戰期（尚餘 ${P.injQuarters} 個賽期）`;
+    document.getElementById("event-desc").innerHTML =
+      `你因 <b>${P.injName}</b> 仍未康復，醫生禁止你今期落場比賽！你需要專心做物理治療及復健訓練。`;
+    document.getElementById("action-area").innerHTML =
+      `<button class="warn" onclick="rehabQuarter()">🏥 專心接受物理治療復健（跳過本期比賽，加快康復）</button>`;
+    return;
+  }
+  if (P.isFreeAgent) {
+    document.getElementById("event-title").innerText = "⚠️ 自由身待業中（無球會落班）";
+    document.getElementById("event-desc").innerHTML = "你已經同前球會解約，目前無波踢！請按上方「🔄 申請轉會」搵新球會簽約，或者留家自主保持狀態。";
+    document.getElementById("action-area").innerHTML =
+      `<button onclick="proAction('transfer')">🔍 立即物色新球會簽約</button>
+       <button class="outline" onclick="advanceQuarter('自由身自主跟操一季，等待下個轉會窗機會。')">🏃 自行街場跟操度過本期</button>`;
+    return;
+  }
   if (P.age <= 17 && P.study < 50) {
     document.getElementById("event-title").innerText = "⚠️ 家長下達禁足令！";
-    document.getElementById("event-desc").innerHTML = `你嘅學業成績跌到 <b>${P.study} 分</b>（唔合格）！屋企人禁止你本賽期出賽，強制留喺屋企補習溫書。`;
-    document.getElementById("action-area").innerHTML = `<button class="warn" onclick="serveBan()">乖乖留家補習（學業+12，錯過本季比賽）</button>`;
+    document.getElementById("event-desc").innerHTML =
+      `你嘅學業成績跌到 <b>${P.study} 分</b>（唔合格）！屋企人禁止你本賽期出賽，強制留喺屋企補習溫書。`;
+    document.getElementById("action-area").innerHTML =
+      `<button class="warn" onclick="serveBan()">乖乖留家補習（學業+12，錯過本季比賽）</button>`;
     return;
   }
 
   curMatch = getMatchContext();
+  // 約 65% 機率觸發突發人生／球場／更衣室事件
+  pendingDrama = Math.random() < 0.65 ? buildRandomDrama() : null;
+
   document.getElementById("event-title").innerText = `🏟️ 第 ${P.q}/4 期焦點戰：${curMatch.title}`;
   document.getElementById("event-desc").innerHTML =
-    `<b>對手：</b>${curMatch.opp}<br><b>比賽場地：</b>${curMatch.venue}<br><b>賽前狀態：</b>體能 ${P.stamina}% ｜ 綜合能力 ${getOvr()}`;
+    `<b>對手：</b>${curMatch.opp}<br><b>比賽場地：</b>${curMatch.venue}<br><b>賽前狀態：</b>體能 ${P.stamina}% ｜ 綜合能力 ${getOvr()}` +
+    (pendingDrama ? `<br><span style="color:var(--gold);">⚡ 本期有突發事件待處理（按落場後先作抉擇）</span>` : "");
 
-  document.getElementById("action-area").innerHTML = `
-    <button onclick="playMatch('attack')">🔥 搏盡全力進攻（高表現機會，體能消耗較大）</button>
-    <button class="sec" onclick="playMatch('balanced')">⚖️ 穩紮穩打執行戰術（平衡發揮與體能）</button>
-    <button class="outline" onclick="playMatch('save')">🛡️ 留力保護體能（減低受傷風險）</button>
-  `;
+  if (P.level === "COACH") {
+    document.getElementById("action-area").innerHTML =
+      `<button onclick="triggerMatchOrDrama('attack')">📋 高位壓迫搶攻（爭取大勝，體能消耗高）</button>
+       <button class="sec" onclick="triggerMatchOrDrama('balanced')">⚖️ 穩守反擊部署（平衡攻守與體能）</button>
+       <button class="outline" onclick="triggerMatchOrDrama('save')">🔄 輪換陣容練兵（保護主力體能）</button>`;
+  } else {
+    document.getElementById("action-area").innerHTML =
+      `<button onclick="triggerMatchOrDrama('attack')">🔥 搏盡全力進攻（高表現機會，體能消耗與受傷風險較高）</button>
+       <button class="sec" onclick="triggerMatchOrDrama('balanced')">⚖️ 穩紮穩打執行戰術（平衡發揮與體能）</button>
+       <button class="outline" onclick="triggerMatchOrDrama('save')">🛡️ 留力保護體能（大幅減低受傷風險）</button>`;
+  }
+}
+
+function triggerMatchOrDrama(style) {
+  if (pendingDrama) {
+    const d = pendingDrama;
+    pendingDrama = null;
+    const btnsHtml = d.choices.map((c, idx) =>
+      `<button class="${idx === 0 ? '' : 'sec'}" onclick="resolveDrama(${idx}, '${style}')">${c.label}</button>`
+    ).join("");
+    showModal(`
+      <h3 style="color:var(--gold);">${d.title}</h3>
+      <p style="font-size:14px;line-height:1.6;">${d.desc}</p>
+      ${btnsHtml}
+    `);
+    P._activeDrama = d;
+    return;
+  }
+  playMatch(style, "");
+}
+
+function resolveDrama(choiceIdx, style) {
+  const d = P._activeDrama;
+  const note = d ? d.choices[choiceIdx].effect() : "";
+  P._activeDrama = null;
+  closeModal();
+  renderAll();
+  playMatch(style, note ? `<br>🎭 <span style="color:#93c5fd;">事件結果：${note}</span>` : "");
+}
+
+function rehabQuarter() {
+  P.injQuarters--;
+  P.stamina = Math.min(100, P.stamina + 25);
+  const doneMsg = P.injQuarters === 0
+    ? `✅ 經過漫長復健，你嘅 <b>${P.injName}</b> 已經徹底康復，下期可以重新落場！`
+    : `🏥 繼續留喺物理治療室做復健，<b>${P.injName}</b> 仍需多休養 ${P.injQuarters} 個賽期。`;
+  if (P.injQuarters === 0) P.injName = "";
+  renderAll();
+  advanceQuarter(doneMsg);
 }
 
 function serveBan() {
@@ -478,32 +766,56 @@ function serveBan() {
   advanceQuarter("因為成績唔合格被家長禁足補習，錯過咗呢期比賽。");
 }
 
-function playMatch(style) {
+function playMatch(style, dramaNote = "") {
   const ovr = getOvr();
-  const regGames = rInt(4, 5);
+  let regGames = rInt(4, 5);
   const perfBonus = style === "attack" ? 8 : (style === "balanced" ? 3 : -3);
-  const injRisk = (P.stamina < 45 ? 0.24 : 0.04) - (P.discipline > 75 ? 0.02 : 0);
+  let baseInj = style === "attack" ? 0.08 : (style === "balanced" ? 0.04 : 0.01);
+  if (P.stamina < 50) baseInj += 0.16;
+  if (P.discipline > 75) baseInj -= 0.02;
 
-  if (Math.random() < injRisk && P.level !== "COACH") {
-    P.stamina = 40;
-    P.phy = Math.max(30, P.phy - 2);
-    advanceQuarter(`🤕 <b>比賽期間拉傷大腿肌肉！</b>因體能透支被迫提早傷出，錯過剩餘常規賽，賽後需休養恢復。`);
-    return;
+  let minorInjNote = "";
+  if (Math.random() < baseInj && P.level !== "COACH") {
+    const roll = Math.random();
+    if (roll < 0.55) {
+      const missed = rInt(1, 2);
+      regGames = Math.max(1, regGames - missed);
+      P.stamina = Math.max(30, P.stamina - 15);
+      minorInjNote = `<br>🩹 <span style="color:#fca5a5;">（小傷插曲：期間拉傷小腿，缺陣咗 ${missed} 場常規賽，好彩好快復出）</span>`;
+    } else if (roll < 0.88) {
+      P.injQuarters = 1;
+      P.injName = rand(["大腿後肌二級撕裂","足踝韌帶扭傷"]);
+      P.stamina = 45;
+      P.pace = Math.max(35, P.pace - 1);
+      renderAll();
+      advanceQuarter(`🚑 <b>遭遇中度傷患【${P.injName}】！</b>隊醫宣布需要休戰 <b>1 至 2 個月</b>，直接報銷本期所有比賽！${dramaNote}`);
+      return;
+    } else {
+      P.injQuarters = 2;
+      P.injName = "右膝前十字韌帶 (ACL) 撕裂";
+      P.stamina = 35;
+      P.pace = Math.max(35, P.pace - 3);
+      P.phy = Math.max(35, P.phy - 2);
+      renderAll();
+      advanceQuarter(`🚨 <b>遭遇職業生涯重創【${P.injName}】！</b>需要接受手術並休戰長達 <b>半年（報銷未來 2 個賽期）</b>，能力值有所下滑！${dramaNote}`);
+      return;
+    }
   }
 
   let myGoals = 0, myAssists = 0, myCS = 0;
   const isAtt = ["ST","CF","LW","RW","CAM"].includes(P.pos);
   const isMid = ["CM","CDM","LM","RM"].includes(P.pos);
-
-  if (isAtt) {
-    if (Math.random() < (ovr + perfBonus)/112) myGoals = rInt(1, 2);
-    if (Math.random() < 0.35) myAssists = 1;
-  } else if (isMid) {
-    if (Math.random() < (ovr + perfBonus)/135) myGoals = 1;
-    if (Math.random() < (ovr + perfBonus)/102) myAssists = rInt(1, 2);
-  } else {
-    if (Math.random() < 0.15) myGoals = 1;
-    if (Math.random() < (ovr + perfBonus)/108) myCS = 1;
+  if (P.level !== "COACH") {
+    if (isAtt) {
+      if (Math.random() < (ovr + perfBonus) / 110) myGoals = rInt(1, 2);
+      if (Math.random() < 0.35) myAssists = 1;
+    } else if (isMid) {
+      if (Math.random() < (ovr + perfBonus) / 135) myGoals = 1;
+      if (Math.random() < (ovr + perfBonus) / 100) myAssists = rInt(1, 2);
+    } else {
+      if (Math.random() < 0.15) myGoals = 1;
+      if (Math.random() < (ovr + perfBonus) / 105) myCS = 1;
+    }
   }
 
   const teamGoals = Math.max(myGoals + myAssists, rInt(0, 3));
@@ -511,9 +823,9 @@ function playMatch(style) {
   const win = teamGoals > oppGoals;
   const draw = teamGoals === oppGoals;
 
-  const extraG = isAtt ? rInt(0, 2) : (Math.random() < 0.25 ? 1 : 0);
-  const extraA = isMid ? rInt(0, 2) : (Math.random() < 0.25 ? 1 : 0);
-  const extraCS = (!isAtt && !isMid) ? rInt(1, 2) : 0;
+  const extraG = (P.level !== "COACH" && isAtt) ? rInt(0, 2) : (P.level !== "COACH" && Math.random() < 0.25 ? 1 : 0);
+  const extraA = (P.level !== "COACH" && isMid) ? rInt(0, 2) : (P.level !== "COACH" && Math.random() < 0.25 ? 1 : 0);
+  const extraCS = (P.level !== "COACH" && !isAtt && !isMid) ? rInt(1, 2) : 0;
 
   P.sGames += (1 + regGames);
   P.sGoals += (myGoals + extraG);
@@ -524,21 +836,43 @@ function playMatch(style) {
   P.cAssists += (myAssists + extraA);
   P.cCS += (myCS + extraCS);
 
+  if (curMatch.type === "HKNT") {
+    P.hkCaps++;
+    P.hkGoals += myGoals;
+  }
+
   const grow = style === "attack" ? 2 : 1;
-  if (isAtt) P.shoot = Math.min(99, P.shoot + grow);
-  else if (isMid) P.pass = Math.min(99, P.pass + grow);
-  else P.def = Math.min(99, P.def + grow);
-  P.drib = Math.min(99, P.drib + 1);
+  if (P.level !== "COACH") {
+    if (isAtt) P.shoot = Math.min(99, P.shoot + grow);
+    else if (isMid) P.pass = Math.min(99, P.pass + grow);
+    else P.def = Math.min(99, P.def + grow);
+    P.drib = Math.min(99, P.drib + 1);
+  }
+
   const commuteCost = P.hasCar ? 0 : 3;
   P.stamina = Math.max(25, P.stamina - (style === "attack" ? 17 : 10) - commuteCost);
   if (P.age <= 17) P.study = Math.max(30, P.study - 3);
   if (P.salary > 0) P.money += P.salary * 3;
+  if (curMatch.type === "ACL2" && win) {
+    P.money += 15000;
+    P.fame = Math.min(99, P.fame + 6);
+  }
 
-  let summary = `<b>【全場完場】${curMatch.type === "SCHOOL" ? P.school : P.club} ${teamGoals} – ${oppGoals} ${curMatch.opp}</b><br>` +
+  const sideLabel = curMatch.type === "HKNT"
+    ? "香港代表隊"
+    : (P.level === "COACH" ? `${P.club} 球隊` : (curMatch.type === "SCHOOL" ? P.school : P.club));
+
+  let summary = `<b>【全場完場】${sideLabel} ${teamGoals} – ${oppGoals} ${curMatch.opp}</b><br>` +
     `📍 場地：${curMatch.venue}<br>` +
-    `⭐ 焦點戰個人表現：入球 <b>${myGoals}</b> 球｜助攻 <b>${myAssists}</b> 次` +
-    (["GK","CB"].includes(P.pos) ? `｜零封 ${myCS ? "是" : "否"}` : "") +
-    `<br><span style="font-size:12px;color:var(--muted);">（連同本期另外 ${regGames} 場常規賽，全季已累計 ${P.sGoals} 球 ${P.sAssists} 助攻）</span>`;
+    (P.level === "COACH"
+      ? `📋 執教表現：${win ? "成功帶隊全取三分" : (draw ? "作客／主場各得一分" : "需檢討戰術應變")}`
+      : `⭐ 焦點戰個人表現：入球 <b>${myGoals}</b> 球｜助攻 <b>${myAssists}</b> 次` +
+        (["GK","CB"].includes(P.pos) ? `｜零封 ${myCS ? "是" : "否"}` : "")) +
+    (curMatch.type === "HKNT" ? `<br>🇭🇰 <b style="color:var(--gold);">披上港隊戰衣出戰國際賽（累計大港腳 ${P.hkCaps} 場 ${P.hkGoals} 球）！</b>` : "") +
+    (curMatch.type === "ACL2" ? `<br>🌏 <b style="color:var(--accent);">${win ? "亞冠二級聯賽奏凱，獲得亞洲賽獎金 $15,000 同名氣提升！" : "出戰亞冠二級聯賽累積亞洲賽經驗！"}</b>` : "") +
+    dramaNote +
+    minorInjNote +
+    `<br><span style="font-size:12px;color:var(--muted);">（連同本期另外 ${regGames} 場常規賽，全季已累計 ${P.sGames} 場 ${P.sGoals} 球 ${P.sAssists} 助攻）</span>`;
 
   if (curMatch.type === "SCHOOL") {
     if (win) P.schoolWins++; else if (!draw) P.schoolLosses++;
@@ -547,7 +881,7 @@ function playMatch(style) {
       P.fame = Math.min(99, P.fame + 10);
       summary += `<br>🏆 <b style="color:var(--gold);">歷史性捧起學界甲組 (A Grade) 總冠軍！成功殺入啟德青年運動場及全港學界精英賽！</b>`;
     }
-  } else {
+  } else if (curMatch.type !== "HKNT") {
     P.clubPts += win ? 9 : (draw ? 4 : 1);
     if (curMatch.title.includes("決賽") && win) {
       P.trophies.push(`${P.age}歲 ${P.club} ${curMatch.title}冠軍`);
@@ -557,19 +891,18 @@ function playMatch(style) {
   }
 
   if (P.age >= 16) {
-    const comment = (myGoals > 0 || myAssists > 0)
+    const comment = (P.level === "COACH" ? win : (myGoals > 0 || myAssists > 0))
       ? `@hkfooty_fan：${P.name} 今日喺${curMatch.venue}表現好對辦，有波入又有突破，港隊未來有希望！🔥`
       : `@keyboard_pro：${P.name} 今場隱形咗少少，要再操fit啲體能先得。`;
     document.getElementById("threads-feed").innerHTML = comment;
   }
 
-  // 青年軍獲一隊徵召踢頂級聯賽特別提醒
-  if ((P.level === "YOUTH_PREM" || P.level === "U22") && ovr >= 66 && !P.firstTeamAlerted) {
+  if (P.isHKPLYouth && (P.level === "YOUTH_PREM" || P.level === "U22") && ovr >= 64 && !P.firstTeamAlerted) {
     P.firstTeamAlerted = true;
     P.fame += 12;
     showModal(`
-      <h2 style="color:var(--gold);">🚨 重大里程碑：獲一隊徵召出戰頂級職業聯賽！</h2>
-      <p>憑藉你喺青年軍嘅超班表現，<b>${P.club} 一隊主教練</b>正式將你列入 <b>港超聯（第一組別職業聯賽）</b> 大軍名單並完成職業生涯一隊首秀！</p>
+      <h3 style="color:var(--gold);">🚨 重大里程碑：獲一隊徵召出戰頂級職業聯賽！</h3>
+      <p style="font-size:14px;line-height:1.6;">憑藉你喺青年軍嘅超班表現，<b>${P.baseClub}</b> 一隊主教練正式將你列入 <b>港超聯（第一組別職業聯賽）</b> 大軍名單並完成職業生涯一隊首秀！</p>
       <p style="font-size:13px;color:var(--muted);">全港球迷開始記住你嘅名字，你離正式職業合約又邁進一大步！</p>
       <button onclick="closeModal()">太熱血啦！繼續奮鬥</button>
     `);
@@ -597,49 +930,83 @@ function showEndOfSeasonSummary() {
     ? `${P.school}（${P.schoolZone} ${P.schoolDiv}）：${P.schoolWins}勝 ${P.schoolLosses}負` +
       (P.age >= 16 && P.schoolWins >= 2 ? "（甲組奪冠並出戰啟德學界精英賽）" : "（完成同區學界常規賽）")
     : "已中學畢業";
-
-  const clubSummary = `${P.club}${P.youthGroup ? ' ['+P.youthGroup+']' : ''}：最終排聯賽第 ${rank} 名`;
+  const clubSummary = `${P.club}${P.youthGroup ? ' [' + P.youthGroup + ']' : ''}：最終排聯賽第 ${rank} 名`;
   const line = `<b>【${P.age}歲賽季總結】</b>${clubSummary}｜${schoolSummary}｜全季 ${P.sGames}場 ${P.sGoals}球 ${P.sAssists}助攻`;
   P.history.push(line);
 
   let extraHtml = "";
   const ovr = getOvr();
+  extraHtml += `
+    <div style="margin-top:10px;padding:10px;background:#0f172a;border-radius:10px;border:1px solid #475569;">
+      <b style="color:#38bdf8;">☀️ 賽季結束休賽期（暑假）自主規劃（必選 1 項）：</b>
+      <select id="summer-choice" style="margin-top:6px;">
+        <option value="GAME">🎮 成個暑假留喺屋企打機放空（壓力歸零、體能回滿，自律-4）</option>
+        <option value="STREET">⚽ 晚晚落街場／麥花臣踢跟隊（免費保持球感，盤帶+2，有微傷風險）</option>
+        <option value="CAMP">✈️ 自費去海外集訓營特訓（射門/傳球/速度各+1，需花費 $${P.age < 16 ? 200 : 5000}）</option>
+        <option value="TRAINER">🏋️ 聘請私人體能教練閉關（對抗+2、自律+5，需花費 $${P.age < 16 ? 150 : 3500}）</option>
+      </select>
+    </div>`;
 
   if (P.age === 13) {
-    extraHtml = `<p style="color:var(--accent);">📢 即將升上 14 歲 (U14)，你將迎來青超球會球探考核！</p>`;
+    extraHtml += `
+      <div style="margin-top:10px;padding:10px;background:#0f172a;border-radius:10px;border:1px solid var(--accent);">
+        <b style="color:var(--accent);">🎯 14歲 (U14) 青超球會選拔報名（揀一間球會投考）：</b>
+        <select id="u14-choice" style="margin-top:6px;">
+          <option value="STAY">留效原區隊 (${P.baseClub}) 繼續操練</option>
+          <option value="傑志">投考 傑志 U14（要求 OVR 50+）</option>
+          <option value="理文">投考 理文 U14（要求 OVR 50+）</option>
+          <option value="東方">投考 東方 U14（要求 OVR 48+）</option>
+          <option value="大埔">投考 大埔 U14（要求 OVR 48+）</option>
+          <option value="標準流浪">投考 標準流浪 U14（要求 OVR 46+）</option>
+          <option value="冠忠南區">投考 冠忠南區 U14（要求 OVR 46+）</option>
+        </select>
+      </div>`;
   } else if (P.age === 15) {
-    extraHtml = `
-      <label>🎯 16歲 (U16) 青超選拔志願（揀一間球會投考）：</label>
-      <select id="u16-choice">
-        <option value="傑志">傑志（爭標勁旅，競爭極大）</option>
-        <option value="理文">理文（爭標勁旅，設施完善）</option>
-        <option value="東方">東方（重視青訓提拔）</option>
-        <option value="大埔">大埔（地區豪門，氣氛熱血）</option>
-        <option value="標準流浪">標準流浪（年輕球員搖籃）</option>
-        <option value="冠忠南區">冠忠南區（穩定發揮空間）</option>
-        <option value="南華">南華（傳統名牌）</option>
-        <option value="港會">港會（重視體能與紀律）</option>
-      </select>`;
+    extraHtml += `
+      <div style="margin-top:10px;padding:10px;background:#0f172a;border-radius:10px;border:1px solid var(--accent);">
+        <b style="color:var(--accent);">🎯 16歲 (U16) 青超選拔報名（揀一間球會投考）：</b>
+        <select id="u16-choice" style="margin-top:6px;">
+          <option value="傑志">傑志（港超青超勁旅，要求 OVR 56+）</option>
+          <option value="理文">理文（港超青超勁旅，要求 OVR 56+）</option>
+          <option value="東方">東方（港超青超，要求 OVR 54+）</option>
+          <option value="大埔">大埔（港超青超，要求 OVR 54+）</option>
+          <option value="標準流浪">標準流浪（港超青超，要求 OVR 52+）</option>
+          <option value="冠忠南區">冠忠南區（港超青超，要求 OVR 52+）</option>
+          <option value="北區">北區（港超青超，要求 OVR 50+）</option>
+          <option value="九龍城">九龍城（港超青超，要求 OVR 50+）</option>
+          <option value="南華">南華（傳統名牌，非港超）</option>
+          <option value="港會">港會（重視紀律，非港超）</option>
+          <option value="浩運">浩運（青訓球會，非港超）</option>
+          <option value="晉峰">晉峰（青訓球會，非港超）</option>
+        </select>
+      </div>`;
   } else if (P.age === 17) {
-    extraHtml = `
-      <label>🎓 18歲中六 DSE 放榜人生抉擇（你的學業分：${P.study}）：</label>
-      <select id="dse-choice">
-        <option value="PRO">全職投身職業足球（專攻 U22 與港超一隊）</option>
-        ${P.study >= 60 ? '<option value="UNI">升讀香港大專兼踢港超/甲組（雙軌發展）</option>' : ''}
-        ${P.study >= 75 && ovr >= 60 ? '<option value="NCAA">考獲美國 NCAA 大學體育獎學金留洋</option>' : ''}
-      </select>`;
-  } else if (P.age >= 21 && P.age < 40 && P.level !== "COACH") {
-    const c1 = rand(HKPL_CLUBS).name;
+    const u22Opt = P.isHKPLYouth
+      ? `<option value="U22">升上港超母會「${P.baseClub} U22」出戰 U22 聯賽</option>`
+      : `<option value="LOWER">區隊／非港超畢業，投身「香港甲乙組成人聯賽」打滾</option>`;
+    extraHtml += `
+      <div style="margin-top:10px;padding:10px;background:#0f172a;border-radius:10px;border:1px solid var(--gold);">
+        <b style="color:var(--gold);">🎓 18歲中六 DSE 放榜及畢業出路（學業分：${P.study}）：</b>
+        <select id="dse-choice" style="margin-top:6px;">
+          ${u22Opt}
+          ${P.study >= 60 ? '<option value="UNI">升讀香港大專兼踢聯賽（雙軌發展）</option>' : ''}
+          ${P.study >= 75 && ovr >= 58 ? '<option value="NCAA">考獲美國 NCAA 大學體育獎學金留洋</option>' : ''}
+        </select>
+      </div>`;
+  } else if (P.age >= 18 && P.age < 40 && P.level !== "COACH") {
+    const c1 = rand(HKPL_CLUB_NAMES);
     const c2 = rand(LOWER_CLUBS);
     const ov = rand(OVERSEAS_CLUBS);
-    extraHtml = `
-      <label>✍️ 季尾轉會市場報價單（自由選擇下季去向）：</label>
-      <select id="transfer-choice">
-        <option value="STAY">留效 ${P.club}（維持現有月薪 $${Math.max(18000, P.salary).toLocaleString()}）</option>
-        ${ovr >= 64 ? `<option value="HKPL|${c1}">加盟港超 ${c1}（月薪 $38,000｜爭標主力）</option>` : ''}
-        <option value="LOWER|${c2}">轉投甲組 ${c2}（月薪 $12,000｜確保正選上陣）</option>
-        ${ovr >= 72 ? `<option value="OVERSEAS|${ov.name}">外流加盟 ${ov.name}（月薪 $${ov.pay.toLocaleString()}）</option>` : ''}
-      </select>`;
+    extraHtml += `
+      <div style="margin-top:10px;padding:10px;background:#0f172a;border-radius:10px;border:1px solid var(--accent);">
+        <b style="color:var(--accent);">✍️ 季尾轉會市場報價單（自由選擇下季去向）：</b>
+        <select id="transfer-choice" style="margin-top:6px;">
+          <option value="STAY">留效 ${P.club}（維持現有月薪 $${Math.max(12000, P.salary).toLocaleString()}）</option>
+          ${ovr >= 60 ? `<option value="HKPL|${c1}">簽約港超 ${c1}（月薪 $38,000｜正式征戰港超五大主場）</option>` : ''}
+          <option value="LOWER|${c2}">轉投港甲 ${c2}（月薪 $12,000｜確保正選上陣）</option>
+          ${ovr >= 70 ? `<option value="OVERSEAS|${ov.name}">外流加盟 ${ov.name}（月薪 $${ov.pay.toLocaleString()}）</option>` : ''}
+        </select>
+      </div>`;
   }
 
   if (P.nat !== "中國香港" && P.yearsInHK === 7) {
@@ -649,10 +1016,8 @@ function showEndOfSeasonSummary() {
 
   let retireBtn = "";
   if (P.age >= 40 && P.level !== "COACH") {
-    retireBtn = `
-      <button class="warn" onclick="finishCareer()">🎖️ 40歲光榮掛靴（查看傳奇生涯大結局）</button>
-      <button class="sec" onclick="becomeCoach()">📋 考獲教練牌照，轉型做主教練繼續玩！</button>
-    `;
+    retireBtn = `<button class="warn" onclick="finishCareer()">🎖️ 40歲光榮掛靴（查看傳奇生涯大結局）</button>
+                 <button class="sec" onclick="becomeCoach()">📋 考獲教練牌照，轉型做主教練繼續玩！</button>`;
   }
 
   showModal(`
@@ -664,79 +1029,160 @@ function showEndOfSeasonSummary() {
       <b>綜合能力 (OVR)：</b>${ovr} ｜ <b>體脂自律：</b>${P.discipline}
     </div>
     ${extraHtml}
-    <button onclick="nextSeason()">進入 ${P.age + 1} 歲新賽季 ➔</button>
+    <button onclick="nextSeason()">確認並進入 ${P.age + 1} 歲新賽季 ➔</button>
     ${retireBtn}
   `);
 }
 
 function nextSeason() {
   const ovr = getOvr();
-  if (P.age === 13 && ovr >= 52) {
-    P.club = rand(["傑志","理文","東方","大埔","標準流浪","冠忠南區"]) + " U14";
-    P.level = "YOUTH_PREM";
-    P.youthGroup = "青超 U14";
-    P.teammates = ["陳梓軒 (GK)","葉卓文 (CB)","林樂勤 (CM)","潘沛軒 (RW)","安永佳 (ST)"];
-  } else if (P.age === 15) {
-    const pick = document.getElementById("u16-choice").value;
-    if (ovr >= 56) {
-      P.club = pick + " U16";
-      P.level = "YOUTH_PREM";
-      P.youthGroup = ovr >= 63 ? "青超爭標組" : "青超挑戰組";
-      P.shirtNo = 17;
-    } else {
-      P.club = P.club.replace(" U14","") + " U16";
-      P.level = "YOUTH_ABCD";
-      P.youthGroup = ovr >= 50 ? "非青超 A組" : "非青超 B組";
+  let alertMsg = "";
+  if (document.getElementById("summer-choice")) {
+    const sum = document.getElementById("summer-choice").value;
+    if (sum === "GAME") {
+      P.stress = 0; P.stamina = 100; P.discipline = Math.max(20, P.discipline - 4);
+      alertMsg += "☀️ 暑假留喺屋企打機放空，壓力清零兼體能回滿！<br>";
+    } else if (sum === "STREET") {
+      P.drib = Math.min(99, P.drib + 2);
+      if (Math.random() < 0.15) {
+        P.stamina = 65;
+        alertMsg += "☀️ 暑假晚晚落街場踢跟隊，盤帶技術提升，但硬地踢波整親少少腳眼。<br>";
+      } else {
+        alertMsg += "☀️ 暑假晚晚落麥花臣／街場跟隊，球感同盤帶狀態保持得極好！<br>";
+      }
+    } else if (sum === "CAMP") {
+      const cost = P.age < 16 ? 200 : 5000;
+      if (P.money >= cost) {
+        P.money -= cost;
+        P.shoot = Math.min(99, P.shoot + 1);
+        P.pass = Math.min(99, P.pass + 1);
+        P.pace = Math.min(99, P.pace + 1);
+        alertMsg += "☀️ 完成海外季前集訓營特訓，射門、傳球同速度全面提升！<br>";
+      } else {
+        alertMsg += "☀️ 資金唔夠去海外集訓，改為留港自主慢跑保持狀態。<br>";
+      }
+    } else if (sum === "TRAINER") {
+      const cost = P.age < 16 ? 150 : 3500;
+      if (P.money >= cost) {
+        P.money -= cost;
+        P.phy = Math.min(99, P.phy + 2);
+        P.discipline = Math.min(99, P.discipline + 5);
+        alertMsg += "☀️ 跟私人體能教練閉關操練，對抗力同自律度大幅上升！<br>";
+      } else {
+        alertMsg += "☀️ 資金唔夠請私教，改為喺屋企做掌上壓同平板支撐。<br>";
+      }
     }
-  } else if (P.age === 17) {
+  }
+
+  if (P.isLoaned) {
+    alertMsg += `🔄 外借期滿，你已由 ${P.club} 正式回歸母會【${P.parentClub}】！<br>`;
+    P.club = P.parentClub;
+    P.isLoaned = false;
+    P.level = HKPL_CLUB_NAMES.includes(P.club) ? "HKPL" : "LOWER";
+  }
+
+  if (P.age === 13 && document.getElementById("u14-choice")) {
+    const pick = document.getElementById("u14-choice").value;
+    if (pick !== "STAY") {
+      const req = (pick === "傑志" || pick === "理文") ? 50 : (pick === "東方" || pick === "大埔" ? 48 : 46);
+      if (ovr >= req) {
+        P.baseClub = pick;
+        P.club = pick + " U14";
+        P.isHKPLYouth = true;
+        P.level = "YOUTH_PREM";
+        P.youthGroup = "青超 U14";
+        P.teammates = ["陳梓軒 (GK)","葉卓文 (CB)","林樂勤 (CM)","潘沛軒 (RW)","安永佳 (ST)"];
+        alertMsg += `🎉 選拔成功！你憑 OVR ${ovr} 正式考入【${pick} U14】青超梯隊！`;
+      } else {
+        alertMsg += `可惜！投考【${pick} U14】需要 OVR ${req}（你現時 ${ovr}），暫時留效 ${P.baseClub} 繼續操練！`;
+      }
+    }
+  } else if (P.age === 15 && document.getElementById("u16-choice")) {
+    const pick = document.getElementById("u16-choice").value;
+    const req = (pick === "傑志" || pick === "理文") ? 56 : (pick === "東方" || pick === "大埔" ? 54 : (HKPL_CLUB_NAMES.includes(pick) ? 50 : 48));
+    if (ovr >= req) {
+      P.baseClub = pick;
+      P.club = pick + " U16";
+      P.isHKPLYouth = HKPL_CLUB_NAMES.includes(pick);
+      P.level = P.isHKPLYouth ? "YOUTH_PREM" : "YOUTH_ABCD";
+      P.youthGroup = P.isHKPLYouth ? (ovr >= 62 ? "青超爭標組" : "青超挑戰組") : "非青超 A組";
+      P.shirtNo = 17;
+      alertMsg += `🎉 U16 選拔成功！你已加盟【${pick} U16】出戰 ${P.youthGroup}！`;
+    } else {
+      P.club = P.baseClub + " U16";
+      P.isHKPLYouth = false;
+      P.level = "YOUTH_ABCD";
+      P.youthGroup = ovr >= 48 ? "非青超 B組" : "非青超 C組";
+      alertMsg += `投考【${pick} U16】差少少（需 OVR ${req}），今季留喺 ${P.club} 出戰 ${P.youthGroup}！`;
+    }
+  } else if (P.age === 17 && document.getElementById("dse-choice")) {
     const dse = document.getElementById("dse-choice").value;
-    P.level = "U22";
-    P.youthGroup = "U22 聯賽";
-    P.club = P.club.replace(" U16","").replace(" U14","") + " U22";
     if (dse === "NCAA") {
       P.club = "美國 UCLA 大學校隊";
+      P.level = "OVERSEAS";
+      P.youthGroup = "NCAA 大學聯賽";
       P.isOverseas = true;
+    } else if (dse === "UNI") {
+      P.club = "香港大專校隊（兼踢甲組）";
+      P.level = "LOWER";
+      P.youthGroup = "大專及甲組雙軌";
+      P.salary = 8000;
+      alertMsg += `你展開大專學業與球會雙軌發展，繼續累積比賽經驗！`;
+    } else if (P.isHKPLYouth) {
+      P.level = "U22";
+      P.youthGroup = "U22 聯賽";
+      P.club = P.baseClub + " U22";
+    } else {
+      P.level = "LOWER";
+      P.youthGroup = "";
+      P.club = P.baseClub.replace("區隊","") + " (港甲/乙組)";
+      P.salary = 6500;
+      alertMsg += `區隊及非港超球會不設 U22 聯賽，你正式踏入香港甲乙組成人聯賽打滾！`;
     }
-  } else if (P.age >= 21 && document.getElementById("transfer-choice")) {
+  } else if (P.age >= 18 && document.getElementById("transfer-choice")) {
     const val = document.getElementById("transfer-choice").value;
     if (val === "STAY") {
-      if (P.age === 21) {
-        if (ovr >= 63) {
-          P.level = "HKPL"; P.youthGroup = ""; P.club = rand(HKPL_CLUBS).name; P.salary = 25000; P.shirtNo = 10;
-        } else {
-          P.level = "LOWER"; P.youthGroup = ""; P.club = rand(LOWER_CLUBS); P.salary = 8000; P.shirtNo = 14;
-        }
+      if (P.age <= 21 && P.level === "U22" && P.isHKPLYouth && ovr >= 60) {
+        P.level = "HKPL"; P.youthGroup = ""; P.club = P.baseClub; P.salary = 25000; P.shirtNo = 10;
+        alertMsg += `恭喜！你由 ${P.baseClub} U22 正式獲提拔簽約【${P.baseClub} 港超一隊】！`;
+      } else if (P.age >= 18 && P.level === "LOWER" && ovr >= 62 && Math.random() < 0.5) {
+        const promoClub = rand(HKPL_CLUB_NAMES);
+        P.level = "HKPL"; P.youthGroup = ""; P.club = promoClub; P.salary = 22000; P.shirtNo = 16;
+        alertMsg += `你在低組別表現搶鏡，獲港超【${promoClub}】招手升班一隊！`;
+      } else {
+        P.salary = Math.max(12000, P.salary || 12000);
       }
     } else if (val.startsWith("HKPL|")) {
-      P.level = "HKPL"; P.youthGroup = ""; P.isOverseas = false; P.club = val.split("|")[1]; P.salary = 38000; P.shirtNo = 7;
+      P.level = "HKPL"; P.youthGroup = ""; P.isOverseas = false; P.isFreeAgent = false; P.club = val.split("|")[1]; P.salary = 38000; P.shirtNo = 7;
     } else if (val.startsWith("LOWER|")) {
-      P.level = "LOWER"; P.youthGroup = ""; P.isOverseas = false; P.club = val.split("|")[1]; P.salary = 12000;
+      P.level = "LOWER"; P.youthGroup = ""; P.isOverseas = false; P.isFreeAgent = false; P.club = val.split("|")[1]; P.salary = 12000;
     } else if (val.startsWith("OVERSEAS|")) {
       const cName = val.split("|")[1];
       P.overseasObj = OVERSEAS_CLUBS.find(x => x.name === cName);
-      P.level = "OVERSEAS"; P.youthGroup = ""; P.isOverseas = true; P.club = cName; P.salary = P.overseasObj.pay; P.shirtNo = 9;
+      P.level = "OVERSEAS"; P.youthGroup = ""; P.isOverseas = true; P.isFreeAgent = false; P.club = cName; P.salary = P.overseasObj.pay; P.shirtNo = 9;
     }
   }
 
   if (P.age === 16 && (P.level === "YOUTH_PREM" || P.level === "YOUTH_ABCD")) {
     P.club = P.club.replace("U16","U18");
   }
-
   if (P.age >= 34 && P.discipline < 75) {
     P.pace = Math.max(35, P.pace - 3);
     P.phy = Math.max(35, P.phy - 2);
   }
-
   if (!P.isOverseas) P.yearsInHK++;
   P.age++;
   P.q = 1;
+  P.contractMoveUsed = false;
   P.sGames = 0; P.sGoals = 0; P.sAssists = 0; P.sCS = 0;
   P.schoolWins = 0; P.schoolLosses = 0; P.clubPts = 0;
-  P.stamina = Math.min(100, P.stamina + 25);
-
+  P.stamina = Math.min(100, P.stamina + 20);
   closeModal();
   renderAll();
   prepareQuarter();
+  if (alertMsg) {
+    document.getElementById("event-desc").innerHTML = `<b style="color:var(--gold);">${alertMsg}</b><br><br>` + document.getElementById("event-desc").innerHTML;
+  }
 }
 
 function becomeCoach() {
@@ -757,6 +1203,7 @@ function finishCareer() {
       <b>球員姓名：</b>${P.name}（${P.age}歲退役）<br>
       <b>生涯總上陣：</b>${P.cGames} 場<br>
       <b>生涯總入球：</b>${P.cGoals} 球 ｜ <b>總助攻：</b>${P.cAssists} 次<br>
+      <b>大港腳紀錄：</b>${P.hkCaps} 場 ｜ <b>入球：</b>${P.hkGoals} 球<br>
       <b>贏得獎盃數：</b>${P.trophies.length} 座<br>
       <b>退役總資產：</b>$${P.money.toLocaleString()} ${P.hasHouse ? '（持有自置私樓）' : ''}
     </div>
@@ -768,6 +1215,7 @@ function showModal(html) {
   document.getElementById("modal-body").innerHTML = html;
   document.getElementById("modal").classList.remove("hidden");
 }
+
 function closeModal() {
   document.getElementById("modal").classList.add("hidden");
 }
