@@ -78,6 +78,10 @@
     margin-bottom:14px;
     border:1px solid #334155;
   }
+  .patch-card {
+    background:#172554;
+    border-color:#3b82f6;
+  }
   h2,h3 {
     margin:0 0 10px 0;
     font-size:17px;
@@ -222,7 +226,7 @@
     margin:0;
     padding-left:18px;
     font-size:13px;
-    color:#cbd5e1;
+    color:#e2e8f0;
     line-height:1.65;
   }
   .hidden {
@@ -233,6 +237,11 @@
 <body>
 
 <div id="setup-screen" class="container">
+  <div class="card patch-card">
+    <h3>🆕 最新更新內容</h3>
+    <ul class="patch-list patch-notes-target"></ul>
+  </div>
+
   <div class="card">
     <h2>⚽ 香港足球人生模擬器</h2>
     <p style="font-size:13px;color:var(--muted);margin-top:0;">由 12 歲中一學界與區隊起步，經歷 U14 / U16 青超選拔、港超三大盃賽、亞冠二級聯賽（ACL2）、大港腳徵召、分齡突發事件、紅黃牌／球證爭議、轉會租借、感情與養車供樓開支及分級傷患考驗，踢到 40 歲＋高齡掛靴！</p>
@@ -306,11 +315,6 @@
     <button type="button" id="btn-start-game">正式展開 12 歲足球人生 ⚽</button>
     <button type="button" class="sec hidden" id="btn-continue-save">▶️ 繼續上次自動存檔</button>
   </div>
-
-  <div class="card">
-    <h3>🆕 最新更新內容</h3>
-    <ul class="patch-list patch-notes-target"></ul>
-  </div>
 </div>
 
 <div id="game-ui" class="hidden">
@@ -328,6 +332,11 @@
   </header>
 
   <div id="tab-main" class="container">
+    <div class="card patch-card">
+      <h3>🆕 最新更新內容</h3>
+      <ul class="patch-list patch-notes-target"></ul>
+    </div>
+
     <div class="card">
       <h3 id="event-title">📅 本季第 1 焦點賽期</h3>
       <div class="log-box" id="event-desc">準備迎接新賽季！先安排你嘅日常訓練、健身同生活重心。</div>
@@ -364,11 +373,6 @@
     <div class="card hidden" id="threads-card">
       <h3>📱 Threads 球迷動態（16歲解鎖）</h3>
       <div id="threads-feed" style="font-size:13px;color:#cbd5e1;line-height:1.55;">暫未有新帖文。</div>
-    </div>
-
-    <div class="card">
-      <h3>🆕 最新更新內容</h3>
-      <ul class="patch-list patch-notes-target"></ul>
     </div>
   </div>
 
@@ -411,9 +415,9 @@
 </div>
 
 <script>
-const SAVE_KEY = "HK_FOOTBALL_LIFE_SAVE_V3";
+const SAVE_KEY = "HK_FOOTBALL_LIFE_SAVE_V4";
 const PATCH_NOTES = [
-  "12 歲開局畫面同入局後主畫面都會顯示「最新更新內容」，唔使入咗場先睇到。",
+  "「最新更新內容」移到最頂當眼位置，開局同入局後第一眼就睇到。",
   "十二碼命中率按射門、壓力與體能動態計算（約 32%–55%），會射偏、中柱或被門將撲出，唔再求球都入。",
   "12 歲開局入波機會提升；28 歲或以上外流機會大幅減少；外流期間唔會外借返香港。"
 ];
