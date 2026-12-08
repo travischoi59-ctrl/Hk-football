@@ -306,6 +306,11 @@
     <button type="button" id="btn-start-game">正式展開 12 歲足球人生 ⚽</button>
     <button type="button" class="sec hidden" id="btn-continue-save">▶️ 繼續上次自動存檔</button>
   </div>
+
+  <div class="card">
+    <h3>🆕 最新更新內容</h3>
+    <ul class="patch-list patch-notes-target"></ul>
+  </div>
 </div>
 
 <div id="game-ui" class="hidden">
@@ -363,7 +368,7 @@
 
     <div class="card">
       <h3>🆕 最新更新內容</h3>
-      <ul class="patch-list" id="patch-notes-list"></ul>
+      <ul class="patch-list patch-notes-target"></ul>
     </div>
   </div>
 
@@ -406,11 +411,10 @@
 </div>
 
 <script>
-const SAVE_KEY = "HK_FOOTBALL_LIFE_SAVE_V2";
+const SAVE_KEY = "HK_FOOTBALL_LIFE_SAVE_V3";
 const PATCH_NOTES = [
-  "重新整合完整版原始碼，強化開局按鈕點擊與畫面切換穩定度。",
+  "12 歲開局畫面同入局後主畫面都會顯示「最新更新內容」，唔使入咗場先睇到。",
   "十二碼命中率按射門、壓力與體能動態計算（約 32%–55%），會射偏、中柱或被門將撲出，唔再求球都入。",
-  "主畫面保留「最新更新內容」欄，每次改版都會清楚列明更新項目。",
   "12 歲開局入波機會提升；28 歲或以上外流機會大幅減少；外流期間唔會外借返香港。"
 ];
 const SCHOOLS_BY_ZONE = {
@@ -463,9 +467,10 @@ function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function rInt(min,max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 
 function renderPatchNotes() {
-  const el = document.getElementById("patch-notes-list");
-  if (!el) return;
-  el.innerHTML = PATCH_NOTES.map(n => `<li>${n}</li>`).join("");
+  const targets = document.querySelectorAll(".patch-notes-target");
+  targets.forEach(el => {
+    el.innerHTML = PATCH_NOTES.map(n => `<li>${n}</li>`).join("");
+  });
 }
 
 function saveGame() {
