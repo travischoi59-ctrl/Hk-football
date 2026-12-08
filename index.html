@@ -5,40 +5,229 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>香港足球人生模擬器</title>
 <style>
-  :root { --bg:#0f172a; --card:#1e293b; --accent:#10b981; --gold:#f59e0b; --danger:#ef4444; --text:#f8fafc; --muted:#94a3b8; }
-  * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif; -webkit-tap-highlight-color:transparent; }
-  body { margin:0; background:var(--bg); color:var(--text); padding-bottom:80px; }
-  header { background:#020617; padding:12px 16px; border-bottom:1px solid #334155; position:sticky; top:0; z-index:10; }
-  .top-row { display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:16px; }
-  .sub-row { font-size:12px; color:var(--muted); margin-top:6px; display:flex; flex-wrap:wrap; gap:6px; }
-  .badge { background:#334155; padding:3px 9px; border-radius:12px; color:#e2e8f0; font-size:12px; }
-  .badge.gold { background:rgba(245,158,11,0.2); color:var(--gold); border:1px solid var(--gold); }
-  .badge.danger { background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid var(--danger); }
-  .container { max-width:760px; margin:0 auto; padding:14px; }
-  .card { background:var(--card); border-radius:14px; padding:16px; margin-bottom:14px; border:1px solid #334155; }
-  h2,h3 { margin:0 0 10px 0; font-size:17px; }
-  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
-  input,select { width:100%; padding:12px; border-radius:10px; border:1px solid #475569; background:#0f172a; color:#fff; font-size:15px; }
-  button { width:100%; padding:13px; border:none; border-radius:10px; background:var(--accent); color:#020617; font-weight:700; font-size:15px; cursor:pointer; margin-top:8px; }
-  button:active { opacity:0.85; transform:scale(0.99); }
-  button.sec { background:#334155; color:#fff; }
-  button.warn { background:var(--gold); color:#000; }
-  button.danger { background:var(--danger); color:#fff; }
-  button.outline { background:transparent; border:1px solid #475569; color:#e2e8f0; }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
-  .stat-row { display:flex; justify-content:space-between; font-size:13px; margin:7px 0 3px; }
-  .bar { height:8px; background:#0f172a; border-radius:6px; overflow:hidden; }
-  .bar-fill { height:100%; background:var(--accent); transition:width 0.3s; }
-  nav { position:fixed; bottom:0; left:0; right:0; background:#020617; border-top:1px solid #334155; display:flex; z-index:20; }
-  nav button { margin:0; border-radius:0; background:transparent; color:var(--muted); padding:14px 4px; font-size:14px; border-top:3px solid transparent; }
-  nav button.active { color:var(--accent); border-top-color:var(--accent); background:#0f172a; }
-  .log-box { background:#020617; padding:13px; border-radius:10px; font-size:14px; line-height:1.6; border-left:4px solid var(--accent); margin-bottom:10px; }
-  .modal { position:fixed; inset:0; background:rgba(0,0,0,0.88); display:flex; align-items:center; justify-content:center; padding:16px; z-index:50; }
-  .modal-content { background:var(--card); border:1px solid #475569; border-radius:16px; padding:18px; max-width:540px; width:100%; max-height:88vh; overflow-y:auto; }
-  .teammate { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #334155; font-size:14px; }
-  .patch-list { margin:0; padding-left:18px; font-size:13px; color:#cbd5e1; line-height:1.65; }
-  .hidden { display:none !important; }
+  :root {
+    --bg:#0f172a;
+    --card:#1e293b;
+    --accent:#10b981;
+    --gold:#f59e0b;
+    --danger:#ef4444;
+    --text:#f8fafc;
+    --muted:#94a3b8;
+  }
+  * {
+    box-sizing:border-box;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body {
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    padding-bottom:84px;
+  }
+  header {
+    background:#020617;
+    padding:12px 16px;
+    border-bottom:1px solid #334155;
+    position:sticky;
+    top:0;
+    z-index:10;
+  }
+  .top-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:700;
+    font-size:16px;
+    gap:8px;
+  }
+  .sub-row {
+    font-size:12px;
+    color:var(--muted);
+    margin-top:6px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .badge {
+    background:#334155;
+    padding:3px 9px;
+    border-radius:12px;
+    color:#e2e8f0;
+    font-size:12px;
+  }
+  .badge.gold {
+    background:rgba(245,158,11,0.2);
+    color:var(--gold);
+    border:1px solid var(--gold);
+  }
+  .badge.danger {
+    background:rgba(239,68,68,0.2);
+    color:#fca5a5;
+    border:1px solid var(--danger);
+  }
+  .container {
+    max-width:760px;
+    margin:0 auto;
+    padding:14px;
+  }
+  .card {
+    background:var(--card);
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:14px;
+    border:1px solid #334155;
+  }
+  h2,h3 {
+    margin:0 0 10px 0;
+    font-size:17px;
+  }
+  label {
+    display:block;
+    font-size:13px;
+    color:var(--muted);
+    margin:10px 0 4px;
+  }
+  input,select {
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #475569;
+    background:#0f172a;
+    color:#fff;
+    font-size:15px;
+  }
+  button {
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:10px;
+    background:var(--accent);
+    color:#020617;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    margin-top:8px;
+    touch-action:manipulation;
+  }
+  button:active {
+    opacity:0.85;
+    transform:scale(0.99);
+  }
+  button.sec {
+    background:#334155;
+    color:#fff;
+  }
+  button.warn {
+    background:var(--gold);
+    color:#000;
+  }
+  button.danger {
+    background:var(--danger);
+    color:#fff;
+  }
+  button.outline {
+    background:transparent;
+    border:1px solid #475569;
+    color:#e2e8f0;
+  }
+  .grid2 {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+  .grid3 {
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:6px;
+  }
+  .stat-row {
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    margin:7px 0 3px;
+  }
+  .bar {
+    height:8px;
+    background:#0f172a;
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .bar-fill {
+    height:100%;
+    background:var(--accent);
+    transition:width 0.3s;
+  }
+  nav {
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    background:#020617;
+    border-top:1px solid #334155;
+    display:flex;
+    z-index:20;
+  }
+  nav button {
+    margin:0;
+    border-radius:0;
+    background:transparent;
+    color:var(--muted);
+    padding:14px 4px;
+    font-size:14px;
+    border-top:3px solid transparent;
+  }
+  nav button.active {
+    color:var(--accent);
+    border-top-color:var(--accent);
+    background:#0f172a;
+  }
+  .log-box {
+    background:#020617;
+    padding:13px;
+    border-radius:10px;
+    font-size:14px;
+    line-height:1.6;
+    border-left:4px solid var(--accent);
+    margin-bottom:10px;
+  }
+  .modal {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.88);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    z-index:50;
+  }
+  .modal-content {
+    background:var(--card);
+    border:1px solid #475569;
+    border-radius:16px;
+    padding:18px;
+    max-width:540px;
+    width:100%;
+    max-height:88vh;
+    overflow-y:auto;
+  }
+  .teammate {
+    display:flex;
+    justify-content:space-between;
+    padding:9px 0;
+    border-bottom:1px solid #334155;
+    font-size:14px;
+  }
+  .patch-list {
+    margin:0;
+    padding-left:18px;
+    font-size:13px;
+    color:#cbd5e1;
+    line-height:1.65;
+  }
+  .hidden {
+    display:none !important;
+  }
 </style>
 </head>
 <body>
@@ -114,8 +303,8 @@
       <option value="元朗區隊">元朗區隊</option><option value="北區區隊">北區區隊</option>
       <option value="大埔區隊">大埔區隊</option><option value="離島區隊">離島區隊</option>
     </select>
-    <button type="button" id="btn-start-game" onclick="startGame()">正式展開 12 歲足球人生 ⚽</button>
-    <button type="button" class="sec hidden" id="btn-continue-save" onclick="loadSaveGame()">▶️ 繼續上次自動存檔</button>
+    <button type="button" id="btn-start-game">正式展開 12 歲足球人生 ⚽</button>
+    <button type="button" class="sec hidden" id="btn-continue-save">▶️ 繼續上次自動存檔</button>
   </div>
 </div>
 
@@ -217,10 +406,11 @@
 </div>
 
 <script>
-const SAVE_KEY = "HK_FOOTBALL_LIFE_SAVE_V1";
+const SAVE_KEY = "HK_FOOTBALL_LIFE_SAVE_V2";
 const PATCH_NOTES = [
-  "十二碼命中率調低至按射門、壓力與體能動態計算（約 35%–52%），會出現射偏、被門將撲出或中柱，唔再求球都入。",
-  "主畫面新增「最新更新內容」欄，每次改版都會清楚列明更新項目。",
+  "重新整合完整版原始碼，強化開局按鈕點擊與畫面切換穩定度。",
+  "十二碼命中率按射門、壓力與體能動態計算（約 32%–55%），會射偏、中柱或被門將撲出，唔再求球都入。",
+  "主畫面保留「最新更新內容」欄，每次改版都會清楚列明更新項目。",
   "12 歲開局入波機會提升；28 歲或以上外流機會大幅減少；外流期間唔會外借返香港。"
 ];
 const SCHOOLS_BY_ZONE = {
@@ -291,7 +481,7 @@ function loadSaveGame() {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return;
     const data = JSON.parse(raw);
-    if (!data.P) return;
+    if (!data || !data.P) return;
     P = data.P;
     curMatch = data.curMatch || null;
     pendingDrama = null;
@@ -300,101 +490,91 @@ function loadSaveGame() {
     renderPatchNotes();
     renderAll();
     prepareQuarter();
-  } catch (e) {}
-}
-
-function initStartScreen() {
-  renderPatchNotes();
-  try {
-    if (localStorage.getItem(SAVE_KEY)) {
-      document.getElementById("btn-continue-save").classList.remove("hidden");
-    }
-  } catch (e) {}
-  const startBtn = document.getElementById("btn-start-game");
-  if (startBtn && !startBtn.dataset.bound) {
-    startBtn.dataset.bound = "1";
-    startBtn.addEventListener("click", startGame);
+  } catch (e) {
+    alert("讀取存檔時發生問題，將為你開新局。");
+    startGame();
   }
-}
-
-window.addEventListener("DOMContentLoaded", initStartScreen);
-if (document.readyState !== "loading") {
-  initStartScreen();
 }
 
 function startGame() {
-  try {
-    const schoolEl = document.getElementById("in-school");
-    const distEl = document.getElementById("in-district");
-    const nameEl = document.getElementById("in-name");
-    const natEl = document.getElementById("in-nat");
-    const footEl = document.getElementById("in-foot");
-    const posEl = document.getElementById("in-pos");
+  const sRaw = (document.getElementById("in-school").value || "萬鈞匯知中學|港九區|D3").split("|");
+  const distVal = document.getElementById("in-district").value || "沙田區隊";
+  const rawName = (document.getElementById("in-name").value || "").trim();
 
-    const sRaw = (schoolEl && schoolEl.value ? schoolEl.value : "萬鈞匯知中學|港九區|D3").split("|");
-    const distVal = (distEl && distEl.value) ? distEl.value : "沙田區隊";
-
-    P = {
-      name: (nameEl && nameEl.value ? nameEl.value.trim() : "") || "陳浩然",
-      nat: (natEl && natEl.value) || "中國香港",
-      yearsInHK: 0,
-      pos: (posEl && posEl.value) || "ST",
-      foot: (footEl && footEl.value) || "右腳",
-      age: 12,
-      q: 1,
-      school: sRaw[0] || "萬鈞匯知中學",
-      schoolZone: sRaw[1] || "港九區",
-      schoolDiv: sRaw[2] || "D3",
-      baseClub: distVal,
-      club: distVal,
-      isHKPLYouth: false,
-      level: "DISTRICT",
-      youthGroup: "",
-      isOverseas: false,
-      overseasObj: null,
-      isLoaned: false,
-      parentClub: "",
-      isFreeAgent: false,
-      contractMoveUsed: false,
-      shirtNo: 45,
-      money: 300,
-      salary: 0,
-      hasCar: false,
-      hasHouse: false,
-      relationship: "單身",
-      shoot: 46, pass: 46, drib: 46, def: 44, pace: 48, phy: 42,
-      stamina: 95,
-      discipline: 65,
-      study: 72,
-      parentTrust: 75,
-      stress: 20,
-      fame: 10,
-      hkCaps: 0,
-      hkGoals: 0,
-      injQuarters: 0,
-      injName: "",
-      sGames: 0, sGoals: 0, sAssists: 0, sCS: 0,
-      schoolWins: 0, schoolLosses: 0,
-      clubPts: 0,
-      cGames: 0, cGoals: 0, cAssists: 0, cCS: 0,
-      awards: [],
-      trophies: [],
-      history: [],
-      lifeUsed: false,
-      firstTeamAlerted: false,
-      teammates: ["林子軒 (GK)", "黃俊傑 (CB)", "張家朗 (CM)", "李梓豪 (LW)", "周柏豪 (ST)"]
-    };
-    pendingDrama = null;
-    document.getElementById("setup-screen").classList.add("hidden");
-    document.getElementById("game-ui").classList.remove("hidden");
-    renderPatchNotes();
-    saveGame();
-    renderAll();
-    prepareQuarter();
-  } catch (err) {
-    alert("開局發生錯誤：" + (err && err.message ? err.message : err));
-  }
+  P = {
+    name: rawName || "陳浩然",
+    nat: document.getElementById("in-nat").value || "中國香港",
+    yearsInHK: 0,
+    pos: document.getElementById("in-pos").value || "ST",
+    foot: document.getElementById("in-foot").value || "右腳",
+    age: 12,
+    q: 1,
+    school: sRaw[0] || "萬鈞匯知中學",
+    schoolZone: sRaw[1] || "港九區",
+    schoolDiv: sRaw[2] || "D3",
+    baseClub: distVal,
+    club: distVal,
+    isHKPLYouth: false,
+    level: "DISTRICT",
+    youthGroup: "",
+    isOverseas: false,
+    overseasObj: null,
+    isLoaned: false,
+    parentClub: "",
+    isFreeAgent: false,
+    contractMoveUsed: false,
+    shirtNo: 45,
+    money: 300,
+    salary: 0,
+    hasCar: false,
+    hasHouse: false,
+    relationship: "單身",
+    shoot: 46, pass: 46, drib: 46, def: 44, pace: 48, phy: 42,
+    stamina: 95,
+    discipline: 65,
+    study: 72,
+    parentTrust: 75,
+    stress: 20,
+    fame: 10,
+    hkCaps: 0,
+    hkGoals: 0,
+    injQuarters: 0,
+    injName: "",
+    sGames: 0, sGoals: 0, sAssists: 0, sCS: 0,
+    schoolWins: 0, schoolLosses: 0,
+    clubPts: 0,
+    cGames: 0, cGoals: 0, cAssists: 0, cCS: 0,
+    awards: [],
+    trophies: [],
+    history: [],
+    lifeUsed: false,
+    firstTeamAlerted: false,
+    teammates: ["林子軒 (GK)", "黃俊傑 (CB)", "張家朗 (CM)", "李梓豪 (LW)", "周柏豪 (ST)"]
+  };
+  pendingDrama = null;
+  document.getElementById("setup-screen").classList.add("hidden");
+  document.getElementById("game-ui").classList.remove("hidden");
+  renderPatchNotes();
+  saveGame();
+  renderAll();
+  prepareQuarter();
 }
+
+function bindStartControls() {
+  renderPatchNotes();
+  const startBtn = document.getElementById("btn-start-game");
+  if (startBtn) startBtn.onclick = startGame;
+  const contBtn = document.getElementById("btn-continue-save");
+  if (contBtn) contBtn.onclick = loadSaveGame;
+  try {
+    if (localStorage.getItem(SAVE_KEY) && contBtn) {
+      contBtn.classList.remove("hidden");
+    }
+  } catch (e) {}
+}
+
+window.addEventListener("DOMContentLoaded", bindStartControls);
+if (document.readyState !== "loading") bindStartControls();
 
 function getOvr() {
   if (["GK","CB","LB","RB","LWB","RWB"].includes(P.pos)) {
