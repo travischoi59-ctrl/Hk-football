@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>香港足球人生模擬器 v16.0</title>
+<title>香港足球人生模擬器 v17.0</title>
 <style>
   :root {
     --bg:#06120e;
@@ -238,7 +238,6 @@
     100% { transform:scale(1); opacity:1; }
   }
 
-  /* 捧盃動畫特效 */
   .trophy-anim-box {
     text-align:center;
     padding:14px 10px;
@@ -391,7 +390,7 @@
 <div id="setup-screen" class="container">
   <div id="home-patch-card" class="card patch-card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-      <h3 style="margin:0;">🆕 最新更新內容（v16.0）</h3>
+      <h3 style="margin:0;">🆕 最新更新內容（v17.0）</h3>
       <button type="button" class="outline" style="width:auto;padding:5px 9px;font-size:11px;" onclick="forceReloadLatest()">🔄 載入最新版本</button>
     </div>
     <ul class="patch-list patch-notes-target"></ul>
@@ -399,21 +398,33 @@
 
   <div class="card">
     <h2>⚽ 香港足球人生模擬器</h2>
-    <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px 0;">揀好你係咩型即刻開踢｜簽約年期｜U14 選拔抉擇｜聯賽排名｜捧盃動畫｜賽季總結</p>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px 0;">全港 18 區隊開局｜U14 選拔抉擇｜U18 後成年出路｜聯賽排名｜捧盃動畫｜賽季總結</p>
 
     <label>球員花名</label>
     <input id="in-name" value="偉傑" placeholder="輸入你的花名">
 
     <div class="grid2">
       <div>
-        <label>12 歲區隊</label>
+        <label>12 歲區隊（全港 18 區）</label>
         <select id="in-district">
-          <option value="油尖旺區隊">油尖旺區隊</option>
-          <option value="沙田區隊">沙田區隊</option>
-          <option value="觀塘區隊">觀塘區隊</option>
           <option value="中西區隊">中西區隊</option>
-          <option value="元朗區隊">元朗區隊</option>
+          <option value="灣仔區隊">灣仔區隊</option>
+          <option value="東區隊">東區隊</option>
+          <option value="南區隊">南區隊</option>
+          <option value="油尖旺區隊" selected>油尖旺區隊</option>
+          <option value="深水埗區隊">深水埗區隊</option>
+          <option value="九龍城區隊">九龍城區隊</option>
+          <option value="黃大仙區隊">黃大仙區隊</option>
+          <option value="觀塘區隊">觀塘區隊</option>
+          <option value="北區隊">北區隊</option>
+          <option value="大埔區隊">大埔區隊</option>
+          <option value="沙田區隊">沙田區隊</option>
+          <option value="西貢區隊">西貢區隊</option>
+          <option value="荃灣區隊">荃灣區隊</option>
           <option value="屯門區隊">屯門區隊</option>
+          <option value="元朗區隊">元朗區隊</option>
+          <option value="葵青區隊">葵青區隊</option>
+          <option value="離島區隊">離島區隊</option>
         </select>
       </div>
       <div>
@@ -451,7 +462,7 @@
     </div>
     <div class="sub-row">
       <span class="badge accent" id="hdr-club">油尖旺區隊</span>
-      <span class="badge blue" id="hdr-rank">聯賽 第 4 名</span>
+      <span class="badge blue" id="hdr-rank">聯賽 第 9/18 名</span>
       <span class="badge" id="hdr-contract">約剩 1 年</span>
       <span class="badge" id="hdr-type">勤奮型</span>
       <span class="badge" id="hdr-rating">能力 47/78</span>
@@ -530,7 +541,7 @@
       <h3>📊 數值與合約</h3>
       <div id="stats-meta" style="font-size:12.5px;line-height:1.6;color:#cbd5e1;margin-bottom:8px;"></div>
       <div id="stats-bars"></div>
-      <button type="button" class="outline" style="width:100%;margin-top:10px;" onclick="forceReloadLatest()">🔄 載入最新版本（v16.0）</button>
+      <button type="button" class="outline" style="width:100%;margin-top:10px;" onclick="forceReloadLatest()">🔄 載入最新版本（v17.0）</button>
     </div>
   </div>
 
@@ -553,15 +564,13 @@
 </div>
 
 <script>
-const APP_VERSION = "v16.0";
-const SAVE_KEY = "HK_FOOTBALL_V16_0";
+const APP_VERSION = "v17.0";
+const SAVE_KEY = "HK_FOOTBALL_V17_0";
 
 // 主頁「更新內容」只寫今次最新改動
 const PATCH_NOTES = [
-  "開局簡化：只揀「球員類型」（勤奮型、天才型、技術型、硬朗型），唔使揀潛力同路線。",
-  "新增「🏠 返回主畫面」掣同「🛑 提早退休」掣。",
-  "加盟或轉會時可以揀「簽約簽幾多年」（1 年／2 年／3 年約）；U14 唔一定踢青超，畀你揀「去唔去選拔」。",
-  "聯賽實時顯示自己「第幾名」，每季完咗有「賽季總結」，贏盃彈出「捧盃動畫」。"
+  "補齊全港 18 區區隊開局與區隊賽程，區隊唔算青超，U14 繼續畀你揀「去唔去選拔」。",
+  "U18 之後冇得再踢青年軍，只有踢緊「青超 U18」先有機會衝「港超聯 U22」；未踢青超 U18 或未達標就直接落成年乙組或丙組。"
 ];
 
 const ARCHETYPES = {
@@ -571,7 +580,12 @@ const ARCHETYPES = {
   "硬朗型": { pot: 80, okRate: 0.71, drainMod: -1, stressMod: -1, injMod: -0.03, label: "身體硬＋少傷患" }
 };
 
-const DISTRICT_TEAMS = ["油尖旺區隊", "沙田區隊", "觀塘區隊", "中西區隊", "元朗區隊", "屯門區隊"];
+const DISTRICT_18_TEAMS = [
+  "中西區隊", "灣仔區隊", "東區隊", "南區隊",
+  "油尖旺區隊", "深水埗區隊", "九龍城區隊", "黃大仙區隊", "觀塘區隊",
+  "北區隊", "大埔區隊", "沙田區隊", "西貢區隊", "荃灣區隊",
+  "屯門區隊", "元朗區隊", "葵青區隊", "離島區隊"
+];
 
 const YOUTH_TEAMS = {
   U14: ["至尊沙田 U14", "傑志 U14", "理文 U14", "東方 U14", "大埔 U14", "標準流浪 U14"],
@@ -602,19 +616,19 @@ const FRA1_CLUBS = ["巴黎聖日耳門", "馬賽", "里昂", "摩納哥", "里�
 
 const LEAGUES = {
   DISTRICT: {
-    code: "DISTRICT", tier: 0, name: "區隊", uLabel: "區隊階段", fullName: "全港青少年區隊聯賽",
-    clubs: DISTRICT_TEAMS, cups: ["全港區際邀請盃"], wagePerYear: 1500, staminaDrain: 9, stressGain: 4, reqRating: 45
+    code: "DISTRICT", tier: 0, name: "18 區聯賽", uLabel: "區隊階段", fullName: "全港 18 區青少年足球聯賽",
+    clubs: DISTRICT_18_TEAMS, cups: ["全港 18 區盃"], wagePerYear: 1500, staminaDrain: 9, stressGain: 4, reqRating: 45
   },
   YOUTH_U14: {
-    code: "YOUTH_U14", tier: 1, name: "青超 U14", uLabel: "U14 梯隊", fullName: "香港超級青年聯賽 U14",
+    code: "YOUTH_U14", tier: 1, name: "青超 U14", uLabel: "U14 青超", fullName: "香港超級青年聯賽 U14",
     clubs: YOUTH_TEAMS.U14, cups: ["青超 U14 盃"], wagePerYear: 4000, staminaDrain: 10, stressGain: 4, reqRating: 50
   },
   YOUTH_U16: {
-    code: "YOUTH_U16", tier: 2, name: "青超 U16", uLabel: "U16 梯隊", fullName: "香港超級青年聯賽 U16",
+    code: "YOUTH_U16", tier: 2, name: "青超 U16", uLabel: "U16 青超", fullName: "香港超級青年聯賽 U16",
     clubs: YOUTH_TEAMS.U16, cups: ["青超 U16 盃"], wagePerYear: 7000, staminaDrain: 11, stressGain: 5, reqRating: 55
   },
   YOUTH_U18: {
-    code: "YOUTH_U18", tier: 3, name: "青超 U18", uLabel: "U18 梯隊", fullName: "香港超級青年聯賽 U18",
+    code: "YOUTH_U18", tier: 3, name: "青超 U18", uLabel: "U18 青超", fullName: "香港超級青年聯賽 U18",
     clubs: YOUTH_TEAMS.U18, cups: ["青超 U18 足總盃"], wagePerYear: 11000, staminaDrain: 12, stressGain: 5, reqRating: 60
   },
   U22: {
@@ -622,11 +636,11 @@ const LEAGUES = {
     clubs: YOUTH_TEAMS.U22, cups: ["U22 足總盃", "U22 聯賽盃"], wagePerYear: 120000, staminaDrain: 14, stressGain: 7, reqRating: 64
   },
   HK3: {
-    code: "HK3", tier: 3, name: "港丙", uLabel: "成年低組別", fullName: "香港丙組聯賽",
+    code: "HK3", tier: 3, name: "港丙", uLabel: "成年丙組", fullName: "香港丙組聯賽",
     clubs: LOCAL_CLUBS.HK3, cups: ["初級組足總盃"], wagePerYear: 45000, staminaDrain: 13, stressGain: 6, reqRating: 54
   },
   HK2: {
-    code: "HK2", tier: 4, name: "港乙", uLabel: "成年低組別", fullName: "香港乙組聯賽",
+    code: "HK2", tier: 4, name: "港乙", uLabel: "成年乙組", fullName: "香港乙組聯賽",
     clubs: LOCAL_CLUBS.HK2, cups: ["初級組足總盃"], wagePerYear: 85000, staminaDrain: 13, stressGain: 6, reqRating: 58
   },
   HK1: {
@@ -677,7 +691,6 @@ function getTeamCountForLeague(lg) {
 function initSeasonLeagueRank() {
   const lg = getLeague();
   const total = getTeamCountForLeague(lg);
-  // 開季按能力與難度設定初始聯賽排名
   const mid = Math.max(2, Math.min(total - 1, Math.round(total * 0.55)));
   G.leagueRank = mid;
   G.leagueTotalTeams = total;
@@ -685,7 +698,6 @@ function initSeasonLeagueRank() {
 
 function adjustLeagueRank(deltaPos) {
   const total = G.leagueTotalTeams || getTeamCountForLeague(getLeague());
-  // deltaPos > 0 代表名次上升（數字變細，例如第 5 ➔ 第 3）
   G.leagueRank = Math.max(1, Math.min(total, (G.leagueRank || Math.ceil(total / 2)) - deltaPos));
 }
 
@@ -815,8 +827,8 @@ function startGame() {
     stepIdx: 0,
     seasonIncome: 0,
     seasonTrophies: [],
-    leagueRank: 4,
-    leagueTotalTeams: 6,
+    leagueRank: 9,
+    leagueTotalTeams: 18,
     history: []
   };
 
@@ -944,7 +956,6 @@ function setVisualBoard({ mode, pillText, lanes, home, away, score, icon, line, 
   document.getElementById("hero-sub").innerText = sub;
 }
 
-// 捧盃動畫彈窗
 function triggerTrophyAnimation(trophyName, bonusCash, onContinue) {
   showModal(`
     <div class="trophy-anim-box">
@@ -1060,7 +1071,7 @@ function renderMatchTurn(step) {
         G.tackles += 2;
         ic = "🧤";
         ln = `${dirName}封堵成功！零封保住勝局`;
-        sb = `能力 +1・升至第 ${G.leagueRank} 名`;
+        sb = isCup ? "能力 +1・攔截 +2" : `能力 +1・升至第 ${G.leagueRank} 名`;
       } else {
         G.goals += 1;
         ic = "🔥";
@@ -1190,7 +1201,6 @@ function evaluateSeasonGoal() {
   return false;
 }
 
-// 賽季總結彈窗
 function openSeasonSummaryModal() {
   const lg = getLeague();
   if (G.leagueCode === "HKPL") {
@@ -1233,7 +1243,6 @@ function openSeasonSummaryModal() {
   };
 }
 
-// 簽約年期選擇器
 function promptContractYears(targetLeagueCode, targetClub, onSigned) {
   const targetLg = LEAGUES[targetLeagueCode] || getLeague();
   showModal(`
@@ -1281,31 +1290,21 @@ function advanceToNextSeasonAfterSummary() {
     return showCareerSummary(false);
   }
 
-  // 合約未到期且未升呢，扣 1 年合約繼續踢
-  if (G.contractYearsLeft > 1 && G.leagueCode !== "YOUTH_U18") {
-    G.contractYearsLeft -= 1;
-    initSeasonLeagueRank();
-    saveGame();
-    renderAll();
-    renderSeasonStep();
-    return;
-  }
-
-  // 區隊／U14 階段：畀你揀「去唔去選拔」（唔一定踢青超）
+  // 區隊或青超 U14 階段：畀你揀「去唔去選拔」（唔一定踢青超）
   if ((G.leagueCode === "DISTRICT" || G.leagueCode === "YOUTH_U14") && G.age >= 13 && G.age <= 15) {
     const canPassTrial = G.rating >= 48 || G.archetype === "天才型" || G.archetype === "勤奮型";
     showModal(`
       <h3 style="color:var(--gold);">🎯 U14 選拔抉擇</h3>
-      <p style="font-size:13px;line-height:1.6;">唔一定踢青超——你要唔要去參加 <b>U14 選拔</b>？</p>
+      <p style="font-size:13px;line-height:1.6;">區隊唔算青超——你要唔要去參加 <b>青超 U14 選拔</b>？</p>
       <button type="button" class="warn" id="btn-go-trial">⚡ 去 U14 選拔（試入青超梯隊）</button>
-      <button type="button" class="sec" id="btn-skip-trial">🏠 唔去選拔，留喺現有梯隊練波</button>
+      <button type="button" class="sec" id="btn-skip-trial">🏠 唔去選拔，留喺現隊踢波</button>
     `);
     document.getElementById("btn-go-trial").onclick = () => {
       closeModal();
       if (canPassTrial) {
         const opts = ["至尊沙田", "傑志", "理文", "東方", "大埔", "標準流浪"];
         showModal(`
-          <h3>🌟 U14 選拔成功！揀球會梯隊</h3>
+          <h3>🌟 U14 選拔成功！揀青超梯隊</h3>
           ${opts.map(c => `<button type="button" class="u14-club-btn" data-c="${c}">⚽ ${c} U14</button>`).join("")}
         `);
         document.querySelectorAll(".u14-club-btn").forEach(b => {
@@ -1318,7 +1317,7 @@ function advanceToNextSeasonAfterSummary() {
       } else {
         G.contractYearsLeft = 1;
         initSeasonLeagueRank();
-        G.history.push(`<b>${G.age} 歲・U14 選拔：</b>今次選拔差少少，繼續累積經驗。`);
+        G.history.push(`<b>${G.age} 歲・U14 選拔：</b>今次選拔差少少，留喺現隊繼續踢。`);
         saveGame(); renderAll(); renderSeasonStep();
       }
     };
@@ -1326,13 +1325,23 @@ function advanceToNextSeasonAfterSummary() {
       G.contractYearsLeft = 1;
       G.stamina = Math.min(100, G.stamina + 8);
       initSeasonLeagueRank();
-      G.history.push(`<b>${G.age} 歲・U14 選拔：</b>選擇唔去選拔，專注調整狀態。`);
+      G.history.push(`<b>${G.age} 歲・U14 選拔：</b>選擇唔去選拔，留喺現隊調整。`);
       closeModal(); saveGame(); renderAll(); renderSeasonStep();
     };
     return;
   }
 
-  // U14 -> U16 -> U18
+  // 合約未到期且未升呢，扣 1 年合約繼續踢
+  if (G.contractYearsLeft > 1 && G.leagueCode !== "YOUTH_U18") {
+    G.contractYearsLeft -= 1;
+    initSeasonLeagueRank();
+    saveGame();
+    renderAll();
+    renderSeasonStep();
+    return;
+  }
+
+  // 青超 U14 -> U16 -> U18
   if (G.leagueCode === "YOUTH_U14" && G.age >= 15 && G.rating >= 52) {
     G.leagueCode = "YOUTH_U16";
     G.club = G.club.replace(" U14", " U16");
@@ -1350,13 +1359,14 @@ function advanceToNextSeasonAfterSummary() {
     G.history.push(`<b>${G.age} 歲：</b>升上 ${G.club}`);
   }
 
-  // U18 畢業分流：達標入 U22；未夠格落港甲或港丙
-  if (G.leagueCode === "YOUTH_U18" && G.age >= 18) {
-    if (G.potential >= 76 && G.rating >= 58) {
+  // 18 歲成年出路：只有踢緊「青超 U18」先有機會衝「港超聯 U22」；未踢青超 U18 或未達標就直接落成年乙組或丙組
+  if (G.age >= 18 && ["DISTRICT", "YOUTH_U14", "YOUTH_U16", "YOUTH_U18"].includes(G.leagueCode)) {
+    const isYouthU18 = G.leagueCode === "YOUTH_U18";
+    if (isYouthU18 && G.potential >= 76 && G.rating >= 58) {
       const u22Opts = LOCAL_CLUBS.HKPL.slice().sort(() => 0.5 - Math.random()).slice(0, 4);
       if (!u22Opts.includes("至尊沙田")) u22Opts[0] = "至尊沙田";
       showModal(`
-        <h3>🌟 達標入選「港超聯 U22」</h3>
+        <h3>🌟 青超 U18 達標・入選「港超聯 U22」</h3>
         ${u22Opts.map(c => `<button type="button" class="u22-btn" data-c="${c}">⚽ ${c} U22</button>`).join("")}
       `);
       document.querySelectorAll(".u22-btn").forEach(b => {
@@ -1367,10 +1377,18 @@ function advanceToNextSeasonAfterSummary() {
       });
       return;
     } else {
-      const code = G.rating >= 56 ? "HK1" : "HK3";
-      const lgNext = LEAGUES[code];
+      const adultCode = (isYouthU18 && G.rating >= 56) ? "HK2" : "HK3";
+      const lgNext = LEAGUES[adultCode];
       const clubNext = rand(lgNext.clubs);
-      promptContractYears(code, clubNext);
+      G.history.push(`<b>${G.age} 歲・成年出路：</b>U18 後冇得再踢青年軍，落成年${lgNext.name}「${clubNext}」踢起！`);
+      showModal(`
+        <h3>📌 踏入成年・加盟${lgNext.name}「${clubNext}」</h3>
+        <p style="font-size:13px;line-height:1.55;">過咗 U18 冇得再踢青年軍，落成年組別由低踢起！</p>
+        <button type="button" id="btn-adult-sign">簽約落場 ➔</button>
+      `);
+      document.getElementById("btn-adult-sign").onclick = () => {
+        promptContractYears(adultCode, clubNext);
+      };
       return;
     }
   }
@@ -1383,7 +1401,7 @@ function advanceToNextSeasonAfterSummary() {
     return;
   }
 
-  // 港丙／港乙／港甲 逐級升班
+  // 港丙 -> 港乙 -> 港甲 -> 港超 逐級升班
   const lowMap = { HK3: ["HK2", 58], HK2: ["HK1", 61], HK1: ["HKPL", 65] };
   if (lowMap[G.leagueCode] && G.rating >= lowMap[G.leagueCode][1]) {
     const [nextCode] = lowMap[G.leagueCode];
