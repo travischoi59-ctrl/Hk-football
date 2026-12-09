@@ -24,11 +24,11 @@
     margin:0;
     background:var(--bg);
     color:var(--text);
-    padding-bottom:84px;
+    padding-bottom:78px;
   }
   header {
     background:#020617;
-    padding:12px 16px;
+    padding:10px 14px;
     border-bottom:1px solid #334155;
     position:sticky;
     top:0;
@@ -39,38 +39,38 @@
     justify-content:space-between;
     align-items:center;
     font-weight:700;
-    font-size:16px;
+    font-size:15px;
     gap:8px;
   }
   .sub-row {
-    font-size:12px;
+    font-size:11px;
     color:var(--muted);
     margin-top:6px;
     display:flex;
     flex-wrap:wrap;
-    gap:6px;
+    gap:5px;
   }
   .badge {
     background:#334155;
-    padding:3px 9px;
-    border-radius:12px;
+    padding:3px 8px;
+    border-radius:10px;
     color:#e2e8f0;
-    font-size:12px;
+    font-size:11px;
   }
   .badge.gold {
-    background:rgba(245,158,11,0.2);
+    background:rgba(245,158,11,0.18);
     color:var(--gold);
-    border:1px solid var(--gold);
+    border:1px solid rgba(245,158,11,0.5);
   }
   .badge.accent {
-    background:rgba(16,185,129,0.2);
+    background:rgba(16,185,129,0.18);
     color:#6ee7b7;
-    border:1px solid var(--accent);
+    border:1px solid rgba(16,185,129,0.5);
   }
   .badge.blue {
-    background:rgba(59,130,246,0.2);
+    background:rgba(59,130,246,0.18);
     color:#93c5fd;
-    border:1px solid var(--blue);
+    border:1px solid rgba(59,130,246,0.5);
   }
   .badge.danger {
     background:rgba(239,68,68,0.2);
@@ -78,56 +78,66 @@
     border:1px solid var(--danger);
   }
   .container {
-    max-width:760px;
+    max-width:680px;
     margin:0 auto;
-    padding:14px;
+    padding:12px;
   }
   .card {
     background:var(--card);
     border-radius:14px;
-    padding:16px;
-    margin-bottom:14px;
+    padding:14px;
+    margin-bottom:12px;
     border:1px solid #334155;
   }
   .patch-card {
     background:#172554;
     border-color:#3b82f6;
   }
-  .goal-card {
+  .mini-goal-bar {
     background:#1e1b4b;
-    border-color:#6366f1;
+    border:1px solid #4f46e5;
+    border-radius:12px;
+    padding:10px 12px;
+    margin-bottom:12px;
+    font-size:12px;
+    color:#e0e7ff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
   }
   h2,h3 {
-    margin:0 0 10px 0;
-    font-size:17px;
+    margin:0 0 8px 0;
+    font-size:16px;
   }
   label {
     display:block;
-    font-size:13px;
+    font-size:12px;
     color:var(--muted);
-    margin:10px 0 4px;
+    margin:9px 0 4px;
   }
   input,select {
     width:100%;
-    padding:12px;
+    padding:11px;
     border-radius:10px;
     border:1px solid #475569;
     background:#0f172a;
     color:#fff;
-    font-size:15px;
+    font-size:14px;
   }
   button {
     width:100%;
-    padding:13px;
+    padding:12px;
     border:none;
     border-radius:10px;
     background:var(--accent);
     color:#020617;
     font-weight:700;
-    font-size:15px;
+    font-size:14px;
     cursor:pointer;
     margin-top:8px;
     touch-action:manipulation;
+    line-height:1.35;
   }
   button:active {
     opacity:0.85;
@@ -137,10 +147,16 @@
     background:#334155;
     color:#fff;
   }
+  button.warn {
+    background:var(--gold);
+    color:#020617;
+  }
   button.outline {
-    background:transparent;
+    background:#0f172a;
     border:1px solid #475569;
     color:#e2e8f0;
+    font-size:13px;
+    padding:10px 8px;
   }
   .grid2 {
     display:grid;
@@ -151,7 +167,7 @@
     display:flex;
     justify-content:space-between;
     font-size:13px;
-    margin:7px 0 3px;
+    margin:8px 0 4px;
   }
   .bar {
     height:8px;
@@ -179,8 +195,8 @@
     border-radius:0;
     background:transparent;
     color:var(--muted);
-    padding:14px 4px;
-    font-size:14px;
+    padding:13px 4px;
+    font-size:13px;
     border-top:3px solid transparent;
   }
   nav button.active {
@@ -190,12 +206,12 @@
   }
   .log-box {
     background:#020617;
-    padding:13px;
+    padding:12px;
     border-radius:10px;
     font-size:14px;
-    line-height:1.65;
+    line-height:1.6;
     border-left:4px solid var(--accent);
-    margin-bottom:10px;
+    margin-bottom:8px;
   }
   .modal {
     position:fixed;
@@ -211,8 +227,8 @@
     background:var(--card);
     border:1px solid #475569;
     border-radius:16px;
-    padding:18px;
-    max-width:560px;
+    padding:16px;
+    max-width:540px;
     width:100%;
     max-height:88vh;
     overflow-y:auto;
@@ -222,7 +238,7 @@
     padding-left:18px;
     font-size:13px;
     color:#e2e8f0;
-    line-height:1.65;
+    line-height:1.6;
   }
   .hidden {
     display:none !important;
@@ -239,7 +255,7 @@
 
   <div class="card">
     <h2>⚽ 香港足球人生模擬器</h2>
-    <p style="font-size:13px;color:var(--muted);margin-top:0;">由 <b>12 歲</b> 區隊起步，經過<b>港丙 → 港乙 → 港甲 → 港超（包含至尊沙田及全部本地球會）</b>逐級爬升，再闖蕩<b>J2／泰超 → J1／荷甲 → 英超</b>，一直踢到 <b>37 歲</b> 掛靴！每年設有<b>上下半季兩場重要比賽</b>，能力成長慢而實，考驗耐心同抉擇。</p>
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">由 <b>12 歲</b> 區隊起步，經過<b>港丙 → 港乙 → 港甲 → 港超（包含至尊沙田及全部本地球會）</b>逐級爬升，再闖蕩<b>J2／泰超 → J1／荷甲 → 英超</b>，一直踢到 <b>37 歲</b> 掛靴！</p>
 
     <label>球員花名</label>
     <input id="in-name" value="阿朗" placeholder="輸入你的花名">
@@ -294,43 +310,48 @@
 <div id="game-ui" class="hidden">
   <header>
     <div class="top-row">
-      <span id="hdr-name">阿朗（12 歲）</span>
+      <span id="hdr-name">阿朗（前鋒）</span>
       <span id="hdr-stage" style="color:var(--accent);">12 歲・上半季</span>
     </div>
     <div class="sub-row">
       <span class="badge accent" id="hdr-club">油尖旺區隊（區隊聯賽）</span>
-      <span class="badge gold" id="hdr-money">儲蓄 $1,000</span>
-      <span class="badge" id="hdr-rating">能力 44</span>
-      <span class="badge blue" id="hdr-pot">潛力 70</span>
+      <span class="badge" id="hdr-rating">能力 44/70</span>
+      <span class="badge" id="hdr-cond">體能 92｜壓力 12</span>
+      <span class="badge gold" id="hdr-money">$1,000</span>
       <span class="badge hidden" id="hdr-injury"></span>
     </div>
   </header>
 
   <div id="tab-main" class="container">
-    <div class="card goal-card">
-      <h3>🎯 目標進度追蹤</h3>
-      <div id="goal-status-box" style="font-size:13px;line-height:1.65;color:#e0e7ff;"></div>
+    <div class="mini-goal-bar" onclick="switchTab('stats')" style="cursor:pointer;">
+      <span id="mini-goal-text">📌 今季目標：載入中...</span>
+      <span style="color:#a5b4fc;font-weight:700;white-space:nowrap;">詳情 ➔</span>
     </div>
 
     <div class="card">
       <h3 id="match-title">🏟️ 本半季重要比賽</h3>
-      <div class="log-box" id="match-desc">每年有上下半季兩場重要比賽！揀一個決定，影響今場表現、體能、傷病與球探目光。</div>
+      <div class="log-box" id="match-desc">準備落場！</div>
       <div id="action-area"></div>
     </div>
 
     <div class="card">
-      <h3>💪 課餘／季中操練與調整（每半季 1 次）</h3>
-      <p style="font-size:12px;color:var(--muted);margin-top:0;" id="train-hint">能力成長慢而實，唔會一撳就狂升，體能太低硬操易傷：</p>
+      <h3>💪 季中操練與調整（每半季 1 次）</h3>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 6px 0;" id="train-hint">先調整狀態再踢重要比賽，低體能硬上易拉傷：</p>
       <div class="grid2">
-        <button type="button" class="outline" onclick="doTrain('pot')">🔥 專項特訓（潛力+1, 體能-18, 壓力+4）</button>
-        <button type="button" class="outline" onclick="doTrain('phys')">🏃 體能對抗加操（有機會能力+1, 體能-20）</button>
-        <button type="button" class="outline" onclick="doTrain('rest')">💆 物理治療＋休息（體能+22, 壓力-12）</button>
-        <button type="button" class="outline" onclick="doTrain('parttime')">🛵 兼職搵食（儲蓄+$10k, 壓力+8, 體能-8）</button>
+        <button type="button" class="outline" onclick="doTrain('pot')">🔥 專項特訓（潛力+1）</button>
+        <button type="button" class="outline" onclick="doTrain('phys')">🏃 對抗加操（能力+1機率）</button>
+        <button type="button" class="outline" onclick="doTrain('rest')">💆 物理休息（體能+22）</button>
+        <button type="button" class="outline" onclick="doTrain('parttime')">🛵 兼職搵食（+$10,000）</button>
       </div>
     </div>
   </div>
 
   <div id="tab-stats" class="container hidden">
+    <div class="card" style="background:#1e1b4b;border-color:#6366f1;">
+      <h3>🎯 雙層目標進度</h3>
+      <div id="goal-detail-box" style="font-size:13px;line-height:1.65;color:#e0e7ff;"></div>
+    </div>
+
     <div class="card">
       <h3>📊 球員數值與香港金字塔階梯</h3>
       <div id="stats-meta" style="font-size:13px;line-height:1.65;color:#cbd5e1;margin-bottom:10px;"></div>
@@ -357,13 +378,14 @@
 </div>
 
 <script>
-const SAVE_KEY = "HK_FOOTBALL_SLOW_REALISTIC_V9";
+const SAVE_KEY = "HK_FOOTBALL_PHASE_UI_V10";
 const PATCH_NOTES = [
   "新增香港本地四級聯賽完整球會名單：港丙（16隊）、港乙（16隊）、港甲（14隊）及港超（11隊，包含至尊沙田）。",
   "調高通關挑戰度：18歲後需由港丙／港乙／港甲逐級爬升港超，再經 J2／泰超 → J1／荷甲 → 英超，外流表現差有機會坐冷板凳甚至被外借降級。",
   "加入「終極生涯主線目標」與「短期賽季目標」系統，並為「後衛」加入專屬防守回追、頭鎚解圍、零封場次（Clean Sheets）及防守目標。",
   "高難度再收緊：新增肌肉拉傷／傷病損耗、高壓失誤率上升、升班試腳成功率受限及目標失敗代價；「更新內容」只會喺主頁顯示。",
-  "放慢節奏與能力成長：每年分上下半季共兩場重要比賽，能力值唔再狂升，每次只會細微起伏並受潛力上限約束。"
+  "放慢節奏與能力成長：每年分上下半季共兩場重要比賽，能力值唔再狂升，每次只會細微起伏並受潛力上限約束。",
+  "精簡手機單頁排版並加入分階段生涯事件（區隊學業、低組別班費、盃賽十二碼兩步互動、外流適應及老將壓陣）。"
 ];
 
 const LOCAL_CLUBS = {
@@ -500,7 +522,8 @@ function createSeasonGoal() {
   if (isDef) {
     return rand([
       {
-        title: "銅牆鐵壁（後衛目標）",
+        title: "銅牆鐵壁",
+        shortDesc: `今季零封達 ${G.cleanSheets + 2} 場（現 ${G.cleanSheets}）`,
         desc: "今季兩場大戰累積再添至少 2 場零封（Clean Sheets）",
         type: "cleanSheets",
         target: G.cleanSheets + 2,
@@ -508,7 +531,8 @@ function createSeasonGoal() {
         failText: "壓力+7、球探熱度-4"
       },
       {
-        title: "鐵血閘門（後衛目標）",
+        title: "鐵血閘門",
+        shortDesc: `今季關鍵攔截達 ${G.tackles + 4} 次（現 ${G.tackles}）`,
         desc: "今季兩場大戰累積多 4 次關鍵攔截解圍",
         type: "tackles",
         target: G.tackles + 4,
@@ -516,7 +540,8 @@ function createSeasonGoal() {
         failText: "壓力+6、球探熱度-4"
       },
       {
-        title: "高強度抗壓（後衛目標）",
+        title: "高強度抗壓",
+        shortDesc: "季尾體能≥60 且壓力<48",
         desc: "季尾體能保持 60 以上且壓力低於 48",
         type: "condition",
         target: 1,
@@ -527,7 +552,8 @@ function createSeasonGoal() {
   }
   return rand([
     {
-      title: "鋒線殺手（進攻目標）",
+      title: "鋒線殺手",
+      shortDesc: `今季入球+助攻達 ${(G.goals + G.assists) + 2}（現 ${G.goals + G.assists}）`,
       desc: "今季兩場大戰入球＋助攻總數再增加至少 2 個",
       type: "ga",
       target: (G.goals + G.assists) + 2,
@@ -535,7 +561,8 @@ function createSeasonGoal() {
       failText: "壓力+7、球探熱度-4"
     },
     {
-      title: "核心引擎（全能目標）",
+      title: "核心引擎",
+      shortDesc: `季尾能力升至 ${Math.min(G.potential, G.rating + 1)}（現 ${G.rating}）`,
       desc: "季尾能力值至少比開季提升 1 點",
       type: "ratingUp",
       target: G.rating + 1,
@@ -543,7 +570,8 @@ function createSeasonGoal() {
       failText: "壓力+6、球探熱度-4"
     },
     {
-      title: "自律職業態度（狀態目標）",
+      title: "自律職業態度",
+      shortDesc: "季尾體能≥60 且壓力<48",
       desc: "季尾體能保持 60 以上且壓力低於 48",
       type: "condition",
       target: 1,
@@ -551,6 +579,15 @@ function createSeasonGoal() {
       failText: "體能-7、壓力+5"
     }
   ]);
+}
+
+function getShortGoalProgressText(sg) {
+  if (!sg) return "";
+  if (sg.type === "cleanSheets") return `今季零封 ${G.cleanSheets}/${sg.target} 場`;
+  if (sg.type === "tackles") return `今季攔截 ${G.tackles}/${sg.target} 次`;
+  if (sg.type === "ga") return `今季入球+助攻 ${G.goals + G.assists}/${sg.target}`;
+  if (sg.type === "ratingUp") return `今季能力 ${G.rating}/${sg.target}`;
+  return `體能 ${Math.round(G.stamina)}/60 ｜ 壓力 ${Math.round(G.stress)}/<48`;
 }
 
 function startGame() {
@@ -669,24 +706,29 @@ function renderAll() {
   document.getElementById("hdr-name").innerText = `${G.name}（${G.pos}）`;
   document.getElementById("hdr-stage").innerText = `${G.age} 歲・${halfLabel(G.half)}`;
   document.getElementById("hdr-club").innerText = `${G.club}（${lg.name}）`;
-  document.getElementById("hdr-money").innerText = `儲蓄 $${G.money.toLocaleString()}`;
-  document.getElementById("hdr-rating").innerText = `能力 ${G.rating}`;
-  document.getElementById("hdr-pot").innerText = `潛力 ${G.potential}`;
+  document.getElementById("hdr-rating").innerText = `能力 ${G.rating}/${G.potential}`;
+  document.getElementById("hdr-cond").innerText = `體能 ${Math.round(G.stamina)}｜壓力 ${Math.round(G.stress)}`;
+  document.getElementById("hdr-money").innerText = `$${G.money.toLocaleString()}`;
 
   const injBadge = document.getElementById("hdr-injury");
   if (G.injuredYears > 0) {
-    injBadge.innerText = "🩹 輕傷未癒";
+    injBadge.innerText = "🩹 輕傷";
     injBadge.classList.remove("hidden");
     injBadge.classList.add("danger");
   } else {
     injBadge.classList.add("hidden");
   }
 
-  const { cg, done, progressText } = checkCareerGoalStatus();
   const sg = G.seasonGoal;
-  document.getElementById("goal-status-box").innerHTML =
+  document.getElementById("mini-goal-text").innerHTML =
+    `📌 <b>${sg.title}：</b>${getShortGoalProgressText(sg)}`;
+
+  const { cg, done, progressText } = checkCareerGoalStatus();
+  document.getElementById("goal-detail-box").innerHTML =
     `<b>🏆 生涯主線（${cg.title}）：</b>${done ? "<span style='color:var(--accent);'>✔ 已達成！</span>" : progressText}<br>` +
-    `<b>📌 今季短期目標（${sg.title}）：</b>${sg.desc} <span style="color:var(--gold);">（獎勵：${sg.rewardText}｜失敗：${sg.failText}）</span>`;
+    `<span style="color:#c7d2fe;font-size:12px;">${cg.desc}</span><br><br>` +
+    `<b>📌 今季短期目標（${sg.title}）：</b>${sg.desc}<br>` +
+    `<span style="color:var(--gold);font-size:12px;">獎勵：${sg.rewardText} ｜ 失敗代價：${sg.failText}</span>`;
 
   const posStats = G.pos === "後衛"
     ? `<b>零封場次：</b>${G.cleanSheets} 場 ｜ <b>關鍵攔截：</b>${G.tackles} 次 ｜ <b>死球入球：</b>${G.goals} 球`
@@ -719,132 +761,296 @@ function pickScenario() {
   const isDef = G.pos === "後衛";
   const lg = getLeague();
   const hName = halfLabel(G.half);
-  const stressPenalty = G.stress > 65 ? 0.18 : 0;
+  const stressPenalty = G.stress > 65 ? 0.16 : 0;
 
-  if (isDef) {
-    return rand([
-      {
-        title: `🛡️ ${lg.name}（${hName}）防守硬仗！補時單刀回追`,
-        desc: `代表 ${G.club} 喺${hName}關鍵大戰領先 1:0 到補時階段，對手前鋒突破越位形成單刀直撲禁區，你係最後一道防線！`,
-        optA: {
-          label: "⚡ 搏命飛鏟封堵（體能-15, 成功機會高但食牌/傷病風險高）",
-          run: () => {
-            G.stamina = Math.max(0, G.stamina - 15);
-            const failProb = 0.42 + stressPenalty;
-            if (Math.random() > failProb) {
-              G.cleanSheets += 1;
-              G.tackles += 2;
-              if (Math.random() < 0.45) nudgeRating(1);
-              G.scoutHeat = Math.min(100, G.scoutHeat + 7);
-              return "精準飛鏟連人帶波清出底線！成功保住零封勝局！" + checkInjuryRisk(0.18);
+  // 1) 盃賽／關鍵十二碼兩步互動事件（約 30% 機率觸發，打破重複感）
+  if (Math.random() < 0.30) {
+    if (isDef) {
+      return {
+        isTwoStep: true,
+        title: `🏆 淘汰賽關鍵防線！${lg.name}（${hName}）最後五分鐘`,
+        desc: `代表 ${G.club} 踢緊淘汰賽，對手全軍壓上準備開出戰術角球，你要先決定防守部署：`,
+        step1A: {
+          label: "🧱 指揮防線造越位陷阱（高風險高回報）",
+          nextDesc: "對手快開短角球並斜傳入禁區！對方前鋒正準備接應，你下一步點做？",
+          step2A: {
+            label: "⚡ 果斷壓上一步夾擊封射門",
+            run: () => {
+              G.stamina = Math.max(0, G.stamina - 13);
+              if (Math.random() > 0.40 + stressPenalty) {
+                G.cleanSheets += 1;
+                G.tackles += 2;
+                if (Math.random() < 0.5) nudgeRating(1);
+                G.scoutHeat = Math.min(100, G.scoutHeat + 9);
+                return "越位陷阱＋夾擊完美配合！成功瓦解對手最後一擊保住零封！";
+              }
+              G.stress = Math.min(100, G.stress + 10);
+              return "造越位差半步被對手突破失波，防線溝通受到質疑！" + checkInjuryRisk(0.15);
             }
-            G.stress = Math.min(100, G.stress + 11);
-            G.scoutHeat = Math.max(0, G.scoutHeat - 4);
-            return "鏟球慢咗半步輸十二碼兼食牌，賽後被批評魯莽！" + checkInjuryRisk(0.26);
+          },
+          step2B: {
+            label: "🛡️ 迅速退守門前護空門",
+            run: () => {
+              G.stamina = Math.max(0, G.stamina - 10);
+              G.tackles += 1;
+              G.scoutHeat = Math.min(100, G.scoutHeat + 6);
+              if (Math.random() < 0.52) {
+                G.cleanSheets += 1;
+                return "你及時退返白界線前用身體擋出必入球，成全場救世主！";
+              }
+              return "你力挽狂瀾擋出第一腳，但補射未能阻止，表現仍獲肯定。";
+            }
           }
         },
-        optB: {
-          label: "🧱 卡住身位延緩等隊友回防（體能-9, 壓力-4, 穩陣為主）",
-          run: () => {
-            G.tackles += 1;
-            G.stamina = Math.max(0, G.stamina - 9);
-            G.stress = Math.max(0, G.stress - 4);
-            G.scoutHeat = Math.min(100, G.scoutHeat + 4);
-            if (Math.random() < 0.38) {
+        step1B: {
+          label: "💪 死守小禁區人盯人肉搏（體力消耗較大）",
+          nextDesc: "對手高波斬入小禁區，對方高大中鋒用手臂頂住你爭頂，你點應對？",
+          step2A: {
+            label: "💥 迎難而上硬頂解圍",
+            run: () => {
+              G.stamina = Math.max(0, G.stamina - 15);
+              G.tackles += 2;
+              G.potential = Math.min(99, G.potential + 1);
               G.cleanSheets += 1;
-              return "你冷靜封死射門角度逼對手起腳斜出，穩陣守住零封！";
+              G.scoutHeat = Math.min(100, G.scoutHeat + 8);
+              return "你硬食衝撞將波頂出禁區，鐵血表現贏盡掌聲！" + checkInjuryRisk(0.22);
             }
-            return "你成功拖慢對手節奏，雖然最終失波但未有犯錯。";
+          },
+          step2B: {
+            label: "🎯 卡住身位護送皮球出底線",
+            run: () => {
+              G.stamina = Math.max(0, G.stamina - 10);
+              G.tackles += 1;
+              G.stress = Math.max(0, G.stress - 4);
+              G.scoutHeat = Math.min(100, G.scoutHeat + 5);
+              return "你用身體質素穩穩護住皮球出界，冷靜化解危機。";
+            }
+          }
+        }
+      };
+    }
+
+    return {
+      isTwoStep: true,
+      title: `🏆 淘汰賽生死戰！${lg.name}（${hName}）補時十二碼`,
+      desc: `代表 ${G.club} 踢到補時階段博得關鍵十二碼，全場屏息靜氣望住你行上十二碼點！`,
+      step1A: {
+        label: "🔥 調整呼吸決定大力抽射（考驗腳頭與心理）",
+        nextDesc: "球證鳴哨！門將喺白界線上左右移動試圖干擾你，你瞄準邊個方向？",
+        step2A: {
+          label: "🎯 爆射龍門右上死角",
+          run: () => {
+            G.stamina = Math.max(0, G.stamina - 12);
+            if (Math.random() > 0.46 + stressPenalty) {
+              G.goals += 1;
+              if (Math.random() < 0.5) nudgeRating(1);
+              G.scoutHeat = Math.min(100, G.scoutHeat + 9);
+              return "皮球直飛右上死角掛網！門將捉啱路都鞭長莫及，絕殺晉級！";
+            }
+            G.stress = Math.min(100, G.stress + 11);
+            return "發力過猛中楣彈出！錯失絕殺令你賽後自責不已！";
+          }
+        },
+        step2B: {
+          label: "⚡ 勁射龍門正中上路",
+          run: () => {
+            G.stamina = Math.max(0, G.stamina - 11);
+            if (Math.random() > 0.38 + stressPenalty) {
+              G.goals += 1;
+              G.scoutHeat = Math.min(100, G.scoutHeat + 8);
+              return "門將提前撲向一邊，皮球應聲入網！大心臟表現贏得全場歡呼！";
+            }
+            G.stress = Math.min(100, G.stress + 9);
+            return "門將企定定用腳擋出！射失十二碼令壓力急升。";
           }
         }
       },
-      {
-        title: `🌧️ ${lg.name}（${hName}）死球混戰！角球開入小禁區`,
-        desc: `${hName}硬仗遇上死球混戰，${G.club} 禁區內一片混亂，對手高大中鋒準備搶點頂射！`,
-        optA: {
-          label: "💥 飛身頭鎚解圍（體能-13, 潛力+1, 有碰撞傷病風險）",
+      step1B: {
+        label: "🧠 助跑節奏假動作騙門將（考驗冷靜度）",
+        nextDesc: "你放慢助跑觀察門將重心，對方身體微微向左傾，你點處理？",
+        step2A: {
+          label: "🎯 順勢推射右下角地波",
           run: () => {
-            G.tackles += 2;
-            G.potential = Math.min(99, G.potential + 1);
-            G.stamina = Math.max(0, G.stamina - 13);
-            G.scoutHeat = Math.min(100, G.scoutHeat + 6);
-            if (Math.random() < 0.42) G.cleanSheets += 1;
-            return "你唔怕撞飛身頂走威脅，展現鐵血防守！" + checkInjuryRisk(0.20);
+            G.stamina = Math.max(0, G.stamina - 10);
+            if (Math.random() > 0.36 + stressPenalty) {
+              G.goals += 1;
+              if (Math.random() < 0.45) nudgeRating(1);
+              G.scoutHeat = Math.min(100, G.scoutHeat + 8);
+              return "門將撲錯邊，皮球輕鬆滾入網窩！盡顯射手冷靜本色！";
+            }
+            G.stress = Math.min(100, G.stress + 8);
+            return "角度太刁鑽柱邊出界，差少少就成為英雄！";
+          }
+        },
+        step2B: {
+          label: "✨ 輕巧挑射中路（Panenka）",
+          run: () => {
+            G.stamina = Math.max(0, G.stamina - 10);
+            if (Math.random() > 0.55 + stressPenalty) {
+              G.goals += 1;
+              G.potential = Math.min(99, G.potential + 1);
+              G.scoutHeat = Math.min(100, G.scoutHeat + 12);
+              return "膽大心細挑射入網！片段喺社交媒體瘋傳，球探關注度急升！";
+            }
+            G.stress = Math.min(100, G.stress + 12);
+            G.scoutHeat = Math.max(0, G.scoutHeat - 5);
+            return "挑射力度唔夠被門將單手接實，賽後被批評太過花巧！";
+          }
+        }
+      }
+    };
+  }
+
+  // 2) 分年齡與聯賽階段專屬單步事件池（解決中後期重複感）
+  if (lg.tier <= 1) {
+    // 12–17 歲區隊／青年軍階段
+    return rand([
+      {
+        title: `📚 ${lg.name}（${hName}）學業與青訓兩難`,
+        desc: `喺 ${G.club} 踢緊${hName}關鍵賽期，偏偏撞正學校測驗週，教練又要求加操備戰！`,
+        optA: {
+          label: "🔥 熬夜溫書照去加操（體能-14, 壓力+7, 球探熱度+7）",
+          run: () => {
+            G.stamina = Math.max(0, G.stamina - 14);
+            G.stress = Math.min(100, G.stress + 7);
+            G.scoutHeat = Math.min(100, G.scoutHeat + 7);
+            if (Math.random() < 0.45) nudgeRating(1);
+            if (isDef) G.tackles += 1; else G.goals += 1;
+            return "雖然攰到散，但教練睇到你對足球嘅熱誠，畀足正選機會！" + checkInjuryRisk(0.16);
           }
         },
         optB: {
-          label: "🎯 控定皮球冷靜長傳策動反擊（體能-10, 壓力-3）",
+          label: "🧠 合理分配時間保持狀態（壓力-6, 體能-8）",
           run: () => {
-            G.tackles += 1;
-            G.stamina = Math.max(0, G.stamina - 10);
-            G.stress = Math.max(0, G.stress - 3);
-            G.scoutHeat = Math.min(100, G.scoutHeat + 5);
-            if (Math.random() < 0.32) {
-              G.assists += 1;
-              return "混戰中冷靜控波送出長傳直接策動反擊助攻！";
-            }
-            return "你穩陣解圍清走威脅，為球隊守住防線。";
+            G.stress = Math.max(0, G.stress - 6);
+            G.stamina = Math.max(0, G.stamina - 8);
+            G.scoutHeat = Math.min(100, G.scoutHeat + 4);
+            if (isDef) G.tackles += 1; else G.assists += 1;
+            return "你心態穩定唔慌亂，喺比賽交出穩健表現。";
           }
         }
       }
     ]);
   }
 
+  if (lg.tier >= 2 && lg.tier <= 4) {
+    // 港丙、港乙、港甲：半職業／業餘現實硬仗
+    return rand([
+      {
+        title: `🌧️ ${lg.name}（${hName}）濕滑爛地夜戰`,
+        desc: `代表 ${G.club} 喺仿真草／濕滑球場踢夜波，場地積水難控波，對手又踢得極之硬朗！`,
+        optA: {
+          label: "⚡ 唔怕硬碰硬貼身肉搏（體能-15, 傷病風險高）",
+          run: () => {
+            G.stamina = Math.max(0, G.stamina - 15);
+            G.scoutHeat = Math.min(100, G.scoutHeat + 7);
+            if (isDef) {
+              G.tackles += 2;
+              if (Math.random() < 0.5) G.cleanSheets += 1;
+            } else {
+              if (Math.random() < 0.5) G.goals += 1;
+            }
+            if (Math.random() < 0.4) nudgeRating(1);
+            return "你喺泥水戰中拼盡全力，場邊上一級球探對你嘅鬥心留下印象！" + checkInjuryRisk(0.22);
+          }
+        },
+        optB: {
+          label: "🎯 簡化踢法第一時間分波（體能-9, 壓力-4）",
+          run: () => {
+            G.stamina = Math.max(0, G.stamina - 9);
+            G.stress = Math.max(0, G.stress - 4);
+            G.scoutHeat = Math.min(100, G.scoutHeat + 4);
+            if (isDef) G.tackles += 1; else G.assists += 1;
+            return "你聰明地減少無謂盤扭，穩陣保護自己同控住節奏。";
+          }
+        }
+      }
+    ]);
+  }
+
+  if (G.age >= 32) {
+    // 32 歲以上老將階段
+    return rand([
+      {
+        title: `🎖️ 老將壓陣！${G.age} 歲嘅你代表 ${G.club} 踢${hName}硬仗`,
+        desc: `雖然體能恢復唔及廿歲出頭，但更衣室年輕隊友都靠你經驗帶隊頂住關鍵時刻！`,
+        optA: {
+          label: "🔥 咬緊牙關踢足全場（體能-16, 球探／球迷敬意+7）",
+          run: () => {
+            G.stamina = Math.max(0, G.stamina - 16);
+            G.scoutHeat = Math.min(100, G.scoutHeat + 7);
+            if (isDef) {
+              G.cleanSheets += 1;
+              G.tackles += 2;
+            } else if (Math.random() < 0.5) {
+              G.goals += 1;
+            }
+            return "你用老辣經驗帶領球隊過關，贏盡全場掌聲！" + checkInjuryRisk(0.24);
+          }
+        },
+        optB: {
+          label: "🧠 聰明企位留力踢關鍵 60 分鐘（體能-9, 壓力-5）",
+          run: () => {
+            G.stamina = Math.max(0, G.stamina - 9);
+            G.stress = Math.max(0, G.stress - 5);
+            if (isDef) G.tackles += 1; else G.assists += 1;
+            return "你用閱讀球賽能力代替盲目跑動，高效完成任務。";
+          }
+        }
+      }
+    ]);
+  }
+
+  // 港超及海外聯賽當打期
   return rand([
     {
-      title: `🏟️ ${lg.name}（${hName}）重要大戰！補時反擊機會`,
-      desc: `代表 ${G.club} 踢緊${hName}關鍵賽事，雙方踢成 1:1，你喺前場接應直線準備起腳！`,
+      title: isDef
+        ? `🛡️ ${lg.name}（${hName}）面對對手王牌前鋒`
+        : `🏟️ ${lg.name}（${hName}）焦點大戰！補時單刀機會`,
+      desc: isDef
+        ? `代表 ${G.club} 喺${hName}硬撼勁旅，對方主力前鋒速度極快，全場不斷衝擊你守嗰邊！`
+        : `代表 ${G.club} 踢緊${hName}關鍵賽事，雙方踢成 1:1，你喺前場接應直線準備起腳！`,
       optA: {
-        label: "⚡ 搏命起腳爆射／強行突破（體能-14, 球探熱度+7, 失手率高）",
+        label: isDef
+          ? "⚡ 搏命貼身緊逼兼飛鏟（體能-15, 高風險高回報）"
+          : "⚡ 搏命起腳爆射（體能-14, 球探熱度+7, 高壓易失手）",
         run: () => {
           G.stamina = Math.max(0, G.stamina - 14);
-          const failProb = 0.52 + stressPenalty + (G.stamina < 40 ? 0.14 : 0);
+          const failProb = 0.46 + stressPenalty + (G.stamina < 40 ? 0.14 : 0);
           if (Math.random() > failProb) {
-            G.goals += 1;
+            if (isDef) {
+              G.cleanSheets += 1;
+              G.tackles += 2;
+            } else {
+              G.goals += 1;
+            }
             if (Math.random() < 0.45) nudgeRating(1);
-            G.scoutHeat = Math.min(100, G.scoutHeat + 7);
-            return "皮球直掛網頂破網！全場歡呼，球探記低你嘅表現！" + checkInjuryRisk(0.15);
+            G.scoutHeat = Math.min(100, G.scoutHeat + 8);
+            return (isDef ? "你完全凍結對手王牌前鋒，守住關鍵零封！" : "皮球直掛網頂絕殺！球探即刻記低你嘅表現！") + checkInjuryRisk(0.16);
           }
-          G.stress = Math.min(100, G.stress + 8);
+          G.stress = Math.min(100, G.stress + 9);
           G.scoutHeat = Math.max(0, G.scoutHeat - 3);
-          return "射門偏出錯失良機，賽後壓力上升！" + checkInjuryRisk(0.18);
+          return (isDef ? "一次魯莽犯規輸罰球失波，賽後受到批評！" : "射門偏出錯失良機，賽後壓力上升！") + checkInjuryRisk(0.18);
         }
       },
       optB: {
-        label: "🎯 冷靜橫傳予空位隊友（體能-10, 壓力-4）",
+        label: isDef
+          ? "🧱 保持距離卡位延緩（體能-9, 壓力-4）"
+          : "🎯 冷靜橫傳予空位隊友（體能-10, 壓力-4）",
         run: () => {
-          G.stamina = Math.max(0, G.stamina - 10);
+          G.stamina = Math.max(0, G.stamina - 9);
           G.stress = Math.max(0, G.stress - 4);
           G.scoutHeat = Math.min(100, G.scoutHeat + 5);
-          if (Math.random() < 0.40) {
+          if (isDef) {
+            G.tackles += 1;
+            if (Math.random() < 0.4) G.cleanSheets += 1;
+            return "你穩陣封堵傳射路線，未有畀對手輕易起腳。";
+          }
+          if (Math.random() < 0.42) {
             G.assists += 1;
             return "你無私橫傳幫隊友射入空門，團隊配合穩陣！";
           }
           return "傳球路線被封堵，今次攻勢未能轉化入球。";
-        }
-      }
-    },
-    {
-      title: `🔥 ${lg.name}（${hName}）正選爭奪戰`,
-      desc: `喺 ${G.club} 陣中同位置競爭好大，${hName}硬仗前夕氣氛緊張，你要點應對？`,
-      optA: {
-        label: "💪 賽前加操搏表現（體能-15, 壓力+6, 有傷病風險）",
-        run: () => {
-          G.stamina = Math.max(0, G.stamina - 15);
-          G.stress = Math.min(100, G.stress + 6);
-          G.scoutHeat = Math.min(100, G.scoutHeat + 6);
-          if (Math.random() < 0.35) nudgeRating(1);
-          if (Math.random() < 0.35) G.assists += 1;
-          return "你用拼勁爭取出場機會！" + checkInjuryRisk(0.20);
-        }
-      },
-      optB: {
-        label: "🧠 調整心態專注執行戰術（壓力-7, 體能-8）",
-        run: () => {
-          G.stress = Math.max(0, G.stress - 7);
-          G.stamina = Math.max(0, G.stamina - 8);
-          G.scoutHeat = Math.min(100, G.scoutHeat + 4);
-          return "你唔受外界影響穩步發揮，保持穩定狀態。";
         }
       }
     }
@@ -860,18 +1066,37 @@ function renderMatchBoard() {
   const lg = getLeague();
   const hName = halfLabel(G.half);
   currentScenario = pickScenario();
-  document.getElementById("match-title").innerText = `🏟️ ${G.age} 歲・${hName}重要比賽（${G.club}｜${lg.name}）`;
+  document.getElementById("match-title").innerText = `🏟️ ${G.age} 歲・${hName}（${G.club}｜${lg.name}）`;
   document.getElementById("match-desc").innerHTML =
     `<b>${currentScenario.title}</b><br>${currentScenario.desc}`;
 
-  document.getElementById("action-area").innerHTML = `
-    <button type="button" id="btn-opt-a">${currentScenario.optA.label}</button>
-    <button type="button" class="sec" id="btn-opt-b">${currentScenario.optB.label}</button>
-  `;
-
-  document.getElementById("btn-opt-a").onclick = () => resolveHalfMatch(currentScenario.optA.run());
-  document.getElementById("btn-opt-b").onclick = () => resolveHalfMatch(currentScenario.optB.run());
+  if (currentScenario.isTwoStep) {
+    document.getElementById("action-area").innerHTML = `
+      <button type="button" id="btn-s1-a">${currentScenario.step1A.label}</button>
+      <button type="button" class="sec" id="btn-s1-b">${currentScenario.step1B.label}</button>
+    `;
+    document.getElementById("btn-s1-a").onclick = () => renderStepTwo(currentScenario.step1A);
+    document.getElementById("btn-s1-b").onclick = () => renderStepTwo(currentScenario.step1B);
+  } else {
+    document.getElementById("action-area").innerHTML = `
+      <button type="button" id="btn-opt-a">${currentScenario.optA.label}</button>
+      <button type="button" class="sec" id="btn-opt-b">${currentScenario.optB.label}</button>
+    `;
+    document.getElementById("btn-opt-a").onclick = () => resolveHalfMatch(currentScenario.optA.run());
+    document.getElementById("btn-opt-b").onclick = () => resolveHalfMatch(currentScenario.optB.run());
+  }
   saveGame();
+}
+
+function renderStepTwo(branch) {
+  document.getElementById("match-desc").innerHTML =
+    `<b>⚡ 關鍵第二拍！</b><br>${branch.nextDesc}`;
+  document.getElementById("action-area").innerHTML = `
+    <button type="button" class="warn" id="btn-s2-a">${branch.step2A.label}</button>
+    <button type="button" class="sec" id="btn-s2-b">${branch.step2B.label}</button>
+  `;
+  document.getElementById("btn-s2-a").onclick = () => resolveHalfMatch(branch.step2A.run());
+  document.getElementById("btn-s2-b").onclick = () => resolveHalfMatch(branch.step2B.run());
 }
 
 function evaluateSeasonGoal() {
@@ -912,11 +1137,7 @@ function resolveHalfMatch(outcomeText) {
   G.stamina = Math.max(10, G.stamina - lg.staminaDrain);
   G.stress = Math.min(100, G.stress + lg.stressGain);
 
-  let goalNote = "";
-  let yearAdvanced = false;
-
   if (G.half === 1) {
-    // 上半季完結，進入同一歲數嘅下半季
     const line = `<b>${G.age} 歲・${hName}（${G.club}｜${lg.name}）：</b>${outcomeText}（半季收入 +$${halfWage.toLocaleString()}）`;
     G.history.push(line);
     G.half = 2;
@@ -924,13 +1145,11 @@ function resolveHalfMatch(outcomeText) {
     G.stamina = Math.min(100, G.stamina + (G.injuredYears > 0 ? 5 : 10));
     saveGame();
     renderAll();
-    document.getElementById("match-desc").innerHTML = `✅ <b>${G.age} 歲${hName}大戰完結！</b>${line}`;
+    document.getElementById("match-desc").innerHTML = `✅ <b>${G.age} 歲${hName}完結！</b>${line}`;
     document.getElementById("action-area").innerHTML = `<button type="button" onclick="renderMatchBoard()">進入 ${G.age} 歲・下半季重要比賽 ➔</button>`;
     return;
   }
 
-  // 下半季完結，完成成個球季並踏入下一年齡
-  yearAdvanced = true;
   if (G.leagueCode === "HKPL") {
     G.hkplSeasons += 1;
     if (G.club === "至尊沙田") G.shatinSeasons += 1;
@@ -946,7 +1165,7 @@ function resolveHalfMatch(outcomeText) {
     hkTeamNote = " 🇭🇰 <b>獲徵召入選香港代表隊！</b>";
   }
 
-  goalNote = evaluateSeasonGoal();
+  const goalNote = evaluateSeasonGoal();
 
   if (G.age >= 31) {
     nudgeRating(-1);
@@ -971,8 +1190,7 @@ function resolveHalfMatch(outcomeText) {
     return;
   }
 
-  // 15 歲：由區隊升上青年軍
-  if (yearAdvanced && G.age === 15 && G.leagueCode === "DISTRICT") {
+  if (G.age === 15 && G.leagueCode === "DISTRICT") {
     const clubOptions = ["至尊沙田", "傑志", "理文", "東方", "大埔", "標準流浪"];
     showModal(`
       <h3 style="color:var(--gold);">🌱 15 歲！本地球會青年軍招手！</h3>
@@ -997,8 +1215,7 @@ function resolveHalfMatch(outcomeText) {
     return;
   }
 
-  // 18 歲：青年軍畢業，按能力落班港丙／港乙／港甲／港超
-  if (yearAdvanced && G.age === 18 && G.leagueCode === "YOUTH") {
+  if (G.age === 18 && G.leagueCode === "YOUTH") {
     let startTier = "HK3";
     let tierDesc = "青年軍競爭激烈，未能直接上頂級舞台，需要由<b>香港丙組聯賽（港丙）</b>業餘波捱起！";
     if (G.rating >= 70 && G.potential >= 82) {
@@ -1041,8 +1258,7 @@ function resolveHalfMatch(outcomeText) {
     return;
   }
 
-  // 高一級聯賽能力未達標：坐冷板凳甚至被外借／降返低一級
-  if (yearAdvanced && G.age >= 19 && lg.tier >= 5 && G.rating < lg.reqRating) {
+  if (G.age >= 19 && lg.tier >= 5 && G.rating < lg.reqRating) {
     G.benchStrikes += 1;
     if (G.benchStrikes >= 2) {
       const prevMap = { HKPL: "HK1", ASIA2: "HKPL", EURO_MID: "ASIA2", EPL: "EURO_MID" };
@@ -1068,7 +1284,6 @@ function resolveHalfMatch(outcomeText) {
     G.benchStrikes = 0;
   }
 
-  // 逐級升班／轉會系統
   const nextMap = {
     HK3: { next: "HK2", req: 61, minHeat: 45 },
     HK2: { next: "HK1", req: 67, minHeat: 52 },
@@ -1079,7 +1294,7 @@ function resolveHalfMatch(outcomeText) {
   };
 
   const step = nextMap[G.leagueCode];
-  if (yearAdvanced && step && G.age <= 32 && G.rating >= step.req && G.scoutHeat >= step.minHeat && Math.random() < 0.38) {
+  if (step && G.age <= 32 && G.rating >= step.req && G.scoutHeat >= step.minHeat && Math.random() < 0.38) {
     const nextLg = LEAGUES[step.next];
     let offerClubs = nextLg.clubs.slice().sort(() => 0.5 - Math.random()).slice(0, 3);
     if (step.next === "HKPL" && !offerClubs.includes("至尊沙田")) {
@@ -1118,8 +1333,7 @@ function resolveHalfMatch(outcomeText) {
     return;
   }
 
-  // 32歲後外流老將有機會回流港超（如至尊沙田等）
-  if (yearAdvanced && G.age >= 32 && lg.tier >= 6 && Math.random() < 0.30) {
+  if (G.age >= 32 && lg.tier >= 6 && Math.random() < 0.30) {
     const retClub = Math.random() < 0.45 ? "至尊沙田" : rand(LOCAL_CLUBS.HKPL);
     showModal(`
       <h3 style="color:var(--gold);">🏠 港超球會邀請你榮譽回流！</h3>
