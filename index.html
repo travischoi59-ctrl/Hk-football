@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>香港足球人生模擬器 v15.0</title>
+<title>香港足球人生模擬器 v16.0</title>
 <style>
   :root {
     --bg:#06120e;
@@ -29,7 +29,7 @@
     background-image:var(--bg-grad);
     min-height:100vh;
     color:var(--text);
-    padding-bottom:80px;
+    padding-bottom:84px;
   }
   header {
     background:linear-gradient(180deg, rgba(6,24,18,0.97) 0%, rgba(4,15,11,0.95) 100%);
@@ -57,10 +57,23 @@
     padding:2px 7px;
     border-radius:6px;
   }
+  .hdr-actions {
+    display:flex;
+    gap:6px;
+    margin-top:8px;
+  }
+  .hdr-btn {
+    flex:1;
+    margin:0;
+    padding:6px 8px;
+    font-size:11.5px;
+    border-radius:9px;
+    font-weight:800;
+  }
   .sub-row {
     font-size:11px;
     color:var(--muted);
-    margin-top:6px;
+    margin-top:7px;
     display:flex;
     flex-wrap:wrap;
     gap:5px;
@@ -105,7 +118,6 @@
     cursor:pointer;
   }
 
-  /* 視覺化球場：區分聯賽／盃賽／非比賽 */
   .pitch-stage {
     position:relative;
     border-radius:14px;
@@ -157,7 +169,6 @@
     border:1px solid rgba(56, 189, 248, 0.6);
   }
 
-  /* 迷你草地球場線條圖畫 */
   .field-diagram {
     position:relative;
     border:1.5px solid rgba(255,255,255,0.28);
@@ -166,12 +177,8 @@
     margin-bottom:8px;
     background:rgba(2, 18, 12, 0.36);
   }
-  .pitch-stage.cup-mode .field-diagram {
-    border-color:rgba(253, 230, 138, 0.38);
-  }
-  .pitch-stage.life-mode .field-diagram {
-    border-color:rgba(186, 230, 253, 0.32);
-  }
+  .pitch-stage.cup-mode .field-diagram { border-color:rgba(253, 230, 138, 0.38); }
+  .pitch-stage.life-mode .field-diagram { border-color:rgba(186, 230, 253, 0.32); }
   .diagram-lanes {
     display:grid;
     grid-template-columns:repeat(3, 1fr);
@@ -206,7 +213,7 @@
     border-radius:10px;
     font-size:15px;
     font-weight:900;
-    min-width:70px;
+    min-width:74px;
     text-align:center;
   }
   .pitch-stage.cup-mode .score-box {
@@ -229,6 +236,37 @@
   @keyframes popIn {
     0% { transform:scale(0.82); opacity:0.5; }
     100% { transform:scale(1); opacity:1; }
+  }
+
+  /* 捧盃動畫特效 */
+  .trophy-anim-box {
+    text-align:center;
+    padding:14px 10px;
+    border-radius:14px;
+    background:radial-gradient(circle at 50% 25%, rgba(251,191,36,0.34), rgba(120,53,15,0.28) 70%, rgba(12,33,25,0.9));
+    border:1.5px solid rgba(251,191,36,0.7);
+    margin-bottom:12px;
+    position:relative;
+    overflow:hidden;
+  }
+  .trophy-bounce {
+    font-size:52px;
+    display:inline-block;
+    animation:trophyBounce 0.95s ease infinite alternate;
+    filter:drop-shadow(0 0 16px rgba(251,191,36,0.85));
+  }
+  .confetti-row {
+    font-size:18px;
+    letter-spacing:6px;
+    animation:confettiPulse 1.2s ease infinite alternate;
+  }
+  @keyframes trophyBounce {
+    0% { transform:translateY(4px) scale(0.96) rotate(-4deg); }
+    100% { transform:translateY(-8px) scale(1.12) rotate(4deg); }
+  }
+  @keyframes confettiPulse {
+    0% { opacity:0.55; transform:scale(0.96); }
+    100% { opacity:1; transform:scale(1.05); }
   }
 
   .zone-grid {
@@ -287,6 +325,11 @@
   button.warn {
     background:linear-gradient(135deg, #f59e0b, #d97706);
     color:#140c00;
+  }
+  button.danger-btn {
+    background:linear-gradient(135deg, #ef4444, #b91c1c);
+    color:#fff;
+    box-shadow:none;
   }
   button.tactical {
     background:linear-gradient(135deg, #0284c7, #0369a1);
@@ -348,7 +391,7 @@
 <div id="setup-screen" class="container">
   <div id="home-patch-card" class="card patch-card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-      <h3 style="margin:0;">🆕 最新更新內容（v15.0）</h3>
+      <h3 style="margin:0;">🆕 最新更新內容（v16.0）</h3>
       <button type="button" class="outline" style="width:auto;padding:5px 9px;font-size:11px;" onclick="forceReloadLatest()">🔄 載入最新版本</button>
     </div>
     <ul class="patch-list patch-notes-target"></ul>
@@ -356,7 +399,7 @@
 
   <div class="card">
     <h2>⚽ 香港足球人生模擬器</h2>
-    <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px 0;">12 歲踢到 40 歲｜年齡＋U 梯隊｜聯賽 3 戰＋真實盃賽＋非比賽回合</p>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px 0;">揀好你係咩型即刻開踢｜簽約年期｜U14 選拔抉擇｜聯賽排名｜捧盃動畫｜賽季總結</p>
 
     <label>球員花名</label>
     <input id="in-name" value="偉傑" placeholder="輸入你的花名">
@@ -374,7 +417,7 @@
         </select>
       </div>
       <div>
-        <label>位置</label>
+        <label>場上位置</label>
         <select id="in-pos">
           <option value="前鋒">前鋒 ⚽</option>
           <option value="翼鋒">翼鋒 ⚡</option>
@@ -384,27 +427,16 @@
       </div>
     </div>
 
-    <div class="grid2">
-      <div>
-        <label>初始潛力</label>
-        <select id="in-pot">
-          <option value="74">穩健型（潛力 74）</option>
-          <option value="80">青超尖子（潛力 80）</option>
-          <option value="86">神童坯（潛力 86）</option>
-        </select>
-      </div>
-      <div>
-        <label>生涯主線</label>
-        <select id="in-career-goal">
-          <option value="EPL_PIONEER">英超拓荒者</option>
-          <option value="HKPL_LEGEND">至尊沙田／港超傳奇</option>
-          <option value="GRAND_SLAM">全滿貫浪人</option>
-        </select>
-      </div>
-    </div>
+    <label>你係咩型？（只揀類型，唔使揀潛力同路線）</label>
+    <select id="in-archetype">
+      <option value="勤奮型">勤奮型（體能耐力強、跑唔死、加操穩陣）</option>
+      <option value="天才型">天才型（悟性高、潛力上限高、靈感爆發快）</option>
+      <option value="技術型">技術型（控傳突破準、壓力低、助攻／射門順）</option>
+      <option value="硬朗型">硬朗型（對抗硬淨、少傷患、防守／衝擊力強）</option>
+    </select>
 
     <button type="button" id="btn-start-game">12 歲開踢 ⚽</button>
-    <button type="button" class="sec hidden" id="btn-continue-save">▶️ 繼續存檔</button>
+    <button type="button" class="sec hidden" id="btn-continue-save">▶️ 繼續上次存檔</button>
   </div>
 </div>
 
@@ -419,11 +451,18 @@
     </div>
     <div class="sub-row">
       <span class="badge accent" id="hdr-club">油尖旺區隊</span>
-      <span class="badge" id="hdr-rating">能力 47/74</span>
+      <span class="badge blue" id="hdr-rank">聯賽 第 4 名</span>
+      <span class="badge" id="hdr-contract">約剩 1 年</span>
+      <span class="badge" id="hdr-type">勤奮型</span>
+      <span class="badge" id="hdr-rating">能力 47/78</span>
       <span class="badge" id="hdr-cond">體能 95｜壓力 10</span>
       <span class="badge gold" id="hdr-money">$1,500</span>
-      <span class="badge blue" id="hdr-trophies">🏆 0 盃</span>
+      <span class="badge gold" id="hdr-trophies">🏆 0 盃</span>
       <span class="badge hidden" id="hdr-injury">🩹 輕傷</span>
+    </div>
+    <div class="hdr-actions">
+      <button type="button" class="sec hdr-btn" onclick="returnToHome()">🏠 返回主畫面</button>
+      <button type="button" class="danger-btn hdr-btn" onclick="earlyRetire()">🛑 提早退休</button>
     </div>
   </header>
 
@@ -480,7 +519,7 @@
 
   <div id="tab-stats" class="container hidden">
     <div class="card patch-card">
-      <h3>🎯 雙層目標</h3>
+      <h3>🎯 球員類型與今季目標</h3>
       <div id="goal-detail-box" style="font-size:12.5px;line-height:1.6;"></div>
     </div>
     <div class="card">
@@ -488,10 +527,10 @@
       <div id="trophy-cabinet" style="font-size:12.5px;">暫無獎盃</div>
     </div>
     <div class="card">
-      <h3>📊 數值與路線</h3>
+      <h3>📊 數值與合約</h3>
       <div id="stats-meta" style="font-size:12.5px;line-height:1.6;color:#cbd5e1;margin-bottom:8px;"></div>
       <div id="stats-bars"></div>
-      <button type="button" class="outline" style="width:100%;margin-top:10px;" onclick="forceReloadLatest()">🔄 載入最新版本（v15.0）</button>
+      <button type="button" class="outline" style="width:100%;margin-top:10px;" onclick="forceReloadLatest()">🔄 載入最新版本（v16.0）</button>
     </div>
   </div>
 
@@ -514,16 +553,23 @@
 </div>
 
 <script>
-const APP_VERSION = "v15.0";
-const SAVE_KEY = "HK_FOOTBALL_V15_0";
+const APP_VERSION = "v16.0";
+const SAVE_KEY = "HK_FOOTBALL_V16_0";
 
 // 主頁「更新內容」只寫今次最新改動
 const PATCH_NOTES = [
-  "加入德甲、德乙、法甲、法乙、比甲等球會與跳板／主流路線，每個聯賽與盃賽各自用獨立對手池，踢英超或歐洲唔會再撞香港波。",
-  "盃賽全部改用真實／對應盃賽名（例如英格蘭足總盃、卡拉寶盃、德國足總盃 DFB Pokal、法國盃、比利時盃、高級組銀牌等）。",
-  "聯賽（草綠）與盃賽（金盃淘汰賽）視覺分色分徽章，一睇就知踢緊聯賽定盃賽。",
-  "新增草地球場線條圖畫與多款回合圖示，減字增畫面感。"
+  "開局簡化：只揀「球員類型」（勤奮型、天才型、技術型、硬朗型），唔使揀潛力同路線。",
+  "新增「🏠 返回主畫面」掣同「🛑 提早退休」掣。",
+  "加盟或轉會時可以揀「簽約簽幾多年」（1 年／2 年／3 年約）；U14 唔一定踢青超，畀你揀「去唔去選拔」。",
+  "聯賽實時顯示自己「第幾名」，每季完咗有「賽季總結」，贏盃彈出「捧盃動畫」。"
 ];
+
+const ARCHETYPES = {
+  "勤奮型": { pot: 78, okRate: 0.72, drainMod: -2, stressMod: -1, injMod: 0, label: "跑不死＋加操穩" },
+  "天才型": { pot: 88, okRate: 0.76, drainMod: 0, stressMod: 0, injMod: 0.01, label: "高潛力＋靈感強" },
+  "技術型": { pot: 82, okRate: 0.75, drainMod: -1, stressMod: -2, injMod: -0.01, label: "控傳準＋抗壓高" },
+  "硬朗型": { pot: 80, okRate: 0.71, drainMod: -1, stressMod: -1, injMod: -0.03, label: "身體硬＋少傷患" }
+};
 
 const DISTRICT_TEAMS = ["油尖旺區隊", "沙田區隊", "觀塘區隊", "中西區隊", "元朗區隊", "屯門區隊"];
 
@@ -617,16 +663,31 @@ const LEAGUES = {
   }
 };
 
-const CAREER_GOALS = {
-  EPL_PIONEER: { title: "英超拓荒者", desc: "英超達標 2 季且能力 ≥ 84" },
-  HKPL_LEGEND: { title: "至尊沙田／港超傳奇", desc: "港超 4 季＋入選大港腳並踢到 40 歲" },
-  GRAND_SLAM: { title: "全滿貫浪人", desc: "征戰港超或海外＋儲蓄 ≥ $10,000,000" }
-};
-
 const RETIRE_AGE = 40;
 let G = {};
 
 function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function getArch() { return ARCHETYPES[G.archetype] || ARCHETYPES["勤奮型"]; }
+function getLeague() { return LEAGUES[G.leagueCode] || LEAGUES.DISTRICT; }
+
+function getTeamCountForLeague(lg) {
+  return (lg.clubs && lg.clubs.length) ? lg.clubs.length : 8;
+}
+
+function initSeasonLeagueRank() {
+  const lg = getLeague();
+  const total = getTeamCountForLeague(lg);
+  // 開季按能力與難度設定初始聯賽排名
+  const mid = Math.max(2, Math.min(total - 1, Math.round(total * 0.55)));
+  G.leagueRank = mid;
+  G.leagueTotalTeams = total;
+}
+
+function adjustLeagueRank(deltaPos) {
+  const total = G.leagueTotalTeams || getTeamCountForLeague(getLeague());
+  // deltaPos > 0 代表名次上升（數字變細，例如第 5 ➔ 第 3）
+  G.leagueRank = Math.max(1, Math.min(total, (G.leagueRank || Math.ceil(total / 2)) - deltaPos));
+}
 
 function pickOpponentForLeague(lg) {
   const pool = (lg.clubs || []).filter(c => c !== G.club);
@@ -645,6 +706,20 @@ function renderHomePatchNotesOnly() {
   document.querySelectorAll(".patch-notes-target").forEach(el => {
     el.innerHTML = isHome ? PATCH_NOTES.map(n => `<li>${n}</li>`).join("") : "";
   });
+}
+
+function returnToHome() {
+  saveGame();
+  document.getElementById("game-ui").classList.add("hidden");
+  document.getElementById("setup-screen").classList.remove("hidden");
+  const contBtn = document.getElementById("btn-continue-save");
+  if (contBtn && G && G.name) contBtn.classList.remove("hidden");
+  renderHomePatchNotesOnly();
+}
+
+function earlyRetire() {
+  if (!confirm("確定要提早掛靴退休，結算今次足球生涯？")) return;
+  showCareerSummary(true);
 }
 
 function saveGame() {
@@ -714,17 +789,18 @@ function startGame() {
   const name = (document.getElementById("in-name").value || "").trim() || "偉傑";
   const district = document.getElementById("in-district").value || "油尖旺區隊";
   const pos = document.getElementById("in-pos").value || "前鋒";
-  const pot = parseInt(document.getElementById("in-pot").value, 10) || 74;
-  const careerGoalId = document.getElementById("in-career-goal").value || "EPL_PIONEER";
+  const archetype = document.getElementById("in-archetype").value || "勤奮型";
+  const arch = ARCHETYPES[archetype] || ARCHETYPES["勤奮型"];
 
   G = {
-    name, district, pos,
+    name, district, pos, archetype,
     age: 12,
     leagueCode: "DISTRICT",
     club: district,
+    contractYearsLeft: 1,
     money: 1500,
     rating: 47,
-    potential: pot,
+    potential: arch.pot,
     stamina: 95,
     stress: 10,
     injuredYears: 0,
@@ -732,19 +808,22 @@ function startGame() {
     hkCaps: 0, hkplSeasons: 0, shatinSeasons: 0, eplSeasons: 0,
     scoutHeat: 20,
     trainedThisSeason: false,
-    careerGoalId,
     seasonGoal: null,
     seasonGoalsDone: 0,
     trophies: [],
     seasonQueue: [],
     stepIdx: 0,
     seasonIncome: 0,
+    seasonTrophies: [],
+    leagueRank: 4,
+    leagueTotalTeams: 6,
     history: []
   };
 
+  initSeasonLeagueRank();
   G.seasonGoal = createSeasonGoal();
   G.seasonQueue = buildSeasonQueue();
-  G.history.push(`<b>12 歲・${G.district}：</b>開展踢到 40 歲嘅足球人生。`);
+  G.history.push(`<b>12 歲・${G.district}（${G.archetype}）：</b>開踢！簽約 ${G.contractYearsLeft} 年。`);
   document.getElementById("setup-screen").classList.add("hidden");
   document.getElementById("game-ui").classList.remove("hidden");
   renderHomePatchNotesOnly();
@@ -777,41 +856,27 @@ function switchTab(tab) {
   renderAll();
 }
 
-function getLeague() { return LEAGUES[G.leagueCode] || LEAGUES.DISTRICT; }
-
 function checkInjuryRisk(baseRisk) {
-  const bonus = G.stamina < 25 ? 0.12 : 0;
-  if (Math.random() < Math.min(0.38, baseRisk + bonus)) {
+  const arch = getArch();
+  const fatigueBonus = G.stamina < 25 ? 0.12 : 0;
+  const risk = Math.max(0.02, Math.min(0.38, baseRisk + arch.injMod + fatigueBonus));
+  if (Math.random() < risk) {
     G.injuredYears = 1;
     return " 🩹輕傷";
   }
   return "";
 }
 
-function checkCareerGoalStatus() {
-  const cg = CAREER_GOALS[G.careerGoalId] || CAREER_GOALS.EPL_PIONEER;
-  let done = false;
-  let prog = "";
-  if (G.careerGoalId === "EPL_PIONEER") {
-    done = G.eplSeasons >= 2 && G.rating >= 84;
-    prog = `英超 ${G.eplSeasons}/2 季｜能力 ${G.rating}/84`;
-  } else if (G.careerGoalId === "HKPL_LEGEND") {
-    done = G.hkplSeasons >= 4 && G.hkCaps >= 1;
-    prog = `港超 ${G.hkplSeasons}/4 季（沙田 ${G.shatinSeasons}）｜港腳 ${G.hkCaps}`;
-  } else {
-    const ok = G.hkplSeasons >= 1 || G.leagueCode === "HKPL" || getLeague().tier >= 7;
-    done = ok && G.money >= 10000000;
-    prog = `頂級／外流 ${ok ? "✔" : "✘"}｜$${G.money.toLocaleString()}/$10M`;
-  }
-  return { cg, done, prog };
-}
-
 function renderAll() {
   const lg = getLeague();
+  const arch = getArch();
   document.getElementById("hdr-pos").innerText = G.pos;
   document.getElementById("hdr-name").innerText = G.name;
   document.getElementById("hdr-stage").innerText = `${G.age} 歲・${lg.uLabel}`;
   document.getElementById("hdr-club").innerText = `${G.club}（${lg.name}）`;
+  document.getElementById("hdr-rank").innerText = `聯賽 第 ${G.leagueRank}/${G.leagueTotalTeams} 名`;
+  document.getElementById("hdr-contract").innerText = `約剩 ${G.contractYearsLeft} 年`;
+  document.getElementById("hdr-type").innerText = G.archetype;
   document.getElementById("hdr-rating").innerText = `能力 ${G.rating}/${G.potential}`;
   document.getElementById("hdr-cond").innerText = `體能 ${Math.round(G.stamina)}｜壓力 ${Math.round(G.stress)}`;
   document.getElementById("hdr-money").innerText = `$${G.money.toLocaleString()}`;
@@ -827,9 +892,9 @@ function renderAll() {
   const sg = G.seasonGoal;
   document.getElementById("mini-goal-text").innerHTML = `📌 <b>${sg.title}</b>：${sg.short}`;
 
-  const { cg, done, prog } = checkCareerGoalStatus();
   document.getElementById("goal-detail-box").innerHTML =
-    `<b>🏆 ${cg.title}</b>（${cg.desc}）：${done ? "<b>✔ 已達成</b>" : prog}<br>` +
+    `<b>類型：</b>${G.archetype}（${arch.label}）<br>` +
+    `<b>聯賽排名：</b>第 ${G.leagueRank} 名（共 ${G.leagueTotalTeams} 隊）｜ <b>合約：</b>剩餘 ${G.contractYearsLeft} 年<br>` +
     `<b>📌 今季目標：</b>${sg.title}（${sg.short}）｜ 達成：能力+1 潛力+1 +$15,000`;
 
   document.getElementById("trophy-cabinet").innerHTML = G.trophies.length
@@ -877,6 +942,25 @@ function setVisualBoard({ mode, pillText, lanes, home, away, score, icon, line, 
   ic.style.animation = "popIn 0.24s ease";
   document.getElementById("hero-line").innerText = line;
   document.getElementById("hero-sub").innerText = sub;
+}
+
+// 捧盃動畫彈窗
+function triggerTrophyAnimation(trophyName, bonusCash, onContinue) {
+  showModal(`
+    <div class="trophy-anim-box">
+      <div class="confetti-row">✨🎉🏆🎉✨</div>
+      <div class="trophy-bounce">🏆</div>
+      <h2 style="color:#fde68a;margin:8px 0 4px 0;">捧盃時刻！</h2>
+      <div style="font-size:15px;font-weight:900;color:#fff;">${trophyName}</div>
+      <div style="font-size:12.5px;color:#fcd34d;margin-top:4px;">獎盃入櫃・獎金 +$${bonusCash.toLocaleString()}</div>
+      <div class="confetti-row" style="margin-top:6px;">🥇👏🔥👏🥇</div>
+    </div>
+    <button type="button" class="warn" id="btn-trophy-ok">繼續推進 ➔</button>
+  `);
+  document.getElementById("btn-trophy-ok").onclick = () => {
+    closeModal();
+    if (onContinue) onContinue();
+  };
 }
 
 function renderLifeTurn(step) {
@@ -932,13 +1016,14 @@ function renderLifeTurn(step) {
 
 function renderMatchTurn(step) {
   const lg = getLeague();
+  const arch = getArch();
   const isDef = G.pos === "後衛";
   const isCup = step.kind === "cup";
   const opp = step.opp || pickOpponentForLeague(lg);
 
   const pillText = isCup
     ? `🏆 盃賽・${step.cupName}`
-    : `🏟️ 聯賽・${lg.name} ${step.label}`;
+    : `🏟️ 聯賽・${lg.name} ${step.label}（現排第 ${G.leagueRank} 名）`;
 
   const lanes = isCup
     ? ["🥅 左柱位", "🏆 十二碼點", "🥅 右柱位"]
@@ -952,15 +1037,22 @@ function renderMatchTurn(step) {
     away: opp,
     score: isCup ? "1 - 1" : "0 - 0",
     icon: isCup ? "🏆" : (isDef ? "🛡️" : "⚽"),
-    line: isCup ? `${step.cupName} 淘汰賽・揀位決勝！` : `${lg.name}（${step.label}）・揀左中右！`,
+    line: isCup ? `${step.cupName} 淘汰賽・揀位決勝！` : `${lg.name}（第 ${G.leagueRank}/${G.leagueTotalTeams} 名）・揀左中右！`,
     sub: `${G.club} vs ${opp}`
   });
 
   const pickZone = (dirName) => {
-    G.stamina = Math.max(15, G.stamina - lg.staminaDrain);
-    G.stress = Math.min(100, G.stress + lg.stressGain);
-    const ok = Math.random() < 0.72;
+    const drain = Math.max(5, lg.staminaDrain + arch.drainMod);
+    const stressAdd = Math.max(1, lg.stressGain + arch.stressMod);
+    G.stamina = Math.max(15, G.stamina - drain);
+    G.stress = Math.min(100, G.stress + stressAdd);
+
+    const ok = Math.random() < arch.okRate;
     let ic = "⚽", ln = "", sb = "";
+
+    if (!isCup) {
+      adjustLeagueRank(ok ? 2 : -1);
+    }
 
     if (ok) {
       if (isDef) {
@@ -968,12 +1060,12 @@ function renderMatchTurn(step) {
         G.tackles += 2;
         ic = "🧤";
         ln = `${dirName}封堵成功！零封保住勝局`;
-        sb = "能力 +1・關鍵攔截 +2";
+        sb = `能力 +1・升至第 ${G.leagueRank} 名`;
       } else {
         G.goals += 1;
         ic = "🔥";
         ln = `${dirName}起腳破網！皮球入網`;
-        sb = "入球 +1・能力 +1";
+        sb = isCup ? "入球 +1・能力 +1" : `入球 +1・升至第 ${G.leagueRank} 名`;
       }
       nudgeRating(1);
       G.scoutHeat = Math.min(100, G.scoutHeat + 9);
@@ -982,11 +1074,11 @@ function renderMatchTurn(step) {
         G.assists += 1;
         ic = "🎯";
         ln = `${dirName}分波助攻隊友射入！`;
-        sb = "助攻 +1";
+        sb = isCup ? "助攻 +1" : `助攻 +1・現排第 ${G.leagueRank} 名`;
       } else {
         ic = "💨";
         ln = `${dirName}差少少，下球再嚟！`;
-        sb = "累積經驗";
+        sb = isCup ? "累積經驗" : `現排第 ${G.leagueRank} 名`;
       }
       G.stress = Math.min(100, G.stress + 3);
     }
@@ -995,10 +1087,12 @@ function renderMatchTurn(step) {
     if (injTxt) sb += injTxt;
 
     let cupBonus = 0;
+    let wonTrophyName = "";
     if (isCup && step.cupName) {
-      if (ok || Math.random() < 0.55) {
-        const trophyName = `${step.cupName}（${G.club}）`;
-        G.trophies.push(trophyName);
+      if (ok || Math.random() < 0.56) {
+        wonTrophyName = `${step.cupName}（${G.club}）`;
+        G.trophies.push(wonTrophyName);
+        G.seasonTrophies.push(wonTrophyName);
         cupBonus = Math.round(lg.wagePerYear * 0.12);
         G.money += cupBonus;
         G.scoutHeat = Math.min(100, G.scoutHeat + 8);
@@ -1022,7 +1116,13 @@ function renderMatchTurn(step) {
       sub: sb
     });
 
-    finishStepUI(pillText, ic, ln, sb, cupBonus);
+    if (wonTrophyName) {
+      triggerTrophyAnimation(wonTrophyName, cupBonus, () => {
+        finishStepUI(pillText, ic, ln, sb, cupBonus);
+      });
+    } else {
+      finishStepUI(pillText, ic, ln, sb, cupBonus);
+    }
   };
 
   document.getElementById("action-area").innerHTML = `
@@ -1050,20 +1150,20 @@ function finishStepUI(label, icon, line, sub, extraMoney = 0) {
   renderAll();
 
   if (G.stepIdx >= G.seasonQueue.length) {
-    document.getElementById("action-area").innerHTML = `<button type="button" onclick="finishSeason()">🏁 球季結算 ➔</button>`;
+    document.getElementById("action-area").innerHTML = `<button type="button" class="warn" onclick="openSeasonSummaryModal()">📋 查看賽季總結 ➔</button>`;
   } else {
     document.getElementById("action-area").innerHTML = `<button type="button" onclick="renderSeasonStep()">下一關（${G.stepIdx + 1}/${G.seasonQueue.length}）➔</button>`;
   }
 }
 
 function renderSeasonStep() {
-  if (G.age >= RETIRE_AGE) return showCareerSummary();
+  if (G.age >= RETIRE_AGE) return showCareerSummary(false);
   if (!G.seasonQueue || !G.seasonQueue.length) {
     G.seasonQueue = buildSeasonQueue();
     G.stepIdx = 0;
   }
   const step = G.seasonQueue[G.stepIdx];
-  if (!step) return finishSeason();
+  if (!step) return openSeasonSummaryModal();
   if (step.kind === "life") renderLifeTurn(step);
   else renderMatchTurn(step);
   saveGame();
@@ -1090,14 +1190,14 @@ function evaluateSeasonGoal() {
   return false;
 }
 
-function finishSeason() {
+// 賽季總結彈窗
+function openSeasonSummaryModal() {
   const lg = getLeague();
   if (G.leagueCode === "HKPL") {
     G.hkplSeasons += 1;
     if (G.club === "至尊沙田") G.shatinSeasons += 1;
   }
   if (G.leagueCode === "EPL" && G.rating >= lg.reqRating) G.eplSeasons += 1;
-
   if (G.age >= 19 && (G.leagueCode === "HKPL" || lg.tier >= 7) && G.rating >= 68 && Math.random() < 0.35) {
     G.hkCaps += 1;
   }
@@ -1105,11 +1205,70 @@ function finishSeason() {
   const goalOk = evaluateSeasonGoal();
   if (G.age >= 35) nudgeRating(-1);
 
-  G.history.push(`<b>${G.age} 歲結算（${G.club}）：</b>${goalOk ? "🎯 目標達成" : "📌 繼續努力"}｜收入 $${G.seasonIncome.toLocaleString()}`);
+  const cupListText = G.seasonTrophies && G.seasonTrophies.length
+    ? G.seasonTrophies.join("、")
+    : "今季未有獎盃";
 
+  const summaryHtml =
+    `<b>${G.age} 歲・${lg.name}（${G.club}）</b><br>` +
+    `<b>聯賽最終排名：</b>第 ${G.leagueRank} / ${G.leagueTotalTeams} 名<br>` +
+    `<b>今季獎盃：</b>${cupListText}<br>` +
+    `<b>今季目標：</b>${goalOk ? "✔ 達成" : "✘ 未達標"} ｜ <b>今季收入：</b>$${G.seasonIncome.toLocaleString()}<br>` +
+    `<b>目前能力／潛力：</b>${G.rating} / ${G.potential} ｜ <b>合約剩餘：</b>${G.contractYearsLeft} 年`;
+
+  G.history.push(`<b>📋 ${G.age} 歲賽季總結（${G.club}）：</b>聯賽第 ${G.leagueRank} 名｜${cupListText}｜收入 $${G.seasonIncome.toLocaleString()}`);
+  saveGame();
+
+  showModal(`
+    <h2 style="color:var(--accent-bright);">📋 ${G.age} 歲賽季總結</h2>
+    <div style="font-size:13px;line-height:1.7;background:rgba(2,12,8,0.65);padding:12px;border-radius:12px;border:1px solid rgba(52,211,153,0.28);">
+      ${summaryHtml}
+    </div>
+    <button type="button" id="btn-next-season-from-sum">進入下一季 ➔</button>
+  `);
+
+  document.getElementById("btn-next-season-from-sum").onclick = () => {
+    closeModal();
+    advanceToNextSeasonAfterSummary();
+  };
+}
+
+// 簽約年期選擇器
+function promptContractYears(targetLeagueCode, targetClub, onSigned) {
+  const targetLg = LEAGUES[targetLeagueCode] || getLeague();
+  showModal(`
+    <h3 style="color:var(--gold);">✍️ 簽約年期・${targetClub}（${targetLg.name}）</h3>
+    <p style="font-size:12.5px;color:#cbd5e1;margin:0 0 8px 0;">揀你想簽幾多年約：</p>
+    <button type="button" class="ct-btn" data-y="1">📝 簽 1 年約（自由度高，下季隨時再傾）</button>
+    <button type="button" class="tactical ct-btn" data-y="2">📝 簽 2 年約（穩定發展，+$10,000 簽字費）</button>
+    <button type="button" class="warn ct-btn" data-y="3">📝 簽 3 年約（長約保障，+$22,000 簽字費）</button>
+  `);
+  document.querySelectorAll(".ct-btn").forEach(btn => {
+    btn.onclick = () => {
+      const yrs = parseInt(btn.getAttribute("data-y"), 10) || 1;
+      G.leagueCode = targetLeagueCode;
+      G.club = targetClub;
+      G.contractYearsLeft = yrs;
+      if (yrs === 2) G.money += 10000;
+      if (yrs === 3) G.money += 22000;
+      initSeasonLeagueRank();
+      G.seasonQueue = buildSeasonQueue();
+      G.stepIdx = 0;
+      G.history.push(`<b>${G.age} 歲・簽約：</b>加盟 ${targetLg.name}「${targetClub}」，簽約 <b>${yrs} 年</b>。`);
+      closeModal();
+      saveGame();
+      renderAll();
+      if (onSigned) onSigned();
+      else renderSeasonStep();
+    };
+  });
+}
+
+function advanceToNextSeasonAfterSummary() {
   G.age += 1;
   G.trainedThisSeason = false;
   G.seasonIncome = 0;
+  G.seasonTrophies = [];
   if (G.injuredYears > 0) G.injuredYears -= 1;
   G.stamina = Math.min(100, G.stamina + 18);
   G.stress = Math.max(0, G.stress - 6);
@@ -1117,30 +1276,59 @@ function finishSeason() {
   G.seasonQueue = buildSeasonQueue();
   G.stepIdx = 0;
 
-  saveGame();
-  renderAll();
+  if (G.age >= RETIRE_AGE) {
+    saveGame();
+    return showCareerSummary(false);
+  }
 
-  if (G.age >= RETIRE_AGE) return showCareerSummary();
+  // 合約未到期且未升呢，扣 1 年合約繼續踢
+  if (G.contractYearsLeft > 1 && G.leagueCode !== "YOUTH_U18") {
+    G.contractYearsLeft -= 1;
+    initSeasonLeagueRank();
+    saveGame();
+    renderAll();
+    renderSeasonStep();
+    return;
+  }
 
-  // 區隊升青超 U14
-  if (G.leagueCode === "DISTRICT" && G.age >= 13 && G.rating >= 48) {
-    const opts = ["至尊沙田", "傑志", "理文", "東方", "大埔", "標準流浪"];
+  // 區隊／U14 階段：畀你揀「去唔去選拔」（唔一定踢青超）
+  if ((G.leagueCode === "DISTRICT" || G.leagueCode === "YOUTH_U14") && G.age >= 13 && G.age <= 15) {
+    const canPassTrial = G.rating >= 48 || G.archetype === "天才型" || G.archetype === "勤奮型";
     showModal(`
-      <h3>🌱 升上青超 U14</h3>
-      ${opts.map(c => `<button type="button" class="u-btn" data-c="${c}">⚽ ${c} U14</button>`).join("")}
+      <h3 style="color:var(--gold);">🎯 U14 選拔抉擇</h3>
+      <p style="font-size:13px;line-height:1.6;">唔一定踢青超——你要唔要去參加 <b>U14 選拔</b>？</p>
+      <button type="button" class="warn" id="btn-go-trial">⚡ 去 U14 選拔（試入青超梯隊）</button>
+      <button type="button" class="sec" id="btn-skip-trial">🏠 唔去選拔，留喺現有梯隊練波</button>
     `);
-    document.querySelectorAll(".u-btn").forEach(b => {
-      b.onclick = () => {
-        const c = b.getAttribute("data-c");
-        G.leagueCode = "YOUTH_U14";
-        G.club = c + " U14";
-        G.seasonQueue = buildSeasonQueue();
-        G.stepIdx = 0;
-        nudgeRating(1);
-        G.history.push(`<b>${G.age} 歲：</b>加盟 ${G.club}`);
-        closeModal(); saveGame(); renderAll(); renderSeasonStep();
-      };
-    });
+    document.getElementById("btn-go-trial").onclick = () => {
+      closeModal();
+      if (canPassTrial) {
+        const opts = ["至尊沙田", "傑志", "理文", "東方", "大埔", "標準流浪"];
+        showModal(`
+          <h3>🌟 U14 選拔成功！揀球會梯隊</h3>
+          ${opts.map(c => `<button type="button" class="u14-club-btn" data-c="${c}">⚽ ${c} U14</button>`).join("")}
+        `);
+        document.querySelectorAll(".u14-club-btn").forEach(b => {
+          b.onclick = () => {
+            const clubU14 = b.getAttribute("data-c") + " U14";
+            nudgeRating(1);
+            promptContractYears("YOUTH_U14", clubU14);
+          };
+        });
+      } else {
+        G.contractYearsLeft = 1;
+        initSeasonLeagueRank();
+        G.history.push(`<b>${G.age} 歲・U14 選拔：</b>今次選拔差少少，繼續累積經驗。`);
+        saveGame(); renderAll(); renderSeasonStep();
+      }
+    };
+    document.getElementById("btn-skip-trial").onclick = () => {
+      G.contractYearsLeft = 1;
+      G.stamina = Math.min(100, G.stamina + 8);
+      initSeasonLeagueRank();
+      G.history.push(`<b>${G.age} 歲・U14 選拔：</b>選擇唔去選拔，專注調整狀態。`);
+      closeModal(); saveGame(); renderAll(); renderSeasonStep();
+    };
     return;
   }
 
@@ -1148,21 +1336,21 @@ function finishSeason() {
   if (G.leagueCode === "YOUTH_U14" && G.age >= 15 && G.rating >= 52) {
     G.leagueCode = "YOUTH_U16";
     G.club = G.club.replace(" U14", " U16");
-    G.seasonQueue = buildSeasonQueue();
-    G.stepIdx = 0;
+    G.contractYearsLeft = 1;
     nudgeRating(1);
+    initSeasonLeagueRank();
     G.history.push(`<b>${G.age} 歲：</b>升上 ${G.club}`);
   }
   if (G.leagueCode === "YOUTH_U16" && G.age >= 17 && G.rating >= 56) {
     G.leagueCode = "YOUTH_U18";
     G.club = G.club.replace(" U16", " U18");
-    G.seasonQueue = buildSeasonQueue();
-    G.stepIdx = 0;
+    G.contractYearsLeft = 1;
     nudgeRating(1);
+    initSeasonLeagueRank();
     G.history.push(`<b>${G.age} 歲：</b>升上 ${G.club}`);
   }
 
-  // U18 畢業嚴格分流：潛力與表現達標先入 U22；未夠格落港甲或港丙
+  // U18 畢業分流：達標入 U22；未夠格落港甲或港丙
   if (G.leagueCode === "YOUTH_U18" && G.age >= 18) {
     if (G.potential >= 76 && G.rating >= 58) {
       const u22Opts = LOCAL_CLUBS.HKPL.slice().sort(() => 0.5 - Math.random()).slice(0, 4);
@@ -1173,13 +1361,8 @@ function finishSeason() {
       `);
       document.querySelectorAll(".u22-btn").forEach(b => {
         b.onclick = () => {
-          const c = b.getAttribute("data-c");
-          G.leagueCode = "U22";
-          G.club = c + " U22";
-          G.seasonQueue = buildSeasonQueue();
-          G.stepIdx = 0;
-          G.history.push(`<b>${G.age} 歲：</b>入選港超聯 U22（${G.club}）`);
-          closeModal(); saveGame(); renderAll(); renderSeasonStep();
+          const c = b.getAttribute("data-c") + " U22";
+          promptContractYears("U22", c);
         };
       });
       return;
@@ -1187,17 +1370,7 @@ function finishSeason() {
       const code = G.rating >= 56 ? "HK1" : "HK3";
       const lgNext = LEAGUES[code];
       const clubNext = rand(lgNext.clubs);
-      G.leagueCode = code;
-      G.club = clubNext;
-      G.seasonQueue = buildSeasonQueue();
-      G.stepIdx = 0;
-      G.history.push(`<b>${G.age} 歲・U18 分流：</b>未入 U22，轉戰 ${lgNext.name}「${clubNext}」`);
-      showModal(`
-        <h3>📌 轉戰 ${lgNext.name}「${clubNext}」</h3>
-        <p style="font-size:13px;">U18 未達 U22 門檻，落 ${lgNext.name} 捱起再衝！</p>
-        <button type="button" onclick="closeModal();renderAll();renderSeasonStep();">落場 ➔</button>
-      `);
-      saveGame();
+      promptContractYears(code, clubNext);
       return;
     }
   }
@@ -1205,11 +1378,9 @@ function finishSeason() {
   // U22 -> 港超一隊
   if (G.leagueCode === "U22" && G.rating >= 64) {
     const parent = G.club.replace(" U22", "");
-    G.leagueCode = "HKPL";
-    G.club = LOCAL_CLUBS.HKPL.includes(parent) ? parent : "至尊沙田";
-    G.seasonQueue = buildSeasonQueue();
-    G.stepIdx = 0;
-    G.history.push(`<b>${G.age} 歲：</b>升上港超「${G.club}」`);
+    const nextClub = LOCAL_CLUBS.HKPL.includes(parent) ? parent : "至尊沙田";
+    promptContractYears("HKPL", nextClub);
+    return;
   }
 
   // 港丙／港乙／港甲 逐級升班
@@ -1218,11 +1389,8 @@ function finishSeason() {
     const [nextCode] = lowMap[G.leagueCode];
     const nextLg = LEAGUES[nextCode];
     const nextClub = nextCode === "HKPL" && Math.random() < 0.45 ? "至尊沙田" : rand(nextLg.clubs);
-    G.leagueCode = nextCode;
-    G.club = nextClub;
-    G.seasonQueue = buildSeasonQueue();
-    G.stepIdx = 0;
-    G.history.push(`<b>${G.age} 歲・升班：</b>加盟 ${nextLg.name}「${nextClub}」`);
+    promptContractYears(nextCode, nextClub);
+    return;
   }
 
   // 港超 -> 歐洲跳板（比甲／德乙／法乙）
@@ -1237,24 +1405,19 @@ function finishSeason() {
     document.querySelectorAll(".jump-btn").forEach(b => {
       b.onclick = () => {
         const p = picks[parseInt(b.getAttribute("data-i"), 10)];
-        G.leagueCode = p.code;
-        G.club = p.club;
         G.scoutHeat = 25;
-        G.seasonQueue = buildSeasonQueue();
-        G.stepIdx = 0;
-        G.history.push(`<b>${G.age} 歲・外流跳板：</b>加盟 ${p.lg.name}「${p.club}」`);
-        closeModal(); saveGame(); renderAll(); renderSeasonStep();
+        promptContractYears(p.code, p.club);
       };
     });
     document.getElementById("btn-stay-hkpl").onclick = () => {
-      G.seasonQueue = buildSeasonQueue();
-      G.stepIdx = 0;
+      G.contractYearsLeft = 1;
+      initSeasonLeagueRank();
       closeModal(); saveGame(); renderAll(); renderSeasonStep();
     };
     return;
   }
 
-  // 歐洲跳板（比甲／德乙／法乙） -> 歐洲主流／英超（德甲／法甲／英超）
+  // 歐洲跳板 -> 歐洲主流／英超
   if (["BEL1", "GER2", "FRA2"].includes(G.leagueCode) && G.age <= 35 && G.rating >= 74 && G.scoutHeat >= 45 && Math.random() < 0.65) {
     const mainCodes = ["GER1", "FRA1", "EPL"];
     const picks = mainCodes.map(code => ({ code, lg: LEAGUES[code], club: rand(LEAGUES[code].clubs) }));
@@ -1266,27 +1429,21 @@ function finishSeason() {
     document.querySelectorAll(".main-btn").forEach(b => {
       b.onclick = () => {
         const p = picks[parseInt(b.getAttribute("data-i"), 10)];
-        G.leagueCode = p.code;
-        G.club = p.club;
         G.scoutHeat = 25;
-        G.seasonQueue = buildSeasonQueue();
-        G.stepIdx = 0;
-        G.history.push(`<b>${G.age} 歲・升呢：</b>加盟 ${p.lg.name}「${p.club}」`);
-        closeModal(); saveGame(); renderAll(); renderSeasonStep();
+        promptContractYears(p.code, p.club);
       };
     });
     document.getElementById("btn-stay-jump").onclick = () => {
-      G.seasonQueue = buildSeasonQueue();
-      G.stepIdx = 0;
+      G.contractYearsLeft = 1;
+      initSeasonLeagueRank();
       closeModal(); saveGame(); renderAll(); renderSeasonStep();
     };
     return;
   }
 
-  // 德甲／法甲 -> 衝刺英超
+  // 德甲／法甲 -> 英超
   if (["GER1", "FRA1"].includes(G.leagueCode) && G.age <= 36 && G.rating >= 80 && G.scoutHeat >= 50 && Math.random() < 0.65) {
     const eplPicks = EPL_20_CLUBS.slice().sort(() => 0.5 - Math.random()).slice(0, 3);
-    const eplLg = LEAGUES.EPL;
     showModal(`
       <h3>🏴󠁧󠁢󠁥󠁮󠁧󠁿 英超球會邀請加盟！</h3>
       ${eplPicks.map(c => `<button type="button" class="epl-btn" data-c="${c}">⚽ 英超「${c}」</button>`).join("")}
@@ -1295,23 +1452,22 @@ function finishSeason() {
     document.querySelectorAll(".epl-btn").forEach(b => {
       b.onclick = () => {
         const c = b.getAttribute("data-c");
-        G.leagueCode = "EPL";
-        G.club = c;
         G.scoutHeat = 25;
-        G.seasonQueue = buildSeasonQueue();
-        G.stepIdx = 0;
-        G.history.push(`<b>${G.age} 歲・登陸英超：</b>加盟「${G.club}」`);
-        closeModal(); saveGame(); renderAll(); renderSeasonStep();
+        promptContractYears("EPL", c);
       };
     });
     document.getElementById("btn-stay-eu1").onclick = () => {
-      G.seasonQueue = buildSeasonQueue();
-      G.stepIdx = 0;
+      G.contractYearsLeft = 1;
+      initSeasonLeagueRank();
       closeModal(); saveGame(); renderAll(); renderSeasonStep();
     };
     return;
   }
 
+  G.contractYearsLeft = 1;
+  initSeasonLeagueRank();
+  saveGame();
+  renderAll();
   renderSeasonStep();
 }
 
@@ -1343,17 +1499,16 @@ function doTrain(mode) {
   renderAll();
 }
 
-function showCareerSummary() {
+function showCareerSummary(isEarly) {
   const lg = getLeague();
-  const { cg, done, prog } = checkCareerGoalStatus();
   localStorage.removeItem(SAVE_KEY);
   showModal(`
-    <h2 style="color:var(--gold);">🏆 ${RETIRE_AGE} 歲掛靴總結</h2>
-    <div style="font-size:13px;line-height:1.65;">
-      <b>球員：</b>${G.name}（${G.pos}）｜ <b>最終：</b>${G.club}（${lg.fullName}）<br>
+    <h2 style="color:var(--gold);">${isEarly ? "🛑 提早掛靴・生涯總結" : "🏆 40 歲掛靴・生涯總結"}</h2>
+    <div style="font-size:13px;line-height:1.68;">
+      <b>球員：</b>${G.name}（${G.pos}・${G.archetype}）<br>
+      <b>退休年齡：</b>${G.age} 歲 ｜ <b>最終球會：</b>${G.club}（${lg.name}）<br>
       <b>能力／潛力：</b>${G.rating} / ${G.potential} ｜ <b>獎盃：</b>${G.trophies.length} 個<br>
-      <b>主線（${cg.title}）：</b>${done ? "✔ 達成" : prog}<br>
-      <b>儲蓄：</b>$${G.money.toLocaleString()}
+      <b>累計儲蓄：</b>$${G.money.toLocaleString()}
     </div>
     <button type="button" onclick="location.reload()">🔄 12 歲重開</button>
   `);
