@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>香港足球人生模擬器 v24.0</title>
+<title>香港足球人生模擬器 v24.1</title>
 <style>
   :root {
     --bg:#06120e;
@@ -433,7 +433,7 @@
 <div id="setup-screen" class="container">
   <div id="home-patch-card" class="card patch-card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-      <h3 style="margin:0;">🆕 最新更新內容（v24.0）</h3>
+      <h3 style="margin:0;">🆕 最新更新內容（v24.1）</h3>
       <div style="display:flex;gap:6px;">
         <button type="button" class="outline" style="width:auto;padding:5px 9px;font-size:11px;" onclick="openChangelogModal()">📜 更新列表</button>
         <button type="button" class="outline" style="width:auto;padding:5px 9px;font-size:11px;" onclick="forceReloadLatest()">🔄 載入最新</button>
@@ -443,8 +443,8 @@
   </div>
 
   <div class="card">
-    <h2>⚽ 香港足球人生模擬器</h2>
-    <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px 0;">18 區隊開局｜守門員與外場位置｜後備／外借／18歲抉擇｜個人獎與退役出路</p>
+    <h2>⚽ 香港足球人生模擬器（v24.1）</h2>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px 0;">18 區隊開局｜守門員撲救與零封｜後備爭正選與外借｜18歲抉擇｜個人獎與退役出路</p>
 
     <label>球員花名</label>
     <input id="in-name" value="偉傑" placeholder="輸入你的花名">
@@ -620,22 +620,22 @@
 </div>
 
 <script>
-const APP_VERSION = "v24.0";
-const SAVE_KEY = "HK_FOOTBALL_V24_0";
+const APP_VERSION = "v24.1";
+const SAVE_KEY = "HK_FOOTBALL_V24_1";
 
 const PATCH_NOTES = [
-  "新增「守門員（GK）」位置與專屬玩法：計撲救、零封同十二碼救球，35 歲後能力衰退比外場慢。",
-  "新增「後備／正選爭奪」同「外借（Loan）」機制，以及 18 歲屋企人前途抉擇。",
-  "新增季尾「個人榮譽獎項」放落獎盃櫃，以及 40 歲掛靴／提早退休時嘅「退役後出路」結局。",
-  "完整保留 v23.0 伴侶掙扎、10 幾歲學業欠債後續、教練關係、覆桌往績、名宿評語與賽後訪問。"
+  "守門員（GK）專屬玩法：計撲救（Saves）、零封（Clean Sheets）同十二碼救球，35 歲後衰退較慢。",
+  "後備／正選爭奪＋外借（Loan）：教練關係差或喺強隊未夠班會變後備／二號門將，亦可以外借去低一級或中下游球會踢正選。",
+  "18 歲屋企人抉擇：18 歲時會遇到屋企人問你去讀書／穩陣工，定係全職搏踢職業波。",
+  "個人榮譽獎項＋退役後出路：季尾有機拎個人獎放落獎盃櫃；40 歲掛靴或提早退休時會顯示退役後出路。"
 ];
 
 const CHANGELOG_HISTORY = [
   {
-    ver: "v24.0",
+    ver: "v24.1",
     items: [
-      "新增守門員（GK）位置與撲救／零封／十二碼救球玩法、後備正選爭奪與外借機制。",
-      "新增 18 歲屋企人抉擇、季尾個人榮譽獎項以及退役後出路結局。"
+      "修復重寫守門員（GK）撲救／零封／十二碼救球邏輯與數據顯示。",
+      "加入後備／二號門將爭正選、外借去低一級／中下游球會、18 歲屋企人抉擇、季尾個人獎同退役後出路。"
     ]
   },
   {
@@ -2022,14 +2022,15 @@ function renderMatchTurn(step) {
 
     if (ok) {
       if (gk) {
-        G.saves += matchSituation === "penalty" ? 2 : 3;
+        const sGain = matchSituation === "penalty" ? 2 : 3;
+        G.saves += sGain;
         G.cleanSheets += 1;
         if (matchSituation === "penalty") G.penSaves += 1;
         ic = "🧤";
         ln = matchSituation === "penalty"
           ? `${dirName}救出十二碼！${rev.active ? "覆桌／打吡封神！" : ""}力保不失`
           : `${dirName}飛身撲救成功！${rev.active ? "覆桌／打吡得手！" : ""}零封對手`;
-        sb = isCup ? `能力 +1・撲救 +${matchSituation === "penalty" ? 2 : 3}` : `撲救 +${matchSituation === "penalty" ? 2 : 3}・升至第 ${G.leagueRank} 名`;
+        sb = isCup ? `能力 +1・撲救 +${sGain}` : `撲救 +${sGain}・升至第 ${G.leagueRank} 名`;
       } else if (def) {
         G.cleanSheets += 1;
         G.tackles += 2;
@@ -2050,7 +2051,7 @@ function renderMatchTurn(step) {
       if (gk) {
         G.saves += 1;
         ic = "🧤";
-        ln = `${dirName}判斷差少少失波，但仍作出 ${1} 次撲救`;
+        ln = `${dirName}判斷差少少失波，但仍作出 1 次撲救`;
         sb = isCup ? "差一線" : `現排第 ${G.leagueRank} 名`;
       } else if (!def && Math.random() < 0.42) {
         G.assists += 1;
